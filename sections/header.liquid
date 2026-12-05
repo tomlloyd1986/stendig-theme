@@ -957,27 +957,33 @@
   })();
 </script>
 
+{%- liquid
+  assign ld_socials = settings.social_twitter_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_pinterest_link | append: '|' | append: settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_tumblr_link | append: '|' | append: settings.social_snapchat_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_vimeo_link
+  assign ld_socials = ld_socials | split: '|' | compact
+  assign ld_same_as = ''
+  for ld_social in ld_socials
+    if ld_social != blank
+      assign ld_same_as = ld_same_as | append: ld_social | append: '|'
+    endif
+  endfor
+  assign ld_same_as = ld_same_as | split: '|'
+-%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": {{ shop.url | append: '/#organization' | json }},
     "name": {{ shop.name | json }},
+    {%- if shop.description != blank -%}
+      "description": {{ shop.description | json }},
+    {%- endif -%}
     {% if section.settings.logo %}
-      {% assign image_size = section.settings.logo.width | append: 'x' %}
-      "logo": {{ section.settings.logo | img_url: image_size | prepend: "https:" | json }},
+      "logo": {{ section.settings.logo | image_url: width: 1200 | prepend: "https:" | json }},
     {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ shop.url | append: page.url | json }}
+    {%- if ld_same_as.size > 0 -%}
+      "sameAs": {{ ld_same_as | json }},
+    {%- endif -%}
+    "url": {{ shop.url | json }}
   }
 </script>
 
@@ -985,15 +991,16 @@
   {% assign potential_action_target = shop.url | append: routes.search_url | append: "?q={search_term_string}" %}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "WebSite",
       "name": {{ shop.name | json }},
+      "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},
         "query-input": "required name=search_term_string"
       },
-      "url": {{ shop.url | append: page.url | json }}
+      "url": {{ shop.url | json }}
     }
   </script>
 {%- endif -%}
