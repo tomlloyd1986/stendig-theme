@@ -225,12 +225,87 @@
         "heading": "You may also like",
         "image_ratio": "4-5"
       }
+    },
+    "product_questions": {
+      "type": "product-questions",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How big is the Stendig Calendar?",
+            "answer": "<p>122 x 92 cm (48 x 36 in). It has twelve sheets, one for each month.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Who designed it?",
+            "answer": "<p>Massimo Vignelli designed it in 1966 for Charles Stendig. It has been printed every year since, unchanged. It is in the permanent collection of the Museum of Modern Art in New York.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What is it printed on?",
+            "answer": "<p>It is offset-litho printed on 90 gsm (60 lb text) uncoated paper and bound at the top with three metal eyelets. It is made in the USA.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I hang it?",
+            "answer": "<p>Put nails through the three eyelets, or use our <a href=\"shopify://products/hanging-strips\">Hanging Strips</a> (sold separately) if you don't want to make holes.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I take off a month?",
+            "answer": "<p>Each sheet is perforated near the top. Hold the header still, start a small tear along the perforation, then pull the sheet straight down. Old sheets make good wrapping paper.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between the Stendig and the V Calendar?",
+            "answer": "<p>The Stendig shows one month per sheet, in black and white, at 122 x 92 cm. The <a href=\"shopify://products/v-calendar\">V Calendar</a> shows the whole year on one sheet, at 41 x 88 cm, and comes in colours that change every year.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Will I pay import duties?",
+            "answer": "<p>Not in Australia, Canada, the European Union, Hong Kong, Japan, New Zealand, Singapore, South Korea, Taiwan, the United Kingdom or the United States, because we ship from within them. Elsewhere, duties may be charged on delivery.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>Yes. You can return any order within 14 days of delivery for a full refund. See <a href=\"shopify://pages/returns-and-refunds\">Returns and refunds</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
     }
   },
   "order": [
     "main",
     "product-recommendations",
     "blog_content_dG366n",
+    "product_questions",
     "product_related_niyryh"
   ]
 }

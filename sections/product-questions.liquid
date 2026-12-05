@@ -1,0 +1,156 @@
+{% comment %}
+  Product page questions: a heading and rows that open, styled as the
+  support pages' questions, at the width of the text above it. Also handed
+  to search engines as FAQPage. Proved by docs/spikes/product-questions.mjs.
+{% endcomment %}
+{%- liquid
+  assign pq_count = 0
+  for block in section.blocks
+    if block.settings.question != blank and block.settings.answer != blank
+      assign pq_count = pq_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if pq_count > 0 -%}
+{% style %}
+  #shopify-section-{{ section.id }} .pq {
+    padding: 0 20px 80px;
+    max-width: var(--st-page-max, 1440px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* 512px is the blog-content text column this sits under. */
+  #shopify-section-{{ section.id }} .pq__col { max-width: 512px; margin-left: auto; margin-right: auto; }
+  #shopify-section-{{ section.id }} .pq__heading {
+    font-family: "Neue Haas Grotesk Display", var(--font-heading-family), sans-serif;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #000;
+    margin: 0 0 8px;
+  }
+  #shopify-section-{{ section.id }} .pq__item { border-bottom: 1px solid rgba(18, 18, 18, 0.08); }
+  #shopify-section-{{ section.id }} .pq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #121212;
+  }
+  #shopify-section-{{ section.id }} .pq__q::-webkit-details-marker { display: none; }
+  #shopify-section-{{ section.id }} .pq__q .icon-caret {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    transform: rotate(-90deg);
+    transition: transform 0.2s ease;
+  }
+  #shopify-section-{{ section.id }} .pq__item[open] .pq__q .icon-caret { transform: rotate(0); }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .pq__q .icon-caret { transition: none; }
+  }
+  #shopify-section-{{ section.id }} .pq__a {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #121212;
+    padding: 0 0 20px;
+  }
+  #shopify-section-{{ section.id }} .pq__a p { margin: 0 0 21px; }
+  #shopify-section-{{ section.id }} .pq__a p:last-child { margin-bottom: 0; }
+  #shopify-section-{{ section.id }} .pq__a a {
+    color: #121212;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .pq__heading { font-size: 22px; }
+  }
+{% endstyle %}
+
+<div class="pq">
+  <div class="pq__col">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="pq__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.question != blank and block.settings.answer != blank -%}
+        <details class="pq__item" {{ block.shopify_attributes }}>
+          <summary class="pq__q">
+            {{ block.settings.question | escape }}
+            {% render 'icon-caret' %}
+          </summary>
+          <div class="pq__a rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- assign pq_first = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank and block.settings.answer != blank -%}
+          {%- unless pq_first -%},{%- endunless -%}
+          {%- assign pq_first = false -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | strip_html | strip | json }}
+            }
+          }
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: Questions",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "presets": [
+    {
+      "name": "Product: Questions",
+      "blocks": [
+        { "type": "question" },
+        { "type": "question" }
+      ]
+    }
+  ]
+}
+{% endschema %}

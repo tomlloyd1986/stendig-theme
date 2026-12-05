@@ -203,12 +203,79 @@
         "heading": "You may also like",
         "image_ratio": "4-5"
       }
+    },
+    "product_questions": {
+      "type": "product-questions",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How big is the V Calendar?",
+            "answer": "<p>41 x 88 cm (16.25 x 34.5 in). The whole year is on one sheet.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Who designed it?",
+            "answer": "<p>Yoshiki Waterhouse and Beatriz Cifuentes, who worked with Massimo Vignelli for many years.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What colours does it come in?",
+            "answer": "<p>For 2027 there are five: Red, Double Blue, Light Blue, Black and White. The colours change every year.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I hang it?",
+            "answer": "<p>Adhesive strips are included, so you need no nails.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between the V Calendar and the Stendig?",
+            "answer": "<p>The V Calendar shows the whole year on one sheet, at 41 x 88 cm, and comes in colours that change every year. The <a href=\"shopify://products/stendig-calendar\">Stendig</a> shows one month per sheet, in black and white, at 122 x 92 cm.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Will I pay import duties?",
+            "answer": "<p>Not in Australia, Canada, the European Union, Hong Kong, Japan, New Zealand, Singapore, South Korea, Taiwan, the United Kingdom or the United States, because we ship from within them. Elsewhere, duties may be charged on delivery.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>Yes. You can return any order within 14 days of delivery for a full refund. See <a href=\"shopify://pages/returns-and-refunds\">Returns and refunds</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
     }
   },
   "order": [
     "main",
     "product-recommendations",
     "blog_content_g7HteE",
+    "product_questions",
     "product_related_e9zRhL"
   ]
 }
