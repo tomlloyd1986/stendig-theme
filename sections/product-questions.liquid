@@ -91,7 +91,12 @@
             {{ block.settings.question | escape }}
             {% render 'icon-caret' %}
           </summary>
-          <div class="pq__a rte">{{ block.settings.answer }}</div>
+          <div class="pq__a rte">
+            {{ block.settings.answer }}
+            {%- if block.settings.article != blank and block.settings.link_label != blank -%}
+              <p><a href="{{ block.settings.article.url }}">{{ block.settings.link_label | escape }}</a></p>
+            {%- endif -%}
+          </div>
         </details>
       {%- endif -%}
     {%- endfor -%}
@@ -136,7 +141,9 @@
       "name": "Question",
       "settings": [
         { "type": "text", "id": "question", "label": "Question" },
-        { "type": "richtext", "id": "answer", "label": "Answer" }
+        { "type": "richtext", "id": "answer", "label": "Answer" },
+        { "type": "article", "id": "article", "label": "Journal article to link to" },
+        { "type": "text", "id": "link_label", "label": "Link words" }
       ]
     }
   ],

@@ -253,7 +253,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return it?",
-            "answer": "<p>Yes. You can return any order within 14 days of delivery for a full refund. See <a href=\"shopify://pages/returns-and-refunds\">Returns and refunds</a>.</p>"
+            "answer": "<p>Yes. You can return any order within 14 days of delivery for a refund. See <a href=\"shopify://pages/returns-and-refunds\">Returns and refunds</a> for what the refund covers.</p>"
           }
         }
       },
