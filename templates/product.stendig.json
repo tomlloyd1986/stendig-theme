@@ -261,7 +261,9 @@
           "type": "question",
           "settings": {
             "question": "How do I take off a month?",
-            "answer": "<p>Each sheet is perforated near the top. Hold the header still, start a small tear along the perforation, then pull the sheet straight down. Old sheets make good wrapping paper.</p>"
+            "answer": "<p>Each sheet is perforated near the top. Hold the header still, start a small tear along the perforation, then pull the sheet straight down. Old sheets make good wrapping paper.</p>",
+            "article": "journal/how-to-remove-a-sheet",
+            "link_label": "See how to remove a sheet"
           }
         },
         "question_6": {
@@ -282,7 +284,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return it?",
-            "answer": "<p>Yes. You can return any order within 14 days of delivery for a full refund. See <a href=\"shopify://pages/returns-and-refunds\">Returns and refunds</a>.</p>"
+            "answer": "<p>Yes. You can return any order within 14 days of delivery for a refund. See <a href=\"shopify://pages/returns-and-refunds\">Returns and refunds</a> for what the refund covers.</p>"
           }
         }
       },
