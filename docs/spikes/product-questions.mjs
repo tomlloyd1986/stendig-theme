@@ -44,8 +44,11 @@ for (const file of ['templates/product.stendig.json', 'templates/product.v-calen
   check(links.every((l) => l.startsWith('shopify://')), `${file}: links are Shopify's own, so they keep the market (${links.length})`)
 
   const html = await engine.parseAndRender(read('sections/product-questions.liquid'), {
-    section: { id: 'pq', settings: sec.settings, blocks: sec.block_order.map((k) => ({ ...sec.blocks[k], shopify_attributes: '' })) },
+    section: { id: 'pq', settings: sec.settings, blocks: sec.block_order.map((k) => { const st = sec.blocks[k].settings; return { settings: { ...st, article: st.article ? { url: `/blogs/${st.article}` } : '' }, shopify_attributes: '' } }) },
   })
+  const article = asked.find((q) => q.article)
+  if (file.includes('stendig')) check(article && html.includes(`href="/blogs/${article.article}">${article.link_label}</a>`), `${file}: the answer on removing a sheet links to the article`)
+  check(!/full refund/i.test(JSON.stringify(asked)), `${file}: the returns answer does not promise a full refund`)
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
   check(ld['@type'] === 'FAQPage' && ld.mainEntity.length === asked.length, `${file}: every question is in the FAQPage data (${ld.mainEntity.length} of ${asked.length})`)
   check(ld.mainEntity.every((q) => q.acceptedAnswer.text && !/[<>]/.test(q.acceptedAnswer.text)), `${file}: the data's answers are plain text`)
