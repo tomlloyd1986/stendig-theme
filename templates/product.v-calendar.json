@@ -203,12 +203,79 @@
         "heading": "You may also like",
         "image_ratio": "4-5"
       }
+    },
+    "product_questions": {
+      "type": "product-questions",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How big is the V Calendar?",
+            "answer": "<p>The V Calendar measures 41 x 88 cm, or 16.25 x 34.5 inches, and shows the whole year on that one sheet. It was designed to suit a wide range of spaces, from a fridge door to a home office.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Who designed it?",
+            "answer": "<p>The V Calendar was designed by Yoshiki Waterhouse and Beatriz Cifuentes, who worked alongside Massimo Vignelli for many years. It carries the look of the Stendig into a smaller, vertical format and is set in the same tightly kerned Neue Haas Grotesk, with all 365 days laid out on a single sheet so that they form a pattern running through the year.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What colours does it come in?",
+            "answer": "<p>For 2027 the V Calendar comes in five colours, which are Red, Double Blue, Light Blue, Black and White. Unlike the Stendig it changes colour every year, and its designers have mapped out a sequence of colourways so that each year's set looks right both on its own and beside the years before and after it.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I hang it?",
+            "answer": "<p>Adhesive strips are included with every V Calendar, so it can be put up without nails, and the header is folded three times to keep it rigid on the wall.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between the V Calendar and the Stendig?",
+            "answer": "<p>The V Calendar sets out all 365 days on a single sheet of 41 x 88 cm, in a set of colours that changes every year, and is the work of Yoshiki Waterhouse and Beatriz Cifuentes, two of Massimo Vignelli's long-time associates. The <a href=\"shopify://products/stendig-calendar\">Stendig</a> is Vignelli's original, a much larger calendar of 122 x 92 cm that gives each month its own sheet, alternating between black and white.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Will I pay import duties?",
+            "answer": "<p>In most countries we ship from a warehouse in the same country or region, which means there are no import duties to pay. This is the case for Australia, Canada, the European Union, Hong Kong, Japan, New Zealand, Norway, Singapore, South Korea, Switzerland, Taiwan, the United Kingdom and the United States.</p><p>For orders sent anywhere else, duties may be charged when the parcel arrives. They are not included in the price shown at checkout.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>You can return any order within 14 days of delivery for a refund, as long as the calendar comes back in the condition it arrived in. Please email us before sending anything, so that we can give you the right return address for your region. The <a href=\"shopify://pages/returns-and-refunds\">Returns page</a> sets out what the refund covers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
     }
   },
   "order": [
     "main",
     "product-recommendations",
     "blog_content_g7HteE",
+    "product_questions",
     "product_related_e9zRhL"
   ]
 }
