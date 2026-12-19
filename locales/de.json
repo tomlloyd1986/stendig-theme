@@ -1640,7 +1640,7 @@
   },
   "customer_accounts": {
     "orders": {
-      "fulfillment_status_title": "Versandstatus: {{status}}"
+      "fulfillment_status_title": "Fulfillmentstatus: {{status}}"
     }
   }
 }
