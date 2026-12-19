@@ -84,11 +84,23 @@
   body.st-menu-open .header-wrapper { background-color: rgb(var(--color-background)); }
   #shopify-section-{{ section.id }}.scrolled sticky-header { background-color: #ffffff; }
   {% if section.settings.enable_sticky_header %}
-    .template-index #shopify-section-{{ section.id }} {
+    /* Pinned from the top on every page. Off the home page the script slides
+       it away on scroll down and back on scroll up, Asket's way (19 Dec 2026). */
+    #shopify-section-{{ section.id }} {
       position: sticky;
       top: 0;
-      transform: unset !important;
       width: 100%;
+      /* Asket's own slide, measured on asket.com: 0.5s each way. */
+      transition: transform 0.5s cubic-bezier(0.35, 0, 0.15, 1);
+    }
+    #shopify-section-{{ section.id }}.shopify-section-header-hidden {
+      transform: translateY(-100%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #shopify-section-{{ section.id }} { transition: none; }
+    }
+    .template-index #shopify-section-{{ section.id }} {
+      transform: unset !important;
     }
   {% endif %}
   {% if section.settings.transparent-header %}
@@ -661,79 +673,78 @@
 
 {% javascript %}
   class StickyHeader extends HTMLElement {
-    constructor() {
-      super();
-    }
-
     connectedCallback() {
       this.header = document.getElementById('shopify-section-header');
-      this.headerBounds = {};
-      this.currentScrollTop = 0;
+      // The home page keeps its header in view: nothing to watch there.
+      if (document.body.classList.contains('template-index')) return;
+
+      this.currentScrollTop = window.scrollY;
       this.preventReveal = false;
       this.predictiveSearch = this.querySelector('predictive-search');
 
       this.onScrollHandler = this.onScroll.bind(this);
       this.hideHeaderOnScrollUp = () => this.preventReveal = true;
+      // Tabbing into the header while it is away brings it back.
+      this.onFocusIn = () => this.reveal();
 
       this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
-      window.addEventListener('scroll', this.onScrollHandler, false);
-
-      this.createObserver();
+      this.addEventListener('focusin', this.onFocusIn);
+      window.addEventListener('scroll', this.onScrollHandler, { passive: true });
     }
 
     disconnectedCallback() {
+      if (!this.onScrollHandler) return;
       this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      this.removeEventListener('focusin', this.onFocusIn);
       window.removeEventListener('scroll', this.onScrollHandler);
     }
 
-    createObserver() {
-      let observer = new IntersectionObserver((entries, observer) => {
-        this.headerBounds = entries[0].intersectionRect;
-        observer.disconnect();
-      });
-
-      observer.observe(this.header);
-    }
-
     onScroll() {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
+      const scrollTop = window.scrollY;
       if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
 
-      if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
-        requestAnimationFrame(this.hide.bind(this));
-      } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
-        if (!this.preventReveal) {
-          requestAnimationFrame(this.reveal.bind(this));
-        } else {
-          window.clearTimeout(this.isScrolling);
+      // Until the page has scrolled past the header it stays put.
+      const bar = document.getElementById('shopify-section-announcement-bar');
+      const past = this.header.offsetHeight + (bar ? bar.offsetHeight : 0);
+      if (scrollTop <= past) {
+        this.reveal();
+        this.currentScrollTop = scrollTop;
+        return;
+      }
 
-          this.isScrolling = setTimeout(() => {
-            this.preventReveal = false;
-          }, 66);
+      // A few pixels' wobble (a trackpad settling, a phone's toolbar) is
+      // not a change of direction; it is kept and counted with the next.
+      const delta = scrollTop - this.currentScrollTop;
+      if (Math.abs(delta) < 6) return;
 
-          requestAnimationFrame(this.hide.bind(this));
-        }
-      } else if (scrollTop <= this.headerBounds.top) {
-        requestAnimationFrame(this.reset.bind(this));
+      if (delta > 0) {
+        this.hide();
+      } else if (!this.preventReveal) {
+        this.reveal();
+      } else {
+        window.clearTimeout(this.isScrolling);
+        this.isScrolling = setTimeout(() => {
+          this.preventReveal = false;
+        }, 66);
+        this.hide();
       }
 
       this.currentScrollTop = scrollTop;
     }
 
     hide() {
-      this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      // Never while the mobile menu, which hangs from the header, is open.
+      if (document.body.classList.contains('st-menu-open')) return;
+      if (this.header.classList.contains('shopify-section-header-hidden')) return;
+      this.header.classList.add('shopify-section-header-hidden');
       this.closeMenuDisclosure();
       this.closeSearchModal();
+      const menus = this.querySelector('st-nav-menus');
+      if (menus && menus.setResources) menus.setResources(false);
     }
 
     reveal() {
-      this.header.classList.add('shopify-section-header-sticky', 'animate');
       this.header.classList.remove('shopify-section-header-hidden');
-    }
-
-    reset() {
-      this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
     }
 
     closeMenuDisclosure() {
@@ -891,7 +902,7 @@
             window.visualViewport.addEventListener('scroll', this.onResize);
           }
           // A Menu press that lands while the sticky header is still sliding
-          // back into view (base.css: .animate, 0.15s) measures a bar that is
+          // back into view (0.5s, the header's sticky rules) measures a bar that is
           // part-way down, and the panel runs past the window by the rest of
           // the slide. Measured again once the slide has finished.
           this.section = document.getElementById(this.dataset.header);
