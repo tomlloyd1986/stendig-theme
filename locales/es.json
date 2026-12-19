@@ -1221,7 +1221,7 @@
     "featured_blog": {
       "view_all": "Ver todo",
       "onboarding_title": "Artículo de blog",
-      "onboarding_content": "Ofrece a tus clientes un resumen de tu artículo de blog"
+      "onboarding_content": "Ofrezca a sus clientes un resumen de su artículo de blog"
     },
     "featured_collection": {
       "view_all": "Ver todo",
@@ -1326,8 +1326,8 @@
       "external": "Se abre el sitio web externo."
     },
     "of": "de",
-    "next_slide": "Diapositiva a la derecha",
-    "previous_slide": "Diapositiva a la izquierda",
+    "next_slide": "Desplazar a la derecha",
+    "previous_slide": "Desplazar a la izquierda",
     "loading": "Cargando...",
     "total_reviews": "reseñas totales",
     "star_reviews_info": "{{ rating_value }} de {{ rating_max }} estrellas",
@@ -1360,7 +1360,7 @@
   },
   "onboarding": {
     "product_title": "Ejemplo de nombre del producto",
-    "collection_title": "Nombre de tu colección"
+    "collection_title": "Nombre de su colección"
   },
   "products": {
     "product": {
@@ -1586,7 +1586,7 @@
     "register": {
       "title": "Crear cuenta",
       "first_name": "Nombre",
-      "last_name": "Apellido",
+      "last_name": "Apellidos",
       "email": "Correo electrónico",
       "password": "Contraseña",
       "submit": "Crear"

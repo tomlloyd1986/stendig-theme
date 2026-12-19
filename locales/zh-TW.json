@@ -1382,8 +1382,8 @@
       "quantity": {
         "label": "數量",
         "input_label": "{{ product }} 數量",
-        "increase": "{{ product }} 數量增加",
-        "decrease": "{{ product }} 數量減少"
+        "increase": "增加 {{ product }} 的數量",
+        "decrease": "減少 {{ product }} 的數量"
       },
       "pickup_availability": {
         "view_store_info": "檢視商店資訊",
@@ -1469,7 +1469,7 @@
     },
     "contact": {
       "form": {
-        "name": "名稱",
+        "name": "姓名",
         "email": "電子郵件",
         "phone": "電話號碼",
         "comment": "留言",

@@ -1233,7 +1233,7 @@
     "collection_template": {
       "empty": "Keine Produkte gefunden",
       "title": "Kollektion",
-      "use_fewer_filters_html": "Verwenden Sie weniger Filter oder <a class=\"{{ class }}\" href=\"{{ link }}\">lösche alle</a>"
+      "use_fewer_filters_html": "Verwenden Sie weniger Filter oder <a class=\"{{ class }}\" href=\"{{ link }}\">entfernen Sie alle</a>"
     },
     "video": {
       "load_video": "Video laden: {{ description }}"
@@ -1360,7 +1360,7 @@
   },
   "onboarding": {
     "product_title": "Beispiel für Produkttitel",
-    "collection_title": "Name deiner Kategorie"
+    "collection_title": "Name Ihrer Kollektion"
   },
   "products": {
     "product": {
@@ -1371,7 +1371,7 @@
       "product_variants": "Produktvarianten",
       "media": {
         "open_featured_media": "Hauptmedium in Galerieansicht öffnen",
-        "open_media": "Medien {{ index }} in Galerieansicht öffnen",
+        "open_media": "Medium {{ index }} in Galerieansicht öffnen",
         "play_model": "3D-Viewer abspielen",
         "play_video": "Video abspielen",
         "gallery_viewer": "Bildergalerie",
