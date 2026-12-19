@@ -1186,7 +1186,7 @@
       "collection": "系列",
       "browse_collection": "瀏覽系列商品",
       "resources": "相關資訊",
-      "browse_journal": "瀏覽誌記文章"
+      "browse_journal": "瀏覽專欄文章"
     },
     "cart": {
       "title": "您的購物車",
@@ -1252,8 +1252,8 @@
       "login_form_password_label": "密碼",
       "login_form_password_placeholder": "您的密碼",
       "login_form_error": "密碼錯誤！",
-      "login_form_submit": "輸入",
-      "modal": "密碼強制回應",
+      "login_form_submit": "進入",
+      "modal": "密碼視窗",
       "admin_link_html": "您是商店擁有人嗎？<a href=\"/admin\" class=\"link underlined-link\">請在此登入</a>",
       "powered_by_shopify_html": "本商店由 {{ shopify }} 提供技術支援"
     },
@@ -1291,7 +1291,7 @@
       "remove": "移除",
       "shipping": "運費",
       "calculated_at_checkout": "結帳時計算",
-      "total": "總價值",
+      "total": "總計",
       "add_both_checkout": "一起加入並結帳",
       "checkout_without": "不加入直接結帳",
       "item_added": "商品已加入購物車"
@@ -1315,7 +1315,7 @@
   },
   "accessibility": {
     "skip_to_text": "跳至內容",
-    "skip_to_product_info": "略過產品資訊",
+    "skip_to_product_info": "跳至產品資訊",
     "close": "關閉",
     "unit_price_separator": "每",
     "vendor": "廠商：",
@@ -1326,10 +1326,10 @@
       "external": "開啟外部網站。"
     },
     "of": "的",
-    "next_slide": "投影片右側",
-    "previous_slide": "投影片左側",
+    "next_slide": "向右捲動",
+    "previous_slide": "向左捲動",
     "loading": "載入中......",
-    "total_reviews": "評論總次數",
+    "total_reviews": "評論總數",
     "star_reviews_info": "{{ rating_value }} 顆星 (最高 {{ rating_max }} 顆星)",
     "breadcrumb": "導覽路徑"
   },
@@ -1346,11 +1346,11 @@
       "name": "名稱",
       "email": "電子郵件",
       "message": "留言",
-      "post": "貼文留言",
+      "post": "送出留言",
       "back_to_blog": "返回網誌",
       "share": "分享此文章",
       "success": "您已成功留言！感謝您！",
-      "success_moderated": "您已成功留言。由於我們的網誌有人管理，因此過一段時間後才會進行發佈。",
+      "success_moderated": "您已成功留言。由於留言須經審核，稍後才會公開。",
       "video": "影片"
     },
     "journal": {
@@ -1367,8 +1367,8 @@
       "add_to_cart": "加入購物車",
       "buy_it_now": "立即購買",
       "description": "說明",
-      "on_sale": "銷售額",
-      "product_variants": "產品子類",
+      "on_sale": "特價",
+      "product_variants": "商品款式",
       "media": {
         "open_featured_media": "開啟圖庫檢視中的精選多媒體檔案",
         "open_media": "開啟圖庫檢視中的多媒體檔案 {{ index }}",
@@ -1420,7 +1420,7 @@
       "apply": "套用",
       "clear": "清除",
       "clear_all": "清除全部",
-      "from": "寄件人",
+      "from": "從",
       "filter_and_sort": "篩選與排序",
       "filter_by_label": "篩選條件：",
       "filter_button": "篩選條件",
@@ -1501,7 +1501,7 @@
     "account_fallback": "帳號",
     "activate_account": {
       "title": "啟用帳號",
-      "subtext": "建立密碼以啟用帳戶。",
+      "subtext": "建立密碼以啟用帳號。",
       "password": "密碼",
       "password_confirm": "確認密碼",
       "submit": "啟用帳號",
@@ -1608,7 +1608,7 @@
       "remaining_html": "餘額 {{ balance }}",
       "add_to_apple_wallet": "加入 Apple 錢包",
       "qr_image_alt": "QR 碼 — 掃描以兌換禮品卡",
-      "copy_code": "複製程式碼",
+      "copy_code": "複製代碼",
       "expired": "已到期",
       "copy_code_success": "代碼已成功複製",
       "print_gift_card": "列印"

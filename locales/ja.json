@@ -53,7 +53,7 @@
       "add": "追加",
       "remove": "削除",
       "shipping": "配送料",
-      "calculated_at_checkout": "チェックアウト時に計算",
+      "calculated_at_checkout": "購入手続き時に計算",
       "total": "合計金額",
       "add_both_checkout": "両方追加して購入手続きへ",
       "checkout_without": "追加せずに購入手続きへ",
@@ -83,7 +83,7 @@
     "unit_price_separator": "あたり",
     "vendor": "販売元:",
     "error": "エラー",
-    "refresh_page": "選択結果を選ぶと、ページが全面的に更新されます。",
+    "refresh_page": "選択すると、ページ全体が再読み込みされます。",
     "link_messages": {
       "new_window": "新しいウィンドウで開きます。",
       "external": "外部のウェブサイトを開きます。"
@@ -115,7 +115,7 @@
       "back_to_blog": "ブログに戻る",
       "share": "この記事を共有する",
       "success": "コメントが投稿されました。ありがとうございます。",
-      "success_moderated": "コメントが投稿されました。ブログが管理されているため、しばらくしてから公開されます。",
+      "success_moderated": "コメントが投稿されました。コメントは確認後に公開されるため、しばらくしてから公開されます。",
       "video": "動画"
     },
     "journal": {
@@ -146,7 +146,7 @@
         "unit_price": "単価"
       },
       "share": "この商品を共有する",
-      "sold_out": "ウェイトリストに参加",
+      "sold_out": "ウェイティングリストに登録",
       "unavailable": "利用できません",
       "vendor": "販売元",
       "video_exit_message": "{{ title }}は同じウィンドウの全画面表示ビデオで開きます。",
@@ -154,7 +154,7 @@
       "xr_button_label": "スペースに表示し、拡張現実ウィンドウにアイテムを読み込む",
       "pickup_availability": {
         "view_store_info": "ストア情報を表示する",
-        "check_other_stores": "別のストアでの出品状況を確認する",
+        "check_other_stores": "他の店舗での在庫状況を確認する",
         "pick_up_available": "受取が可能です",
         "pick_up_available_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>での受取が可能です。",
         "pick_up_unavailable_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>での受取は現在できません。",
@@ -173,7 +173,7 @@
       },
       "view_full_details": "詳細を表示する",
       "include_taxes": "税込み。",
-      "shipping_policy_html": "<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
+      "shipping_policy_html": "<a href=\"{{ link }}\">配送料</a>は購入手続き時に計算されます。",
       "stock_sold_out": "売り切れ",
       "stock_last_few": "残りわずか",
       "buy_it_now": "今すぐ購入"
@@ -185,7 +185,7 @@
       "apply": "適用",
       "clear": "クリア",
       "clear_all": "すべてクリア",
-      "from": "差出人",
+      "from": "最低価格",
       "filter_and_sort": "絞り込みと並び替え",
       "filter_by_label": "絞り込み:",
       "filter_button": "絞り込む",
@@ -195,8 +195,8 @@
       },
       "max_price": "最高価格は{{ price }}です",
       "product_count": {
-        "one": "{{ count }}個の商品の{{ product_count }}",
-        "other": "{{ count }}個の商品の{{ product_count }}"
+        "one": "{{ count }}個中{{ product_count }}個の商品",
+        "other": "{{ count }}個中{{ product_count }}個の商品"
       },
       "product_count_simple": {
         "one": "{{ count }}個の商品",
@@ -222,7 +222,7 @@
       },
       "title": "検索結果",
       "page": "ページ",
-      "products": "商品管理",
+      "products": "商品",
       "search_for": "「{{ terms }}」を検索",
       "results_with_count_and_term": {
         "one": "「{{ terms }}」の検索結果{{ count }}件",
@@ -266,7 +266,7 @@
       "note": "注文に関する特別な指示・備考",
       "checkout": "ご購入手続きへ",
       "empty": "カートは空です",
-      "cart_error": "カートをアップデートするときにエラーが発生しました。もう一度お試しください。",
+      "cart_error": "カートの更新中にエラーが発生しました。もう一度お試しください。",
       "cart_quantity_error_html": "このアイテムは [数量] 個しかカートに追加することができません。",
       "taxes_and_shipping_policy_at_checkout_html": "税と<a href=\"{{ link }}\">配送料</a>は購入手続き時に計算されます",
       "taxes_included_but_shipping_at_checkout": "税込みで、配送料は購入手続き時に計算されます",
@@ -278,10 +278,10 @@
         "total": "合計",
         "quantity": "数量"
       },
-      "update": "アップデート",
+      "update": "更新",
       "login": {
         "title": "アカウントをお持ちですか?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、チェックアウトがスピーディーに行えます。"
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、ご購入手続きがスムーズになります。"
       }
     },
     "footer": {
@@ -353,7 +353,7 @@
       "company": "会社",
       "address1": "住所1",
       "address2": "住所2",
-      "city": "市",
+      "city": "市区町村",
       "country": "国/地域",
       "province": "都道府県",
       "zip": "郵便番号",
@@ -438,12 +438,12 @@
   "gift_cards": {
     "issued": {
       "title": "{{ shop }}で利用可能な{{ value }}のギフトカードです。",
-      "subtext": "あなたのギフトカード",
+      "subtext": "ギフトカード",
       "gift_card_code": "ギフトカードコード",
       "shop_link": "買い物を続ける",
       "remaining_html": "残高: {{ balance }}",
       "add_to_apple_wallet": "Apple Walletに追加する",
-      "qr_image_alt": "QRコード: スキャンしてギフトカードにクーポンを使う",
+      "qr_image_alt": "QRコード: スキャンしてギフトカードを利用する",
       "copy_code": "コードをコピーする",
       "expired": "期限切れ",
       "copy_code_success": "コードは正常にコピーされました",
@@ -454,7 +454,7 @@
     "date_label": "{{ month }}{{ day }}日",
     "date_title": "配送日",
     "choose_date": "配送日を選択",
-    "join_waitlist": "ウェイトリストに参加",
+    "join_waitlist": "ウェイティングリストに登録",
     "date_options": {
       "asap": "できるだけ早く",
       "by_xmas": "クリスマスまでに"
