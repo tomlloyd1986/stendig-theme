@@ -99,9 +99,10 @@ try {
       f = await scrollAndWatch(p, 900)
       check(end(f).bottom <= 0 && partWay(f) >= 3, `${where}, the header did not slide out a second time`)
 
-      // Tabbing into the header while it is away brings it back.
+      // Tabbing into the header while it is away brings it back. Watched
+      // where focus leaves the page: a scroll down here would rightly hide it.
       await p.focus('.st-header__link')
-      f = await scrollAndWatch(p, 900, 700)
+      f = await scrollAndWatch(p, await p.evaluate(() => window.scrollY), 700)
       check(end(f).top === 0, `${where}, focusing a header link left the header out of sight`)
       await p.focus('#body-link')
 
