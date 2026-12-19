@@ -1198,7 +1198,7 @@
       "checkout": "結帳",
       "empty": "您的購物車是空的",
       "cart_error": "更新購物車時發生錯誤。請再試一次。",
-      "cart_quantity_error_html": "您只能將 [quantity] 個商品加入您的購物車。",
+      "cart_quantity_error_html": "此商品最多只能加入 [quantity] 件至購物車。",
       "taxes_and_shipping_policy_at_checkout_html": "結帳時計算稅金和<a href=\"{{ link }}\">運費</a>",
       "taxes_included_but_shipping_at_checkout": "內含稅金，結帳時計算運費",
       "taxes_included_and_shipping_policy_html": "內含稅金。結帳時計算<a href=\"{{ link }}\">運費</a>。",
@@ -1343,7 +1343,7 @@
       },
       "moderated": "請注意，留言須先通過審核才能發佈。",
       "comment_form_title": "發表留言",
-      "name": "名稱",
+      "name": "姓名",
       "email": "電子郵件",
       "message": "留言",
       "post": "送出留言",
@@ -1542,7 +1542,7 @@
       "password": "密碼",
       "title": "登入",
       "sign_in": "登入",
-      "submit": "提交"
+      "submit": "送出"
     },
     "order": {
       "title": "訂單 {{ name }}",

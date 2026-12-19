@@ -1189,14 +1189,14 @@
       "browse_journal": "Journal lesen"
     },
     "cart": {
-      "title": "Dein Warenkorb",
+      "title": "Ihr Warenkorb",
       "caption": "Artikel im Warenkorb",
       "remove_title": "{{ title }} entfernen",
       "subtotal": "Zwischensumme",
       "new_subtotal": "Neue Zwischensumme",
       "note": "Anmerkungen zur Bestellung",
       "checkout": "Zur Kasse",
-      "empty": "Dein Warenkorb ist leer",
+      "empty": "Ihr Warenkorb ist leer",
       "cart_error": "Beim Aktualisieren Ihres Warenkorbs ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
       "cart_quantity_error_html": "Sie können Ihrem Warenkorb nur [quantity] Stück dieses Artikels hinzufügen.",
       "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\">Versand</a> werden an der Kasse berechnet",
@@ -1212,7 +1212,7 @@
       "update": "Aktualisieren",
       "login": {
         "title": "Haben Sie ein Konto?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logge dich ein</a>, damit es beim Checkout schneller geht."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Melden Sie sich an</a>, damit es beim Checkout schneller geht."
       }
     },
     "footer": {
@@ -1254,7 +1254,7 @@
       "login_form_error": "Falsches Passwort!",
       "login_form_submit": "Betreten",
       "modal": "Passwort-Modal",
-      "admin_link_html": "Bist du der Shop-Inhaber? <a href=\"/admin\" class=\"link underlined-link\">Hier einloggen</a>",
+      "admin_link_html": "Gehört Ihnen dieser Shop? <a href=\"/admin\" class=\"link underlined-link\">Hier einloggen</a>",
       "powered_by_shopify_html": "Dieser Shop wird betrieben mit {{ shopify }}"
     },
     "social": {
@@ -1458,11 +1458,11 @@
         "other": "{{ count }} Ergebnisse"
       },
       "results_with_count_and_term": {
-        "one": "{{ count }} Ergebnis für \"{{ terms }}\" gefunden",
-        "other": "{{ count }} Ergebnisse für \"{{ terms }}\" gefunden"
+        "one": "{{ count }} Ergebnis für „{{ terms }}“ gefunden",
+        "other": "{{ count }} Ergebnisse für „{{ terms }}“ gefunden"
       },
       "title": "Suchergebnisse",
-      "search_for": "Nach \"{{ terms }}\" suchen"
+      "search_for": "Nach „{{ terms }}“ suchen"
     },
     "cart": {
       "cart": "Warenkorb"
@@ -1528,7 +1528,7 @@
       "cancel": "Abbrechen",
       "edit": "Bearbeiten",
       "delete": "Löschen",
-      "delete_confirm": "Bist du sicher, dass du diese Adresse löschen möchtest?"
+      "delete_confirm": "Möchten Sie diese Adresse wirklich löschen?"
     },
     "log_in": "Einloggen",
     "log_out": "Abmelden",

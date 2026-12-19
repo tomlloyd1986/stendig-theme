@@ -1196,14 +1196,14 @@
       "browse_journal": "Sfogli il journal"
     },
     "cart": {
-      "title": "Il tuo carrello",
+      "title": "Il Suo carrello",
       "caption": "Articoli nel carrello",
       "remove_title": "Rimuovi {{ title }}",
       "subtotal": "Subtotale",
       "new_subtotal": "Nuovo subtotale",
       "note": "Istruzioni speciali per l'ordine",
-      "checkout": "Check-out",
-      "empty": "Il tuo carrello è vuoto",
+      "checkout": "Alla cassa",
+      "empty": "Il Suo carrello è vuoto",
       "cart_error": "Si è verificato un errore durante l'aggiornamento del carrello. La preghiamo di riprovare.",
       "cart_quantity_error_html": "Può aggiungere soltanto [quantity] di questo articolo al carrello.",
       "taxes_and_shipping_policy_at_checkout_html": "Imposte e <a href=\"{{ link }}\">spese di spedizione</a> calcolate al momento del pagamento",
@@ -1219,7 +1219,7 @@
       "update": "Aggiorna",
       "login": {
         "title": "Ha un account?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Accedi</a> per un check-out più veloce."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Acceda</a> per completare l’acquisto più rapidamente."
       }
     },
     "footer": {
@@ -1240,7 +1240,7 @@
     "collection_template": {
       "empty": "Nessun prodotto trovato",
       "title": "Collezione",
-      "use_fewer_filters_html": "Utilizza meno filtri o <a class=\"{{ class }}\" href=\"{{ link }}\">cancella tutto</a>"
+      "use_fewer_filters_html": "Utilizzi meno filtri o <a class=\"{{ class }}\" href=\"{{ link }}\">cancelli tutto</a>"
     },
     "video": {
       "load_video": "Carica il video: {{ description }}"
@@ -1261,7 +1261,7 @@
       "login_form_error": "Password errata!",
       "login_form_submit": "Accedi",
       "modal": "Finestra della password",
-      "admin_link_html": "Sei il proprietario del negozio? <a href=\"/admin\" class=\"link underlined-link\">Accedi qui</a>",
+      "admin_link_html": "È il proprietario del negozio? <a href=\"/admin\" class=\"link underlined-link\">Acceda qui</a>",
       "powered_by_shopify_html": "Questo negozio sarà ospitato su {{ shopify }}"
     },
     "social": {
@@ -1282,7 +1282,7 @@
         "tiktok": "TikTok"
       }
     },
-    "continue_shopping": "Continua lo shopping",
+    "continue_shopping": "Continui gli acquisti",
     "pagination": {
       "label": "Navigazione tra le pagine",
       "page": "Pagina {{ number }}",
@@ -1315,7 +1315,7 @@
     }
   },
   "newsletter": {
-    "label": "Indirizzo email",
+    "label": "Indirizzo e-mail",
     "success": "Grazie per l'iscrizione",
     "button_label": "Si iscriva",
     "error": "Si è verificato un errore: la preghiamo di riprovare."
@@ -1374,7 +1374,7 @@
       "add_to_cart": "Aggiungi al carrello",
       "buy_it_now": "Acquisti ora",
       "description": "Descrizione",
-      "on_sale": "Vendita",
+      "on_sale": "In offerta",
       "product_variants": "Varianti di prodotto",
       "media": {
         "open_featured_media": "Apri i contenuti multimediali in evidenza nella modalità galleria",
@@ -1404,7 +1404,7 @@
       "price": {
         "from_price_html": "Da {{ price }}",
         "regular_price": "Prezzo di listino",
-        "sale_price": "Prezzo di vendita",
+        "sale_price": "Prezzo scontato",
         "unit_price": "Prezzo unitario"
       },
       "share": "Condividi questo prodotto",
@@ -1532,7 +1532,7 @@
       "set_default": "Imposta come indirizzo predefinito",
       "add": "Aggiungi indirizzo",
       "update": "Aggiorna indirizzo",
-      "cancel": "Chiudi",
+      "cancel": "Annulla",
       "edit": "Modifica",
       "delete": "Elimina",
       "delete_confirm": "Desidera davvero eliminare questo indirizzo?"

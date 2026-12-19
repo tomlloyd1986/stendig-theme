@@ -258,7 +258,7 @@
       "browse_journal": "ジャーナルを読む"
     },
     "cart": {
-      "title": "あなたのカート",
+      "title": "カート",
       "caption": "カートアイテム",
       "remove_title": "{{ title }}を削除する",
       "subtotal": "小計",
@@ -419,7 +419,7 @@
       "payment_status": "決済状況",
       "shipping_address": "配送先住所",
       "fulfillment_status": "発送状況",
-      "discount": "ディスカウント",
+      "discount": "割引",
       "shipping": "配送",
       "tax": "税",
       "product": "商品",
