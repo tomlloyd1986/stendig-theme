@@ -1397,7 +1397,7 @@
       "price": {
         "from_price_html": "Ab {{ price }}",
         "regular_price": "Normaler Preis",
-        "sale_price": "Verkaufspreis",
+        "sale_price": "Sonderpreis",
         "unit_price": "Grundpreis"
       },
       "share": "Dieses Produkt teilen",
