@@ -31,8 +31,9 @@
  * language — the markup reaches the filter, not a literal.
  *
  * AND A KEY ONLY THE ENGLISH FILE CARRIES reads English on every other
- * storefront. Twenty-six do today, the location picker's own words among
- * them. They are listed in the check and the list may only get SHORTER.
+ * storefront. Twenty-six did on 8 Sep 2026; one does since the owner's
+ * translations of 19 Dec. It is listed in the check and the list may only
+ * get SHORTER.
  *
  * Before the first change this reported twenty-three literals, and before the
  * second one baked-in button; it must.
@@ -110,11 +111,9 @@ check(missing.length === 0, `keys the theme asks \`t\` for that locales/en.defau
    overrides the theme's own file either way, so a value here never takes the
    decision away from that screen.
  *
- * Twenty-six of them are English on the live German site TODAY, the location
- * picker's own words among them: "Change location", "Rest of world", "Find
- * your country" and "All locations" all read in English on /de-eu, which is
- * the very copy the owner reported missing from Translations on 8 Sep 2026.
- * They are listed because they are known and because the list must only ever
+ * Twenty-six of them read English on the live German site on 8 Sep 2026; the
+ * owner translated all but one on 19 Dec. What is left is listed because it
+ * is known and because the list must only ever
  * get SHORTER: a key not on it fails this spike, so the next label added to
  * the theme cannot quietly join them. Take one off the list when it is
  * translated, in the locale files or on that screen.
@@ -124,32 +123,7 @@ check(missing.length === 0, `keys the theme asks \`t\` for that locales/en.defau
  * removed, so that taking the app away changes nothing a customer reads. */
 const PUBLISHED = ['de', 'fr', 'it', 'es', 'ko', 'zh-TW']
 const ENGLISH_ON_EVERY_STOREFRONT = new Set([
-  'accessibility.breadcrumb',
-  'blogs.article.video',
-  'blogs.journal.older',
-  'blogs.journal.pinned',
-  'general.slider.next_slide',
   'general.slider.of',
-  'general.slider.previous_slide',
-  'localization.all_locations',
-  'localization.change_location',
-  'localization.find_country',
-  'localization.location',
-  'localization.no_match',
-  'localization.rest_of_world',
-  'newsletter.error',
-  'products.product.media.gallery_viewer',
-  'products.product.media.load_image',
-  'products.product.media.load_model',
-  'products.product.media.load_video',
-  'products.product.stock_last_few',
-  'products.product.stock_sold_out',
-  'sections.grouped_grid.view_all',
-  'sections.header.browse_collection',
-  'sections.header.browse_journal',
-  'sections.header.collection',
-  'sections.header.resources',
-  'sections.press.eyebrow',
 ])
 /* Resolved by PATH and never off a flattened map: a COUNT is stored as a
    pluralisation object (`{ one, other }`), which flattening splits into
