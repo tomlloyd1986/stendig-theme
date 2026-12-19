@@ -1182,7 +1182,11 @@
       "cart_count": {
         "one": "{{ count }} article",
         "other": "{{ count }} articles"
-      }
+      },
+      "collection": "Collection",
+      "browse_collection": "Parcourir la collection",
+      "resources": "Ressources",
+      "browse_journal": "Parcourir le journal"
     },
     "cart": {
       "title": "Votre panier",
@@ -1194,7 +1198,7 @@
       "checkout": "Procéder au paiement",
       "empty": "Votre panier est vide",
       "cart_error": "Une erreur est survenue lors de l’actualisation de votre panier. Veuillez réessayer.",
-      "cart_quantity_error_html": "Vous ne pouvez ajouter que [quantité] de cet article à votre panier.",
+      "cart_quantity_error_html": "Vous ne pouvez ajouter que [quantity] de cet article à votre panier.",
       "taxes_and_shipping_policy_at_checkout_html": "Taxes et <a href=\"{{ link }}\">frais d'expédition</a> calculés lors du paiement",
       "taxes_included_but_shipping_at_checkout": "Taxes incluses et frais d'expédition calculés lors du paiement",
       "taxes_included_and_shipping_policy_html": "Taxes incluses. <a href=\"{{ link }}\">Frais d'expédition</a> calculés à l'étape de paiement.",
@@ -1233,17 +1237,23 @@
     },
     "video": {
       "load_video": "Charger la vidéo : {{ description }}"
+    },
+    "press": {
+      "eyebrow": "Dans la presse"
+    },
+    "grouped_grid": {
+      "view_all": "Tout voir"
     }
   },
   "general": {
     "password_page": {
       "login_form_heading": "Accéder à la boutique à l'aide d'un mot de passe :",
-      "login_password_button": "Saisir avec un mot de passe",
+      "login_password_button": "Entrer avec un mot de passe",
       "login_form_password_label": "Mot de passe",
       "login_form_password_placeholder": "Votre mot de passe",
       "login_form_error": "Mot de passe incorrect !",
-      "login_form_submit": "Saisir",
-      "modal": "Mot de passe modal",
+      "login_form_submit": "Entrer",
+      "modal": "Fenêtre de mot de passe",
       "admin_link_html": "La boutique vous appartient-elle ? <a href=\"/admin\" class=\"link underlined-link\">Se connecter ici</a>",
       "powered_by_shopify_html": "Cette boutique sera propulsée par {{ shopify }}"
     },
@@ -1280,8 +1290,8 @@
       "add": "Ajouter",
       "remove": "Supprimer",
       "shipping": "Livraison",
-      "calculated_at_checkout": "Calculée à la caisse",
-      "total": "Valeur totale",
+      "calculated_at_checkout": "Calculée lors du paiement",
+      "total": "Total",
       "add_both_checkout": "Ajouter les deux et payer",
       "checkout_without": "Payer sans cet article",
       "item_added": "Article ajouté au panier"
@@ -1291,12 +1301,17 @@
       "copy_to_clipboard": "Copier le lien",
       "share_url": "Lien",
       "success_message": "Lien copié dans le presse-papiers"
+    },
+    "slider": {
+      "next_slide": "Faire défiler vers la droite",
+      "previous_slide": "Faire défiler vers la gauche"
     }
   },
   "newsletter": {
     "label": "E-mail",
     "success": "Merci de votre inscription",
-    "button_label": "S'inscrire"
+    "button_label": "S'inscrire",
+    "error": "Une erreur s’est produite — veuillez réessayer."
   },
   "accessibility": {
     "skip_to_text": "Ignorer et passer au contenu",
@@ -1314,8 +1329,9 @@
     "next_slide": "Faire glisser vers la droite",
     "previous_slide": "Faire glisser vers la gauche",
     "loading": "Chargement en cours...",
-    "total_reviews": "total des critiques",
-    "star_reviews_info": "{{ rating_value }} sur {{ rating_max }} étoiles"
+    "total_reviews": "avis au total",
+    "star_reviews_info": "{{ rating_value }} sur {{ rating_max }} étoiles",
+    "breadcrumb": "Fil d’Ariane"
   },
   "blogs": {
     "article": {
@@ -1334,7 +1350,12 @@
       "back_to_blog": "Retour au blog",
       "share": "Partager cet article",
       "success": "Votre commentaire a bien été publié ! Merci !",
-      "success_moderated": "Votre commentaire a bien été publié. Nous le publierons sous peu, conformément au processus de modération de notre blog."
+      "success_moderated": "Votre commentaire a bien été envoyé. Nous le publierons sous peu, conformément au processus de modération de notre blog.",
+      "video": "Vidéo"
+    },
+    "journal": {
+      "pinned": "Épinglé",
+      "older": "Articles plus anciens"
     }
   },
   "onboarding": {
@@ -1344,15 +1365,19 @@
   "products": {
     "product": {
       "add_to_cart": "Ajouter au panier",
-      "buy_it_now": "Achetez-le maintenant",
+      "buy_it_now": "Acheter maintenant",
       "description": "Description",
-      "on_sale": "Vente",
+      "on_sale": "Promo",
       "product_variants": "Variantes de produits",
       "media": {
-        "open_featured_media": "Ouvrir les supports multimédia en vedette dans la vue de la galerie",
-        "open_media": "Ouvrir {{ index }} des supports multimédia dans la vue de la galerie",
+        "open_featured_media": "Ouvrir les supports multimédias en vedette dans la vue de la galerie",
+        "open_media": "Ouvrir le média {{ index }} dans la galerie",
         "play_model": "Lire la visionneuse 3D",
-        "play_video": "Lire la vidéo"
+        "play_video": "Lire la vidéo",
+        "gallery_viewer": "Visionneuse de la galerie",
+        "load_image": "Afficher l’image {{ index }} dans la galerie",
+        "load_model": "Afficher le modèle 3D {{ index }} dans la galerie",
+        "load_video": "Lire la vidéo {{ index }} dans la galerie"
       },
       "quantity": {
         "label": "Quantité",
@@ -1370,21 +1395,23 @@
         "refresh": "Actualiser"
       },
       "price": {
-        "from_price_html": "Du {{ price }}",
+        "from_price_html": "À partir de {{ price }}",
         "regular_price": "Prix habituel",
         "sale_price": "Prix soldé",
         "unit_price": "Prix unitaire"
       },
       "share": "Partager ce produit",
-      "sold_out": "Épuisé",
+      "sold_out": "Rejoindre la liste d'attente",
       "unavailable": "Non disponible",
       "vendor": "Distributeur",
       "video_exit_message": "{{ title }} ouvre la vidéo en plein écran dans la même fenêtre.",
       "view_full_details": "Afficher tous les détails",
-      "xr_button": "Afficher dans son espace",
+      "xr_button": "Afficher dans votre espace",
       "xr_button_label": "Affichage dans votre espace, charge l'article dans une fenêtre de réalité augmentée",
       "include_taxes": "Taxes incluses.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Frais d'expédition</a> calculés à l'étape de paiement."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frais d'expédition</a> calculés à l'étape de paiement.",
+      "stock_sold_out": "Épuisé",
+      "stock_last_few": "Derniers exemplaires"
     },
     "modal": {
       "label": "Galerie de supports multimédias"
@@ -1456,7 +1483,13 @@
     "country_label": "Pays/région",
     "language_label": "Langue",
     "update_language": "Mettre à jour la langue",
-    "update_country": "Mettre à jour le pays/la région"
+    "update_country": "Mettre à jour le pays/la région",
+    "location": "Emplacement",
+    "change_location": "Changer d’emplacement",
+    "find_country": "Rechercher votre pays",
+    "no_match": "Aucun pays ne correspond",
+    "rest_of_world": "Reste du monde",
+    "all_locations": "Tous les emplacements"
   },
   "customer": {
     "account": {
@@ -1519,7 +1552,7 @@
       "billing_address": "Adresse de facturation",
       "payment_status": "Statut de paiement",
       "shipping_address": "Adresse d'expédition",
-      "fulfillment_status": "Statut des commandes",
+      "fulfillment_status": "Statut d’expédition",
       "discount": "Réduction",
       "shipping": "Expédition",
       "tax": "Taxes",
@@ -1541,12 +1574,12 @@
       "order_number_link": "Numéro de commande {{ number }}",
       "date": "Date",
       "payment_status": "Statut des paiements",
-      "fulfillment_status": "Statut des commandes",
+      "fulfillment_status": "Statut d’expédition",
       "total": "Total",
       "none": "Vous n'avez encore passé aucune commande."
     },
     "recover_password": {
-      "title": "Réinitialiser son mot de passe",
+      "title": "Réinitialiser votre mot de passe",
       "subtext": "Nous vous ferons parvenir un e-mail pour réinitialiser votre mot de passe",
       "success": "Nous vous avons envoyé un e-mail contenant un lien pour mettre à jour votre mot de passe."
     },
@@ -1591,17 +1624,17 @@
       "by_xmas": "Avant Noël"
     },
     "months": {
-      "jan": "janv",
+      "jan": "janv.",
       "feb": "févr",
       "mar": "mars",
-      "apr": "avr",
+      "apr": "avr.",
       "may": "mai",
       "jun": "juin",
-      "jul": "juil",
+      "jul": "juil.",
       "aug": "août",
-      "sep": "sept",
-      "oct": "oct",
-      "nov": "nov",
+      "sep": "sept.",
+      "oct": "oct.",
+      "nov": "nov.",
       "dec": "déc"
     }
   }

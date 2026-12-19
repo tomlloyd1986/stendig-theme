@@ -10,7 +10,7 @@
 {
   "general": {
     "password_page": {
-      "login_form_heading": "パスワードを入力してストアにアクセスする。",
+      "login_form_heading": "パスワードを入力してストアにアクセス",
       "login_password_button": "パスワードを入力してアクセスする",
       "login_form_password_label": "パスワード",
       "login_form_password_placeholder": "あなたのパスワード",
@@ -53,7 +53,7 @@
       "add": "追加",
       "remove": "削除",
       "shipping": "配送料",
-      "calculated_at_checkout": "チェックアウト時に計算",
+      "calculated_at_checkout": "購入手続き時に計算",
       "total": "合計金額",
       "add_both_checkout": "両方追加して購入手続きへ",
       "checkout_without": "追加せずに購入手続きへ",
@@ -65,12 +65,17 @@
       "share_url": "リンク",
       "success_message": "リンクがクリップボードにコピーされました",
       "close": "共有を閉じる"
+    },
+    "slider": {
+      "next_slide": "右へスクロール",
+      "previous_slide": "左へスクロール"
     }
   },
   "newsletter": {
     "label": "メール",
     "success": "ご登録ありがとうございます",
-    "button_label": "登録"
+    "button_label": "登録",
+    "error": "エラーが発生しました。もう一度お試しください。"
   },
   "accessibility": {
     "skip_to_text": "コンテンツに進む",
@@ -78,7 +83,7 @@
     "unit_price_separator": "あたり",
     "vendor": "販売元:",
     "error": "エラー",
-    "refresh_page": "選択結果を選ぶと、ページが全面的に更新されます。",
+    "refresh_page": "選択すると、ページ全体が再読み込みされます。",
     "link_messages": {
       "new_window": "新しいウィンドウで開きます。",
       "external": "外部のウェブサイトを開きます。"
@@ -89,7 +94,8 @@
     "of": "/",
     "skip_to_product_info": "商品情報にスキップ",
     "total_reviews": "レビュー数の合計",
-    "star_reviews_info": "{{ rating_max }}つ星中{{ rating_value }}つ"
+    "star_reviews_info": "{{ rating_max }}つ星中{{ rating_value }}つ",
+    "breadcrumb": "パンくずリスト"
   },
   "blogs": {
     "article": {
@@ -109,7 +115,12 @@
       "back_to_blog": "ブログに戻る",
       "share": "この記事を共有する",
       "success": "コメントが投稿されました。ありがとうございます。",
-      "success_moderated": "コメントが投稿されました。ブログが管理されているため、しばらくしてから公開されます。"
+      "success_moderated": "コメントが投稿されました。コメントは確認後に公開されるため、しばらくしてから公開されます。",
+      "video": "動画"
+    },
+    "journal": {
+      "pinned": "固定表示",
+      "older": "過去の記事"
     }
   },
   "onboarding": {
@@ -135,7 +146,7 @@
         "unit_price": "単価"
       },
       "share": "この商品を共有する",
-      "sold_out": "売り切れ",
+      "sold_out": "ウェイティングリストに登録",
       "unavailable": "利用できません",
       "vendor": "販売元",
       "video_exit_message": "{{ title }}は同じウィンドウの全画面表示ビデオで開きます。",
@@ -143,7 +154,7 @@
       "xr_button_label": "スペースに表示し、拡張現実ウィンドウにアイテムを読み込む",
       "pickup_availability": {
         "view_store_info": "ストア情報を表示する",
-        "check_other_stores": "別のストアでの出品状況を確認する",
+        "check_other_stores": "他の店舗での在庫状況を確認する",
         "pick_up_available": "受取が可能です",
         "pick_up_available_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>での受取が可能です。",
         "pick_up_unavailable_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>での受取は現在できません。",
@@ -154,11 +165,18 @@
         "open_featured_media": "ギャラリービューで掲載されているメディアを開く",
         "open_media": "ギャラリービューで掲載されているメディア{{ index }}を開く",
         "play_model": "3Dビューアーの再生",
-        "play_video": "ビデオを再生"
+        "play_video": "ビデオを再生",
+        "gallery_viewer": "ギャラリー表示",
+        "load_image": "ギャラリーで{{ index }}番目の画像を表示します",
+        "load_model": "ギャラリーで{{ index }}番目の3Dモデルを表示します",
+        "load_video": "ギャラリーで{{ index }}番目の動画を再生します"
       },
       "view_full_details": "詳細を表示する",
       "include_taxes": "税込み。",
-      "shipping_policy_html": "<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。"
+      "shipping_policy_html": "<a href=\"{{ link }}\">配送料</a>は購入手続き時に計算されます。",
+      "stock_sold_out": "売り切れ",
+      "stock_last_few": "残りわずか",
+      "buy_it_now": "今すぐ購入"
     },
     "modal": {
       "label": "メディアギャラリー"
@@ -167,7 +185,7 @@
       "apply": "適用",
       "clear": "クリア",
       "clear_all": "すべてクリア",
-      "from": "差出人",
+      "from": "最低価格",
       "filter_and_sort": "絞り込みと並び替え",
       "filter_by_label": "絞り込み:",
       "filter_button": "絞り込む",
@@ -177,8 +195,8 @@
       },
       "max_price": "最高価格は{{ price }}です",
       "product_count": {
-        "one": "{{ count }}個の商品の{{ product_count }}",
-        "other": "{{ count }}個の商品の{{ product_count }}"
+        "one": "{{ count }}個中{{ product_count }}個の商品",
+        "other": "{{ count }}個中{{ product_count }}個の商品"
       },
       "product_count_simple": {
         "one": "{{ count }}個の商品",
@@ -204,7 +222,7 @@
       },
       "title": "検索結果",
       "page": "ページ",
-      "products": "商品管理",
+      "products": "商品",
       "search_for": "「{{ terms }}」を検索",
       "results_with_count_and_term": {
         "one": "「{{ terms }}」の検索結果{{ count }}件",
@@ -233,10 +251,14 @@
       "cart_count": {
         "one": "{{ count }} 点",
         "other": "{{ count }} 点"
-      }
+      },
+      "collection": "コレクション",
+      "browse_collection": "コレクションを見る",
+      "resources": "お役立ち情報",
+      "browse_journal": "ジャーナルを読む"
     },
     "cart": {
-      "title": "あなたのカート",
+      "title": "カート",
       "caption": "カートアイテム",
       "remove_title": "{{ title }}を削除する",
       "subtotal": "小計",
@@ -244,8 +266,8 @@
       "note": "注文に関する特別な指示・備考",
       "checkout": "ご購入手続きへ",
       "empty": "カートは空です",
-      "cart_error": "カートをアップデートするときにエラーが発生しました。もう一度お試しください。",
-      "cart_quantity_error_html": "このアイテムは [数量] 個しかカートに追加することができません。",
+      "cart_error": "カートの更新中にエラーが発生しました。もう一度お試しください。",
+      "cart_quantity_error_html": "このアイテムは [quantity] 個しかカートに追加することができません。",
       "taxes_and_shipping_policy_at_checkout_html": "税と<a href=\"{{ link }}\">配送料</a>は購入手続き時に計算されます",
       "taxes_included_but_shipping_at_checkout": "税込みで、配送料は購入手続き時に計算されます",
       "taxes_included_and_shipping_policy_html": "税込み。<a href=\"{{ link }}\">配送料</a>は購入手続き時に計算されます。",
@@ -256,10 +278,10 @@
         "total": "合計",
         "quantity": "数量"
       },
-      "update": "アップデート",
+      "update": "更新",
       "login": {
         "title": "アカウントをお持ちですか?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、チェックアウトがスピーディーに行えます。"
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、ご購入手続きがスムーズになります。"
       }
     },
     "footer": {
@@ -285,13 +307,25 @@
     },
     "video": {
       "load_video": "動画を読み込む: {{ description }}"
+    },
+    "press": {
+      "eyebrow": "メディア掲載"
+    },
+    "grouped_grid": {
+      "view_all": "すべて見る"
     }
   },
   "localization": {
     "country_label": "国/地域",
     "language_label": "言語",
     "update_language": "言語を更新する",
-    "update_country": "国/地域を更新する"
+    "update_country": "国/地域を更新する",
+    "location": "地域",
+    "change_location": "地域を変更",
+    "find_country": "国を検索",
+    "no_match": "該当する国がありません",
+    "rest_of_world": "その他の地域",
+    "all_locations": "すべての地域"
   },
   "customer": {
     "account": {
@@ -319,7 +353,7 @@
       "company": "会社",
       "address1": "住所1",
       "address2": "住所2",
-      "city": "市",
+      "city": "市区町村",
       "country": "国/地域",
       "province": "都道府県",
       "zip": "郵便番号",
@@ -385,7 +419,7 @@
       "payment_status": "決済状況",
       "shipping_address": "配送先住所",
       "fulfillment_status": "発送状況",
-      "discount": "ディスカウント",
+      "discount": "割引",
       "shipping": "配送",
       "tax": "税",
       "product": "商品",
@@ -404,12 +438,12 @@
   "gift_cards": {
     "issued": {
       "title": "{{ shop }}で利用可能な{{ value }}のギフトカードです。",
-      "subtext": "あなたのギフトカード",
+      "subtext": "ギフトカード",
       "gift_card_code": "ギフトカードコード",
       "shop_link": "買い物を続ける",
       "remaining_html": "残高: {{ balance }}",
       "add_to_apple_wallet": "Apple Walletに追加する",
-      "qr_image_alt": "QRコード: スキャンしてギフトカードにクーポンを使う",
+      "qr_image_alt": "QRコード: スキャンしてギフトカードを利用する",
       "copy_code": "コードをコピーする",
       "expired": "期限切れ",
       "copy_code_success": "コードは正常にコピーされました",
@@ -420,7 +454,7 @@
     "date_label": "{{ month }}{{ day }}日",
     "date_title": "配送日",
     "choose_date": "配送日を選択",
-    "join_waitlist": "ウェイトリストに参加",
+    "join_waitlist": "ウェイティングリストに登録",
     "date_options": {
       "asap": "できるだけ早く",
       "by_xmas": "クリスマスまでに"

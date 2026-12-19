@@ -45,7 +45,7 @@
         "autocomplete_title": "建議",
         "autocomplete_single_item": "可提供 1 項商品",
         "autocomplete_multi_item": "可提供 {{number}} 項商品",
-        "autocomplete_selection": "{{number}} \/ {{total}}",
+        "autocomplete_selection": "{{number}} / {{total}}",
         "autocomplete_close": "關閉建議",
         "forwarding_indicator": {
           "new_window": "在新視窗中開啟。",
@@ -78,8 +78,8 @@
         "address2_label": "公寓、套房等",
         "optional_address2_label": "公寓、套房等 (選填)",
         "city_label": "市",
-        "country_label": "國家\/地區",
-        "country_code": "國家\/地區代碼",
+        "country_label": "國家/地區",
+        "country_code": "國家/地區代碼",
         "province_label": "省",
         "province_placeholder": "省",
         "county_label": "郡",
@@ -95,8 +95,8 @@
         "governorate_placeholder": "省",
         "emirate_label": "大公國",
         "emirate_placeholder": "大公國",
-        "state_and_territory_label": "州\/地區",
-        "state_and_territory_placeholder": "州\/地區",
+        "state_and_territory_label": "州/地區",
+        "state_and_territory_placeholder": "州/地區",
         "phone_label": "電話",
         "optional_phone_label": "電話 (選填)",
         "phone_placeholder": "電話",
@@ -176,11 +176,11 @@
         "gift_card_has_been_removed": "禮品卡已移除",
         "gift_card_subscriptions_notice": "禮品卡僅會套用至您的第一筆付款",
         "discount_already_applied": "折扣已套用至此訂單。您無法新增其他折扣。",
-        "cart_does_not_meet_discount_requirements_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}<\/strong> 不適用於您購物車中的商品",
-        "discount_requires_customer_notice": "輸入您的運送資訊，以套用折扣代碼 <strong style=\"text-transform:uppercase\">%{code}<\/strong>",
-        "customer_does_not_meet_discount_requirements_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}<\/strong> 目前無法使用",
-        "shipping_information_does_not_meet_discount_requirements_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}<\/strong> 不適用於您的運送地址",
-        "customer_already_used_once_per_customer_discount_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}<\/strong> 已被使用",
+        "cart_does_not_meet_discount_requirements_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}</strong> 不適用於您購物車中的商品",
+        "discount_requires_customer_notice": "輸入您的運送資訊，以套用折扣代碼 <strong style=\"text-transform:uppercase\">%{code}</strong>",
+        "customer_does_not_meet_discount_requirements_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}</strong> 目前無法使用",
+        "shipping_information_does_not_meet_discount_requirements_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}</strong> 不適用於您的運送地址",
+        "customer_already_used_once_per_customer_discount_notice": "折扣代碼 <strong style=\"text-transform:uppercase\">%{code}</strong> 已被使用",
         "subtotal_label": "小計",
         "shipping_label": "運送",
         "pickup_label": "已集貨",
@@ -338,8 +338,8 @@
         "name_on_card_label": "卡片上登載的姓名",
         "name_on_card_placeholder": "卡片上登載的姓名",
         "card_expired": "已到期",
-        "card_expiry_label": "到期日 (MM \/ YY)",
-        "card_expiry_placeholder": "到期日 (MM \/ YY)",
+        "card_expiry_label": "到期日 (MM / YY)",
+        "card_expiry_placeholder": "到期日 (MM / YY)",
         "credit_card_start_month": "開始月份",
         "credit_card_start_year": "開始年份",
         "delete_customer_mandate_modal_title": "是否要移除此卡片？",
@@ -355,8 +355,8 @@
         "card_verification_value_explanation": "3 位數安全碼通常位於卡片背面。美國運通卡的 4 位數安全碼位於卡片正面。",
         "card_verification_value_explanation_amex": "4 位數安全碼位於卡片正面",
         "card_verification_value_explanation_other": "3 位數安全碼位於卡片背面",
-        "card_start_label": "發卡日期 (MM \/ YY)",
-        "card_start_placeholder": "發卡日期 (MM \/ YY)",
+        "card_start_label": "發卡日期 (MM / YY)",
+        "card_start_placeholder": "發卡日期 (MM / YY)",
         "card_issue_number_label": "發卡號碼",
         "card_issue_number_placeholder": "發卡號碼",
         "card_change_label": "變更",
@@ -368,7 +368,7 @@
         "different_credit_card_label": "使用其他信用卡",
         "same_billing_address_label": "與運送地址相同",
         "different_billing_address_label": "使用其他帳單地址",
-        "free_order_notice_html": "您的訂單為<strong>免費<\/strong>。不須付款。",
+        "free_order_notice_html": "您的訂單為<strong>免費</strong>。不須付款。",
         "express_checkout_free_order": "您不需要為免費訂單支付任何費用。",
         "order_covered_by_gift_cards_notice": {
           "one": "您的禮品卡可涵蓋您的訂單。",
@@ -382,8 +382,8 @@
         "no_js_credit_card_fields_redirect_hint": "系統會將您重新導向，以新增您的付款資訊。",
         "card_fields_container_prefix": "欄位內容：",
         "card_fields_unavailable_html": {
-          "one": "信用卡和簽帳卡付款目前無法使用。<br>請<a href=\"%{current_url}\">重新整理此頁面<\/a>或稍後再試一次。",
-          "other": "信用卡和簽帳卡付款目前無法使用。<br>請<a href=\"%{current_url}\">重新整理此頁面<\/a>或改用其他付款方式。"
+          "one": "信用卡和簽帳卡付款目前無法使用。<br>請<a href=\"%{current_url}\">重新整理此頁面</a>或稍後再試一次。",
+          "other": "信用卡和簽帳卡付款目前無法使用。<br>請<a href=\"%{current_url}\">重新整理此頁面</a>或改用其他付款方式。"
         },
         "card_fields_processing_error": "處理付款時發生問題。請嘗試重新整理此頁面或檢查您的網路連線。",
         "technical_error": "由於發生技術問題，目前無法處理付款。請在幾分鐘後再試一次。",
@@ -403,7 +403,7 @@
         "subscription_card_update_agreement_label": "變更付款方式將會更新您的訂閱方案和未來的定期付款。",
         "subscription_agreement_label": "我瞭解我正在同意訂閱。這麼做會更新清單列出的價格與付款頻率，直到訂閱期滿或 %{cancelled} 為止。",
         "subscription_agreement_cancelled": "已取消",
-        "subscription_agreement_label_html": "我瞭解我正在同意訂閱。這麼做會更新所列出的價格與支付頻率，直到訂閱期滿或\n<a class=\"link--small\" data-modal=\"true\" data-title-text=\"%{subscription_policy}\" href=\"%{policy_href}\">取消訂閱<\/a>為止。\n",
+        "subscription_agreement_label_html": "我瞭解我正在同意訂閱。這麼做會更新所列出的價格與支付頻率，直到訂閱期滿或\n<a class=\"link--small\" data-modal=\"true\" data-title-text=\"%{subscription_policy}\" href=\"%{policy_href}\">取消訂閱</a>為止。\n",
         "change_currency_section_description": "選取幣別選項",
         "no_real_orders_dev_store": "此商店不能接受實際訂單，也無法處理實際付款。",
         "waiting_on_payment_methods": "正在取得可用的付款方式......",
@@ -431,7 +431,7 @@
       },
       "payment_summary": {
         "gift_card_current_balance_notice": "目前餘額：%{amount}",
-        "credit_card_expires_on_notice": "於 %{month}\/%{year} 到期",
+        "credit_card_expires_on_notice": "於 %{month}/%{year} 到期",
         "express_payment_gateway_label": "Express",
         "manual_payment_gateway_label": "手動",
         "billing_address_title": "帳單地址",
@@ -448,9 +448,9 @@
         "address_address1_blank": "輸入地址",
         "address_address2_blank": "輸入公寓、套房等。",
         "address_city_blank": "輸入城市",
-        "address_country_blank": "選擇一個國家\/地區",
-        "address_country_not_supported": "我們目前無法運送至此國家\/地區。請輸入新的運送地址，然後再試一次。",
-        "address_province_blank": "選擇州\/省",
+        "address_country_blank": "選擇一個國家/地區",
+        "address_country_not_supported": "我們目前無法運送至此國家/地區。請輸入新的運送地址，然後再試一次。",
+        "address_province_blank": "選擇州/省",
         "address_company_blank": "輸入公司名稱",
         "address_phone_blank": "輸入有效的電話號碼",
         "address_zip_blank": "輸入郵遞區號",
@@ -840,7 +840,7 @@
         "currency_not_supported_by_shop": "您所選的貨幣已無法使用。所有價格目前以 %{currency_code} 顯示。"
       },
       "change_country": {
-        "cart_updated_based_on_country": "系統已根據您的收件地國家\/地區更新了您的購物車。"
+        "cart_updated_based_on_country": "系統已根據您的收件地國家/地區更新了您的購物車。"
       },
       "tips": {
         "title": "加上小費",
@@ -934,7 +934,7 @@
       "prefecture": "縣",
       "province": "省",
       "state": "州",
-      "state_and_territory": "州\/地區",
+      "state_and_territory": "州/地區",
       "county": "郡",
       "emirate": "大公國",
       "governorate": "省",
@@ -992,7 +992,7 @@
       "expired": "已過期",
       "invalid_start_date_or_issue_number_for_debit": "必須提供有效的開始日期或發卡號碼",
       "invalid_expiry_year": "不是有效的到期年份",
-      "reset_password_html": "此電子郵件地址已與一個帳戶相關聯。如果您擁有此帳戶，可以<a href=\"\/account\/login#recover\">重設密碼<\/a>",
+      "reset_password_html": "此電子郵件地址已與一個帳戶相關聯。如果您擁有此帳戶，可以<a href=\"/account/login#recover\">重設密碼</a>",
       "verify_email": "我們已傳送電子郵件至 %{customer_email}，請按一下信中所附的連結以驗證您的電子郵件地址。"
     },
     "notices": {
@@ -1039,7 +1039,7 @@
           "declined": "付款遭拒",
           "inventory": "無法供貨",
           "fraud": "詐騙訂單",
-          "customer": "客戶已變更\/取消的訂單",
+          "customer": "客戶已變更/取消的訂單",
           "other": "其他"
         },
         "cash_on_delivery": "貨到付款 (COD)"
@@ -1054,7 +1054,7 @@
         "too_many_line_items_error": "您的購物車不能含有超過 %{max} 項商品。",
         "link_expired": "連結已失效",
         "link_no_longer_exists": "連結已不存在。",
-        "stock_problems_html": "一或多個商品已下架。我們已提供<a href='%{link}'>更新的購物車<\/a>。",
+        "stock_problems_html": "一或多個商品已下架。我們已提供<a href='%{link}'>更新的購物車</a>。",
         "changed": "購物車已變更",
         "items_changed": "一或多項商品已變更。",
         "product_sold_out": "產品「%{name}」已售罄。",
@@ -1087,29 +1087,29 @@
       },
       "open_tracking": {
         "opt_in": {
-          "opted_in_html": "<b>您已選擇加入電子郵件開啟追蹤。<\/b>",
+          "opted_in_html": "<b>您已選擇加入電子郵件開啟追蹤。</b>",
           "visibility": "系統會匿名顯示電子郵件開啟率報告。我們只會看到您在彙整的電子郵件開啟率中，是否有開啟電子郵件。",
-          "opt_out_html": "若您不想分享此資訊，可以<a style='text-decoration:underline;' href='%{link}'>退出<\/a>電子郵件開啟追蹤。",
+          "opt_out_html": "若您不想分享此資訊，可以<a style='text-decoration:underline;' href='%{link}'>退出</a>電子郵件開啟追蹤。",
           "preview_bar": "您正在預覽顧客選擇加入電子郵件開啟追蹤時會看到的內容。"
         },
         "opt_out": {
-          "opted_out_html": "<b>您已選擇退出電子郵件開啟追蹤。<\/b>",
+          "opted_out_html": "<b>您已選擇退出電子郵件開啟追蹤。</b>",
           "visibility": "我們不會看到您是否有開啟我們的電子郵件。",
-          "opt_in_html": "選擇<a style='text-decoration:underline;' href='%{link}'>加入<\/a>電子郵件開啟追蹤。",
+          "opt_in_html": "選擇<a style='text-decoration:underline;' href='%{link}'>加入</a>電子郵件開啟追蹤。",
           "preview_bar": "您正在預覽顧客選擇退出電子郵件開啟追蹤時會看到的內容。"
         },
         "no_longer_track": {
-          "status_html": "<b>我們不再追蹤電子郵件開啟次數。<\/b>",
+          "status_html": "<b>我們不再追蹤電子郵件開啟次數。</b>",
           "privacy_policy": "傳送此電子郵件後，我們已更新隱私權政策並不再追蹤開啟次數。"
         },
         "track": {
-          "status_html": "<b>系統會提供電子郵件開啟追蹤報告。<\/b>",
+          "status_html": "<b>系統會提供電子郵件開啟追蹤報告。</b>",
           "visibility": "我們只會看到您在電子郵件總開啟率中，是否有開啟電子郵件。"
         },
         "updated_policy": {
-          "status_html": "<b>系統會提供電子郵件開啟追蹤報告。<\/b>",
+          "status_html": "<b>系統會提供電子郵件開啟追蹤報告。</b>",
           "visibility": "我們已更新政策，目前已開始追蹤電子郵件開啟次數。系統會匿名顯示電子郵件開啟率報告。我們只會看到您在電子郵件總開啟率中，是否有開啟電子郵件。",
-          "opt_out_html": "若您不想分享此資訊，可以<a style='text-decoration:underline;' href='%{link}'>取消訂閱。<\/a>"
+          "opt_out_html": "若您不想分享此資訊，可以<a style='text-decoration:underline;' href='%{link}'>取消訂閱。</a>"
         }
       }
     },
@@ -1182,7 +1182,11 @@
       "cart_count": {
         "one": "{{ count }} 件商品",
         "other": "{{ count }} 件商品"
-      }
+      },
+      "collection": "系列",
+      "browse_collection": "瀏覽系列商品",
+      "resources": "相關資訊",
+      "browse_journal": "瀏覽專欄文章"
     },
     "cart": {
       "title": "您的購物車",
@@ -1194,10 +1198,10 @@
       "checkout": "結帳",
       "empty": "您的購物車是空的",
       "cart_error": "更新購物車時發生錯誤。請再試一次。",
-      "cart_quantity_error_html": "您只能將 [quantity] 個商品加入您的購物車。",
-      "taxes_and_shipping_policy_at_checkout_html": "結帳時計算稅金和<a href=\"{{ link }}\">運費<\/a>",
+      "cart_quantity_error_html": "此商品最多只能加入 [quantity] 件至購物車。",
+      "taxes_and_shipping_policy_at_checkout_html": "結帳時計算稅金和<a href=\"{{ link }}\">運費</a>",
       "taxes_included_but_shipping_at_checkout": "內含稅金，結帳時計算運費",
-      "taxes_included_and_shipping_policy_html": "內含稅金。結帳時計算<a href=\"{{ link }}\">運費<\/a>。",
+      "taxes_included_and_shipping_policy_html": "內含稅金。結帳時計算<a href=\"{{ link }}\">運費</a>。",
       "taxes_and_shipping_at_checkout": "結帳時計算稅金和運費",
       "headings": {
         "product": "產品",
@@ -1208,7 +1212,7 @@
       "update": "更新",
       "login": {
         "title": "是否有帳號？",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">登入<\/a>以加速結帳。"
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">登入</a>以加速結帳。"
       }
     },
     "footer": {
@@ -1229,10 +1233,16 @@
     "collection_template": {
       "empty": "找不到任何產品",
       "title": "商品系列",
-      "use_fewer_filters_html": "使用較少篩選條件或<a class=\"{{ class }}\" href=\"{{ link }}\">清除全部<\/a>"
+      "use_fewer_filters_html": "使用較少篩選條件或<a class=\"{{ class }}\" href=\"{{ link }}\">清除全部</a>"
     },
     "video": {
       "load_video": "載入影片：{{ description }}"
+    },
+    "press": {
+      "eyebrow": "媒體報導"
+    },
+    "grouped_grid": {
+      "view_all": "查看全部"
     }
   },
   "general": {
@@ -1242,9 +1252,9 @@
       "login_form_password_label": "密碼",
       "login_form_password_placeholder": "您的密碼",
       "login_form_error": "密碼錯誤！",
-      "login_form_submit": "輸入",
-      "modal": "密碼強制回應",
-      "admin_link_html": "您是商店擁有人嗎？<a href=\"\/admin\" class=\"link underlined-link\">請在此登入<\/a>",
+      "login_form_submit": "進入",
+      "modal": "密碼視窗",
+      "admin_link_html": "您是商店擁有人嗎？<a href=\"/admin\" class=\"link underlined-link\">請在此登入</a>",
       "powered_by_shopify_html": "本商店由 {{ shopify }} 提供技術支援"
     },
     "social": {
@@ -1281,7 +1291,7 @@
       "remove": "移除",
       "shipping": "運費",
       "calculated_at_checkout": "結帳時計算",
-      "total": "總價值",
+      "total": "總計",
       "add_both_checkout": "一起加入並結帳",
       "checkout_without": "不加入直接結帳",
       "item_added": "商品已加入購物車"
@@ -1291,16 +1301,21 @@
       "copy_to_clipboard": "複製連結",
       "share_url": "連結",
       "success_message": "連結已複製到剪貼簿"
+    },
+    "slider": {
+      "next_slide": "向右捲動",
+      "previous_slide": "向左捲動"
     }
   },
   "newsletter": {
     "label": "電子郵件",
     "success": "感謝您訂閱",
-    "button_label": "訂閱"
+    "button_label": "訂閱",
+    "error": "發生錯誤，請再試一次。"
   },
   "accessibility": {
     "skip_to_text": "跳至內容",
-    "skip_to_product_info": "略過產品資訊",
+    "skip_to_product_info": "跳至產品資訊",
     "close": "關閉",
     "unit_price_separator": "每",
     "vendor": "廠商：",
@@ -1311,11 +1326,12 @@
       "external": "開啟外部網站。"
     },
     "of": "的",
-    "next_slide": "投影片右側",
-    "previous_slide": "投影片左側",
+    "next_slide": "向右捲動",
+    "previous_slide": "向左捲動",
     "loading": "載入中......",
-    "total_reviews": "評論總次數",
-    "star_reviews_info": "{{ rating_value }} 顆星 (最高 {{ rating_max }} 顆星)"
+    "total_reviews": "評論總數",
+    "star_reviews_info": "{{ rating_value }} 顆星 (最高 {{ rating_max }} 顆星)",
+    "breadcrumb": "導覽路徑"
   },
   "blogs": {
     "article": {
@@ -1327,14 +1343,19 @@
       },
       "moderated": "請注意，留言須先通過審核才能發佈。",
       "comment_form_title": "發表留言",
-      "name": "名稱",
+      "name": "姓名",
       "email": "電子郵件",
       "message": "留言",
-      "post": "貼文留言",
+      "post": "送出留言",
       "back_to_blog": "返回網誌",
       "share": "分享此文章",
       "success": "您已成功留言！感謝您！",
-      "success_moderated": "您已成功留言。由於我們的網誌有人管理，因此過一段時間後才會進行發佈。"
+      "success_moderated": "您已成功留言。由於留言須經審核，稍後才會公開。",
+      "video": "影片"
+    },
+    "journal": {
+      "pinned": "置頂",
+      "older": "更早的文章"
     }
   },
   "onboarding": {
@@ -1346,26 +1367,30 @@
       "add_to_cart": "加入購物車",
       "buy_it_now": "立即購買",
       "description": "說明",
-      "on_sale": "銷售額",
-      "product_variants": "產品子類",
+      "on_sale": "特價",
+      "product_variants": "商品款式",
       "media": {
         "open_featured_media": "開啟圖庫檢視中的精選多媒體檔案",
         "open_media": "開啟圖庫檢視中的多媒體檔案 {{ index }}",
         "play_model": "播放 3D 檢視器",
-        "play_video": "播放影片"
+        "play_video": "播放影片",
+        "gallery_viewer": "圖片瀏覽器",
+        "load_image": "在圖片瀏覽器中顯示第 {{ index }} 張圖片",
+        "load_model": "在圖片瀏覽器中顯示第 {{ index }} 個立體模型",
+        "load_video": "在圖片瀏覽器中播放第 {{ index }} 部影片"
       },
       "quantity": {
         "label": "數量",
         "input_label": "{{ product }} 數量",
-        "increase": "{{ product }} 數量增加",
-        "decrease": "{{ product }} 數量減少"
+        "increase": "增加 {{ product }} 的數量",
+        "decrease": "減少 {{ product }} 的數量"
       },
       "pickup_availability": {
         "view_store_info": "檢視商店資訊",
         "check_other_stores": "查看其他商店的供貨情況",
         "pick_up_available": "可提供取貨服務",
-        "pick_up_available_at_html": "可提供 <span class=\"color-foreground\">{{ location_name }}<\/span> 的取貨服務",
-        "pick_up_unavailable_at_html": "目前無法提供 <span class=\"color-foreground\">{{ location_name }}<\/span> 的取貨服務",
+        "pick_up_available_at_html": "可提供 <span class=\"color-foreground\">{{ location_name }}</span> 的取貨服務",
+        "pick_up_unavailable_at_html": "目前無法提供 <span class=\"color-foreground\">{{ location_name }}</span> 的取貨服務",
         "unavailable": "無法載入取貨服務供應情況",
         "refresh": "重新整理"
       },
@@ -1376,7 +1401,7 @@
         "unit_price": "單價"
       },
       "share": "分享產品",
-      "sold_out": "售罄",
+      "sold_out": "加入候補名單",
       "unavailable": "無法供貨",
       "vendor": "廠商",
       "video_exit_message": "{{ title }} 在同一視窗開啟全螢幕影片。",
@@ -1384,7 +1409,9 @@
       "xr_button": "在您的空間中檢視",
       "xr_button_label": "在您的空間中檢視，可將商品載入擴增實境視窗",
       "include_taxes": "內含稅金。",
-      "shipping_policy_html": "結帳時計算<a href=\"{{ link }}\">運費<\/a>。"
+      "shipping_policy_html": "結帳時計算<a href=\"{{ link }}\">運費</a>。",
+      "stock_sold_out": "售罄",
+      "stock_last_few": "最後幾件"
     },
     "modal": {
       "label": "媒體庫"
@@ -1393,7 +1420,7 @@
       "apply": "套用",
       "clear": "清除",
       "clear_all": "清除全部",
-      "from": "寄件人",
+      "from": "從",
       "filter_and_sort": "篩選與排序",
       "filter_by_label": "篩選條件：",
       "filter_button": "篩選條件",
@@ -1442,7 +1469,7 @@
     },
     "contact": {
       "form": {
-        "name": "名稱",
+        "name": "姓名",
         "email": "電子郵件",
         "phone": "電話號碼",
         "comment": "留言",
@@ -1453,10 +1480,16 @@
     }
   },
   "localization": {
-    "country_label": "國家\/地區",
+    "country_label": "國家/地區",
     "language_label": "語言",
     "update_language": "更新語言",
-    "update_country": "更新國家\/地區"
+    "update_country": "更新國家/地區",
+    "location": "地區",
+    "change_location": "變更地區",
+    "find_country": "搜尋您的國家",
+    "no_match": "查無符合的國家",
+    "rest_of_world": "其他地區",
+    "all_locations": "所有地區"
   },
   "customer": {
     "account": {
@@ -1468,7 +1501,7 @@
     "account_fallback": "帳號",
     "activate_account": {
       "title": "啟用帳號",
-      "subtext": "建立密碼以啟用帳戶。",
+      "subtext": "建立密碼以啟用帳號。",
       "password": "密碼",
       "password_confirm": "確認密碼",
       "submit": "啟用帳號",
@@ -1485,9 +1518,9 @@
       "address1": "地址 1",
       "address2": "地址 2",
       "city": "市",
-      "country": "國家\/地區",
+      "country": "國家/地區",
       "province": "省",
-      "zip": "郵政\/郵遞區號",
+      "zip": "郵政/郵遞區號",
       "phone": "電話",
       "set_default": "設為預設地址",
       "add": "新增地址",
@@ -1509,7 +1542,7 @@
       "password": "密碼",
       "title": "登入",
       "sign_in": "登入",
-      "submit": "提交"
+      "submit": "送出"
     },
     "order": {
       "title": "訂單 {{ name }}",
@@ -1575,7 +1608,7 @@
       "remaining_html": "餘額 {{ balance }}",
       "add_to_apple_wallet": "加入 Apple 錢包",
       "qr_image_alt": "QR 碼 — 掃描以兌換禮品卡",
-      "copy_code": "複製程式碼",
+      "copy_code": "複製代碼",
       "expired": "已到期",
       "copy_code_success": "代碼已成功複製",
       "print_gift_card": "列印"

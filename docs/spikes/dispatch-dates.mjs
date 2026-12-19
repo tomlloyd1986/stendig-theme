@@ -24,6 +24,14 @@ const engine = new Liquid({ strictFilters: false, strictVariables: false })
 /* The storefront's own translation filter. The spike only needs it to return
    something stable, so it echoes the key's last segment. */
 engine.registerFilter('t', (key) => String(key).split('.').pop())
+/* "Today" is pinned to a day in the season the fixture describes. Read off the
+   clock, every dated button lapsed after 7 Dec and the checks failed on the
+   calendar rather than on the snippet. Check 16 moves it on purpose. */
+let NOW = '2026-11-01T12:00:00Z'
+const builtinDate = engine.filters.date
+engine.registerFilter('date', function (v, ...args) {
+  return builtinDate.call(this, v === 'now' || v === 'today' ? new Date(NOW) : v, ...args)
+})
 
 const f = (value) => ({ value })
 const entry = (o) => ({
@@ -221,6 +229,13 @@ check(
   const c2 = chrome(some)
   check('draws all three when there IS something to choose', [c2.label, c2.wrapper, c2.required], [true, true, true])
 }
+
+/* 16. A date drops off once it has passed, and By Xmas after Christmas Day. */
+NOW = '2026-12-10T12:00:00Z'
+check('drops 7 Dec once it has passed', buttons(await render()), ['ASAP', 'By Xmas'])
+NOW = '2026-12-26T12:00:00Z'
+check('drops By Xmas after Christmas Day', buttons(await render()), ['ASAP'])
+NOW = '2026-11-01T12:00:00Z'
 
 if (faults.length) {
   console.error('\ndispatch dates:\n  - ' + faults.join('\n  - '))

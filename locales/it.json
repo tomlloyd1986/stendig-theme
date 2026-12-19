@@ -993,7 +993,14 @@
       "invalid_start_date_or_issue_number_for_debit": "è necessario inserire una data di inizio o un numero di emissione valido",
       "invalid_expiry_year": "non è valido come anno di scadenza",
       "reset_password_html": "Questo indirizzo e‑mail è già associato ad un account. Se l'account è tuo, puoi <a href=\"/account/login#recover\">resettare la tua password</a>",
-      "verify_email": "Abbiamo inviato un'e‑mail all'indirizzo %{customer_email}: è necessario cliccare sul link incluso per poter verificare il tuo indirizzo email."
+      "verify_email": "Abbiamo inviato un'e‑mail all'indirizzo %{customer_email}: è necessario cliccare sul link incluso per poter verificare il tuo indirizzo email.",
+      "shop_404": {
+        "ctas": {
+          "open_a_store": {
+            "link_text": "Iscriviti ora"
+          }
+        }
+      }
     },
     "notices": {
       "customer": {
@@ -1182,23 +1189,27 @@
       "cart_count": {
         "one": "{{ count }} articolo",
         "other": "{{ count }} articoli"
-      }
+      },
+      "collection": "Collezione",
+      "browse_collection": "Sfogli la collezione",
+      "resources": "Risorse",
+      "browse_journal": "Sfogli il journal"
     },
     "cart": {
-      "title": "Il tuo carrello",
+      "title": "Il Suo carrello",
       "caption": "Articoli nel carrello",
       "remove_title": "Rimuovi {{ title }}",
       "subtotal": "Subtotale",
       "new_subtotal": "Nuovo subtotale",
       "note": "Istruzioni speciali per l'ordine",
-      "checkout": "Check-out",
-      "empty": "Il tuo carrello è vuoto",
-      "cart_error": "Si è verificato un errore durante l'aggiornamento del carrello. Riprova più tardi.",
-      "cart_quantity_error_html": "Puoi aggiungere soltanto [quantity] di questo articolo al tuo carrello.",
-      "taxes_and_shipping_policy_at_checkout_html": "Imposte e <a href=\"{{ link }}\">spese di spedizione</a> calcolate al momento del check-out",
-      "taxes_included_but_shipping_at_checkout": "Imposte incluse e spese di spedizione calcolate al momento del check-out",
-      "taxes_included_and_shipping_policy_html": "Imposte incluse. <a href=\"{{ link }}\">Spese di spedizione</a> calcolate al check-out.",
-      "taxes_and_shipping_at_checkout": "Imposte e spese di spedizione calcolate al momento del check-out",
+      "checkout": "Alla cassa",
+      "empty": "Il Suo carrello è vuoto",
+      "cart_error": "Si è verificato un errore durante l'aggiornamento del carrello. La preghiamo di riprovare.",
+      "cart_quantity_error_html": "Può aggiungere soltanto [quantity] di questo articolo al carrello.",
+      "taxes_and_shipping_policy_at_checkout_html": "Imposte e <a href=\"{{ link }}\">spese di spedizione</a> calcolate al momento del pagamento",
+      "taxes_included_but_shipping_at_checkout": "Imposte incluse e spese di spedizione calcolate al momento del pagamento",
+      "taxes_included_and_shipping_policy_html": "Imposte incluse. <a href=\"{{ link }}\">Spese di spedizione</a> calcolate alla cassa.",
+      "taxes_and_shipping_at_checkout": "Imposte e spese di spedizione calcolate al momento del pagamento",
       "headings": {
         "product": "Prodotto",
         "price": "Prezzo",
@@ -1207,8 +1218,8 @@
       },
       "update": "Aggiorna",
       "login": {
-        "title": "Hai un account?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Accedi</a> per un check-out più veloce."
+        "title": "Ha un account?",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Acceda</a> per completare l’acquisto più rapidamente."
       }
     },
     "footer": {
@@ -1217,7 +1228,7 @@
     "featured_blog": {
       "view_all": "Visualizza tutto",
       "onboarding_title": "Articolo del blog",
-      "onboarding_content": "Offri ai clienti un riepilogo dell'articolo del blog"
+      "onboarding_content": "Offra ai clienti un riepilogo dell'articolo del blog"
     },
     "featured_collection": {
       "view_all": "Visualizza tutto",
@@ -1229,22 +1240,28 @@
     "collection_template": {
       "empty": "Nessun prodotto trovato",
       "title": "Collezione",
-      "use_fewer_filters_html": "Utilizza meno filtri o <a class=\"{{ class }}\" href=\"{{ link }}\">cancella tutto</a>"
+      "use_fewer_filters_html": "Utilizzi meno filtri o <a class=\"{{ class }}\" href=\"{{ link }}\">cancelli tutto</a>"
     },
     "video": {
       "load_video": "Carica il video: {{ description }}"
+    },
+    "press": {
+      "eyebrow": "Dalla stampa"
+    },
+    "grouped_grid": {
+      "view_all": "Vedi tutto"
     }
   },
   "general": {
     "password_page": {
-      "login_form_heading": "Accedi al negozio utilizzando la password:",
-      "login_password_button": "Accedi utilizzando la password",
+      "login_form_heading": "Acceda al negozio con la password:",
+      "login_password_button": "Acceda utilizzando la password",
       "login_form_password_label": "Password",
-      "login_form_password_placeholder": "La tua password",
+      "login_form_password_placeholder": "La Sua password",
       "login_form_error": "Password errata!",
       "login_form_submit": "Accedi",
-      "modal": "Modale per password",
-      "admin_link_html": "Sei il proprietario del negozio? <a href=\"/admin\" class=\"link underlined-link\">Accedi qui</a>",
+      "modal": "Finestra della password",
+      "admin_link_html": "È il proprietario del negozio? <a href=\"/admin\" class=\"link underlined-link\">Acceda qui</a>",
       "powered_by_shopify_html": "Questo negozio sarà ospitato su {{ shopify }}"
     },
     "social": {
@@ -1265,9 +1282,9 @@
         "tiktok": "TikTok"
       }
     },
-    "continue_shopping": "Continua lo shopping",
+    "continue_shopping": "Continui gli acquisti",
     "pagination": {
-      "label": "Impaginazione",
+      "label": "Navigazione tra le pagine",
       "page": "Pagina {{ number }}",
       "next": "Pagina successiva",
       "previous": "Pagina precedente"
@@ -1282,8 +1299,8 @@
       "shipping": "Spedizione",
       "calculated_at_checkout": "Calcolata al pagamento",
       "total": "Valore totale",
-      "add_both_checkout": "Aggiungi entrambi e paga",
-      "checkout_without": "Paga senza questo articolo",
+      "add_both_checkout": "Aggiunga entrambi e paghi",
+      "checkout_without": "Paghi senza questo articolo",
       "item_added": "Articolo aggiunto al carrello"
     },
     "share": {
@@ -1291,12 +1308,17 @@
       "copy_to_clipboard": "Copia link",
       "share_url": "Link",
       "success_message": "Link copiato negli appunti"
+    },
+    "slider": {
+      "next_slide": "Scorri verso destra",
+      "previous_slide": "Scorri verso sinistra"
     }
   },
   "newsletter": {
-    "label": "Indirizzo email",
+    "label": "Indirizzo e-mail",
     "success": "Grazie per l'iscrizione",
-    "button_label": "Iscriviti"
+    "button_label": "Si iscriva",
+    "error": "Si è verificato un errore: la preghiamo di riprovare."
   },
   "accessibility": {
     "skip_to_text": "Vai direttamente ai contenuti",
@@ -1305,7 +1327,7 @@
     "unit_price_separator": "per",
     "vendor": "Fornitore:",
     "error": "Errore",
-    "refresh_page": "Scegliendo una selezione si ottiene un aggiornamento completo della pagina.",
+    "refresh_page": "Selezionando un’opzione, la pagina viene ricaricata.",
     "link_messages": {
       "new_window": "Si apre in una nuova finestra.",
       "external": "Apre un sito web esterno."
@@ -1315,7 +1337,8 @@
     "previous_slide": "Scorri verso sinistra",
     "loading": "Caricamento in corso...",
     "total_reviews": "recensioni totali",
-    "star_reviews_info": "{{ rating_value }} stelle su {{ rating_max }}"
+    "star_reviews_info": "{{ rating_value }} stelle su {{ rating_max }}",
+    "breadcrumb": "Percorso di navigazione"
   },
   "blogs": {
     "article": {
@@ -1328,13 +1351,18 @@
       "moderated": "Si prega di notare che, prima di essere pubblicati, i commenti devono essere approvati.",
       "comment_form_title": "Lascia un commento",
       "name": "Nome",
-      "email": "Indirizzo email",
-      "message": "Commenta",
+      "email": "Indirizzo e-mail",
+      "message": "Commento",
       "post": "Pubblica commento",
       "back_to_blog": "Torna al blog",
       "share": "Condividi questo articolo",
-      "success": "Il tuo commento è stato pubblicato! Grazie!",
-      "success_moderated": "Il tuo commento è stato pubblicato. Lo pubblicheremo fra poco, il nostro blog è soggetto a moderazione."
+      "success": "Il Suo commento è stato pubblicato! Grazie!",
+      "success_moderated": "Il Suo commento è stato inviato. Lo pubblicheremo a breve, perché il nostro blog è moderato.",
+      "video": "Video"
+    },
+    "journal": {
+      "pinned": "In evidenza",
+      "older": "Articoli meno recenti"
     }
   },
   "onboarding": {
@@ -1344,15 +1372,19 @@
   "products": {
     "product": {
       "add_to_cart": "Aggiungi al carrello",
-      "buy_it_now": "Acquistalo ora",
+      "buy_it_now": "Acquisti ora",
       "description": "Descrizione",
-      "on_sale": "Vendita",
+      "on_sale": "In offerta",
       "product_variants": "Varianti di prodotto",
       "media": {
         "open_featured_media": "Apri i contenuti multimediali in evidenza nella modalità galleria",
-        "open_media": "Apri {{ index }} dei contenuti multimediali nella modalità galleria",
+        "open_media": "Apri il contenuto multimediale {{ index }} in modalità galleria",
         "play_model": "Riproduci visualizzatore 3D",
-        "play_video": "Riproduci video"
+        "play_video": "Riproduci video",
+        "gallery_viewer": "Visualizzatore della galleria",
+        "load_image": "Mostra l’immagine {{ index }} nella galleria",
+        "load_model": "Mostra il modello 3D {{ index }} nella galleria",
+        "load_video": "Riproduci il video {{ index }} nella galleria"
       },
       "quantity": {
         "label": "Quantità",
@@ -1372,19 +1404,21 @@
       "price": {
         "from_price_html": "Da {{ price }}",
         "regular_price": "Prezzo di listino",
-        "sale_price": "Prezzo di vendita",
+        "sale_price": "Prezzo scontato",
         "unit_price": "Prezzo unitario"
       },
       "share": "Condividi questo prodotto",
-      "sold_out": "Esaurito",
+      "sold_out": "Si iscriva alla lista d’attesa",
       "unavailable": "Non disponibile",
       "vendor": "Fornitore",
       "video_exit_message": "{{ title }} apre un video a schermo intero nella stessa finestra.",
       "view_full_details": "Visualizza dettagli completi",
-      "xr_button": "Visualizza nel tuo spazio",
-      "xr_button_label": "Visualizza nel tuo spazio, carica l'articolo nella finestra della realtà aumentata",
+      "xr_button": "Visualizzi nel Suo spazio",
+      "xr_button_label": "Visualizzi nel Suo spazio, carica l'articolo nella finestra della realtà aumentata",
       "include_taxes": "Imposte incluse.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Spese di spedizione</a> calcolate al check-out."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Spese di spedizione</a> calcolate alla cassa.",
+      "stock_sold_out": "Esaurito",
+      "stock_last_few": "Ultimi pezzi"
     },
     "modal": {
       "label": "Galleria contenuti multimediali"
@@ -1423,7 +1457,7 @@
       "subtext": "404"
     },
     "search": {
-      "no_results": "Nessun risultato per \"{{ terms }}\". Controlla l'ortografia o usa una parola o una frase diversa.",
+      "no_results": "Nessun risultato per «{{ terms }}». Controlli l’ortografia o usi una parola o una frase diversa.",
       "page": "Pagina",
       "products": "Prodotti",
       "results_with_count": {
@@ -1431,11 +1465,11 @@
         "other": "{{ count }} risultati"
       },
       "results_with_count_and_term": {
-        "one": "{{ count }} risultato trovato per \"{{ terms }}\"",
-        "other": "{{ count }} risultati trovati per \"{{ terms }}\""
+        "one": "{{ count }} risultato trovato per «{{ terms }}»",
+        "other": "{{ count }} risultati trovati per «{{ terms }}»"
       },
       "title": "Risultati della ricerca",
-      "search_for": "Cerca \"{{ terms }}\""
+      "search_for": "Cerca «{{ terms }}»"
     },
     "cart": {
       "cart": "Carrello"
@@ -1443,12 +1477,12 @@
     "contact": {
       "form": {
         "name": "Nome",
-        "email": "Indirizzo email",
+        "email": "Indirizzo e-mail",
         "phone": "Numero di telefono",
-        "comment": "Commenta",
+        "comment": "Commento",
         "send": "Invia",
         "post_success": "Grazie per averci contattato. Risponderemo il prima possibile.",
-        "error_heading": "Si prega di regolare il seguente:"
+        "error_heading": "Si prega di correggere quanto segue:"
       }
     }
   },
@@ -1456,7 +1490,13 @@
     "country_label": "Paese/Area geografica",
     "language_label": "Lingua",
     "update_language": "Aggiorna lingua",
-    "update_country": "Aggiorna paese/area geografica"
+    "update_country": "Aggiorna paese/area geografica",
+    "location": "Paese",
+    "change_location": "Cambia Paese",
+    "find_country": "Cerchi il suo Paese",
+    "no_match": "Nessun Paese corrispondente",
+    "rest_of_world": "Resto del mondo",
+    "all_locations": "Tutti i Paesi"
   },
   "customer": {
     "account": {
@@ -1468,7 +1508,7 @@
     "account_fallback": "Account",
     "activate_account": {
       "title": "Attiva l'account",
-      "subtext": "Crea una password per attivare il tuo account.",
+      "subtext": "Crei una password per attivare il Suo account.",
       "password": "Password",
       "password_confirm": "Conferma password",
       "submit": "Attiva l'account",
@@ -1492,20 +1532,20 @@
       "set_default": "Imposta come indirizzo predefinito",
       "add": "Aggiungi indirizzo",
       "update": "Aggiorna indirizzo",
-      "cancel": "Chiudi",
+      "cancel": "Annulla",
       "edit": "Modifica",
       "delete": "Elimina",
-      "delete_confirm": "Desideri davvero eliminare questo indirizzo?"
+      "delete_confirm": "Desidera davvero eliminare questo indirizzo?"
     },
     "log_in": "Accedi",
     "log_out": "Esci",
     "login_page": {
-      "cancel": "Chiudi",
+      "cancel": "Annulla",
       "create_account": "Crea account",
-      "email": "Indirizzo email",
-      "forgot_password": "Hai dimenticato la password?",
+      "email": "Indirizzo e-mail",
+      "forgot_password": "Ha dimenticato la password?",
       "guest_continue": "Continua",
-      "guest_title": "Continua senza registrarti",
+      "guest_title": "Prosegua senza registrarsi",
       "password": "Password",
       "title": "Accedi",
       "sign_in": "Accedi",
@@ -1532,7 +1572,7 @@
       "track_shipment": "Monitora la spedizione",
       "tracking_url": "Link di monitoraggio",
       "tracking_company": "Corriere",
-      "tracking_number": "Numero di tracking",
+      "tracking_number": "Numero di tracciamento",
       "subtotal": "Subtotale"
     },
     "orders": {
@@ -1543,24 +1583,24 @@
       "payment_status": "Stato del pagamento",
       "fulfillment_status": "Stato dell'evasione",
       "total": "Totale",
-      "none": "Non hai ancora effettuato ordini."
+      "none": "Non ha ancora effettuato ordini."
     },
     "recover_password": {
-      "title": "Ripristina la tua password",
-      "subtext": "Riceverai un'email per ripristinare la tua password",
-      "success": "Ti abbiamo inviato un'email con un link per aggiornare la password."
+      "title": "Ripristino della password",
+      "subtext": "Riceverà un’e-mail per ripristinare la password",
+      "success": "Le abbiamo inviato un’e-mail con un link per aggiornare la password."
     },
     "register": {
       "title": "Crea account",
       "first_name": "Nome",
       "last_name": "Cognome",
-      "email": "Indirizzo email",
+      "email": "Indirizzo e-mail",
       "password": "Password",
       "submit": "Crea"
     },
     "reset_password": {
       "title": "Ripristina la password dell'account",
-      "subtext": "Inserisci una nuova password per {{ email }}",
+      "subtext": "Inserisca una nuova password per {{ email }}",
       "password": "Password",
       "password_confirm": "Conferma password",
       "submit": "Ripristina la password"
@@ -1568,13 +1608,13 @@
   },
   "gift_cards": {
     "issued": {
-      "title": "Ecco il tuo buono regalo dal valore di {{ value }} per {{ shop }}!",
-      "subtext": "Il tuo buono regalo",
+      "title": "Ecco il Suo buono regalo dal valore di {{ value }} per {{ shop }}!",
+      "subtext": "Il Suo buono regalo",
       "gift_card_code": "Codice del buono regalo",
-      "shop_link": "Continua lo shopping",
+      "shop_link": "Continui gli acquisti",
       "remaining_html": "Saldo residuo: {{ balance }}",
-      "add_to_apple_wallet": "Aggiungi a Apple Wallet",
-      "qr_image_alt": "Codice QR — scansiona per riscattare il buono regalo",
+      "add_to_apple_wallet": "Aggiungi ad Apple Wallet",
+      "qr_image_alt": "Codice QR — scansioni per riscattare il buono regalo",
       "copy_code": "Copia codice",
       "expired": "Scaduto",
       "copy_code_success": "Codice copiato correttamente",
@@ -1584,8 +1624,8 @@
   "delivery": {
     "date_label": "{{ day }} {{ month }}",
     "date_title": "Data di consegna",
-    "choose_date": "Scegli data di consegna",
-    "join_waitlist": "Unisciti alla lista d'attesa",
+    "choose_date": "Scelga la data di consegna",
+    "join_waitlist": "Si iscriva alla lista d’attesa",
     "date_options": {
       "asap": "Il prima possibile",
       "by_xmas": "Entro Natale"
