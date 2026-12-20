@@ -84,8 +84,8 @@
   body.st-menu-open .header-wrapper { background-color: rgb(var(--color-background)); }
   #shopify-section-{{ section.id }}.scrolled sticky-header { background-color: #ffffff; }
   {% if section.settings.enable_sticky_header %}
-    /* Pinned from the top on every page. Off the home page the script slides
-       it away on scroll down and back on scroll up, Asket's way (19 Dec 2026). */
+    /* Pinned from the top on every page, home included (20 Dec 2026). The
+       script slides it away on scroll down and back on scroll up, Asket's way. */
     #shopify-section-{{ section.id }} {
       position: sticky;
       top: 0;
@@ -96,11 +96,19 @@
     #shopify-section-{{ section.id }}.shopify-section-header-hidden {
       transform: translateY(-100%);
     }
-    @media (prefers-reduced-motion: reduce) {
-      #shopify-section-{{ section.id }} { transition: none; }
+    /* Home, up to 990px: mw.style.css floats the bar over the hero and the
+       section is 0px tall, so moving the section moves nothing. The bar goes. */
+    @media only screen and (max-width: 990px) {
+      .template-index #shopify-section-{{ section.id }} [data-sticky="true"] > header {
+        transition: transform 0.5s cubic-bezier(0.35, 0, 0.15, 1);
+      }
+      .template-index #shopify-section-{{ section.id }}.shopify-section-header-hidden [data-sticky="true"] > header {
+        transform: translateY(-100%);
+      }
     }
-    .template-index #shopify-section-{{ section.id }} {
-      transform: unset !important;
+    @media (prefers-reduced-motion: reduce) {
+      #shopify-section-{{ section.id }},
+      .template-index #shopify-section-{{ section.id }} [data-sticky="true"] > header { transition: none; }
     }
   {% endif %}
   {% if section.settings.transparent-header %}
@@ -675,9 +683,7 @@
   class StickyHeader extends HTMLElement {
     connectedCallback() {
       this.header = document.getElementById('shopify-section-header');
-      // The home page keeps its header in view: nothing to watch there.
-      if (document.body.classList.contains('template-index')) return;
-
+      this.bar = this.querySelector('header');
       this.currentScrollTop = window.scrollY;
       this.preventReveal = false;
       this.predictiveSearch = this.querySelector('predictive-search');
@@ -703,9 +709,11 @@
       const scrollTop = window.scrollY;
       if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
 
-      // Until the page has scrolled past the header it stays put.
-      const bar = document.getElementById('shopify-section-announcement-bar');
-      const past = this.header.offsetHeight + (bar ? bar.offsetHeight : 0);
+      // Until the page has scrolled past the header it stays put. The bar's
+      // own height counts: on the home page's phone layout the section is 0px.
+      const notice = document.getElementById('shopify-section-announcement-bar');
+      const tall = Math.max(this.header.offsetHeight, this.bar ? this.bar.offsetHeight : 0);
+      const past = tall + (notice ? notice.offsetHeight : 0);
       if (scrollTop <= past) {
         this.reveal();
         this.currentScrollTop = scrollTop;
@@ -907,7 +915,9 @@
           // the slide. Measured again once the slide has finished.
           this.section = document.getElementById(this.dataset.header);
           if (this.section) {
-            this.onSlid = (e) => { if (e.target === this.section && e.propertyName === 'transform') this.onResize(); };
+            // On the home page's phone layout it is the bar that slides.
+            const bar = this.headerWrapper && this.headerWrapper.querySelector('header');
+            this.onSlid = (e) => { if ((e.target === this.section || e.target === bar) && e.propertyName === 'transform') this.onResize(); };
             this.section.addEventListener('transitionend', this.onSlid);
           }
         }
