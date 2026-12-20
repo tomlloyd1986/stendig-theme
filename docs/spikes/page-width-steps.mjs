@@ -1,16 +1,19 @@
 /**
- * The page is as wide as Avant Arte's, at every screen width.
+ * The page steps with the screen as Avant Arte's does, up to 1440px.
  *
  * The owner, 20 Dec 2026: "update staging to have the same max width as the
- * avant arte website I want to see what that looks like". Before this, the
- * page grew with the screen up to one cap of 1440px.
+ * avant arte website I want to see what that looks like", and after seeing
+ * it: "Let's do like avant arte but with 1440px the max even on bigger
+ * screens". Before this, the page grew with the screen up to one cap of
+ * 1440px.
  *
  * Avant Arte's rule, read from avantarte.com's own stylesheet on 20 Dec 2026
  * (its .wrapper-website) and measured there in Chromium: the page box is the
  * screen's width, but no wider than a step that rises with the screen —
  * 480px, then 640px from a 640px screen, 768 from 768, 1024 from 1024, 1280
- * from 1280 and 1536 from 1536 — with 20px inside each edge. So a 1440px
- * laptop shows a 1280px page, and any screen from 1536px up a 1536px one.
+ * from 1280 and 1536 from 1536 — with 20px inside each edge. Ours is the
+ * same but for the last step, which stops at 1440px: a 1440px laptop shows a
+ * 1280px page, and any screen from 1536px up a 1440px one.
  *
  * THE BROWSER (Chromium): theme.liquid's page cap (its Liquid rendered with
  * liquidjs and the theme's page-width setting), all of base.css, and every
@@ -30,9 +33,10 @@ const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8')
 let failures = 0
 const check = (ok, msg) => { if (!ok) { failures++; console.log('FAIL', msg) } }
 
-// Avant Arte's page box at a given screen width.
-const AA_STEPS = [[1536, 1536], [1280, 1280], [1024, 1024], [768, 768], [640, 640], [0, 480]]
-const aaBox = (w) => Math.min(w, AA_STEPS.find(([from]) => w >= from)[1])
+// The page box at a given screen width: Avant Arte's steps, the last one
+// 1440px where theirs is 1536px.
+const STEPS = [[1536, 1440], [1280, 1280], [1024, 1024], [768, 768], [640, 640], [0, 480]]
+const wantBox = (w) => Math.min(w, STEPS.find(([from]) => w >= from)[1])
 
 // theme.liquid: every line from the :root block that sets the cap to the
 // last line near it that names --st-page-max (the media queries after it).
@@ -96,26 +100,26 @@ for (const w of [390, 500, 700, 800, 1000, 1100, 1279, 1280, 1440, 1512, 1536, 1
       left: r.left, width: r.width, inner: r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
       dawn: el.classList.contains('page-width') }
   }))
-  const want = aaBox(w)
+  const want = wantBox(w)
   for (const b of boxes) {
     check(Math.abs(b.width - want) < 0.5,
-      `at ${w}px wide, ${b.name} is ${Math.round(b.width)}px wide; Avant Arte's page is ${want}px`)
+      `at ${w}px wide, ${b.name} is ${Math.round(b.width)}px wide; it should be ${want}px`)
     check(Math.abs(b.left - (w - want) / 2) < 0.5,
       `at ${w}px wide, ${b.name} is not centred (starts at ${Math.round(b.left)}px)`)
   }
-  // Inside the edges: 20px each side, as Avant Arte's, on every hand-built
+  // Inside the edges: 20px each side, as Avant Arte's has, on every hand-built
   // section, and on Dawn's .page-width areas (the header is one) from 750px:
   // below that Dawn keeps its own phone gutter, which this change leaves be.
   for (const b of boxes.filter((b) => !b.dawn || w >= 750)) {
     check(Math.abs(b.inner - (want - 40)) < 0.5,
-      `at ${w}px wide, ${b.name}'s content is ${Math.round(b.inner)}px; Avant Arte's is ${want - 40}px`)
+      `at ${w}px wide, ${b.name}'s content is ${Math.round(b.inner)}px; it should be ${want - 40}px`)
   }
   await p.close()
 }
 await browser.close()
 
 // The home hero's crop thresholds and image sizes assume the widest page.
-const widest = Math.max(...AA_STEPS.map(([, v]) => v)) - 40
+const widest = Math.max(...STEPS.map(([, v]) => v)) - 40
 const hero = read('sections/home-hero.liquid')
 for (const m of hero.matchAll(/assign shape_[tm]_h = ([\d.]+) \| divided_by/g)) {
   check(Number(m[1]) === widest, `the hero's crop thresholds assume a ${m[1]}px box; the widest is ${widest}px`)

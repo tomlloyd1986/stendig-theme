@@ -6,7 +6,7 @@
   header (--st-header-bottom, kept in sync by the header section).
   Editable: images, button label, link. Spacing/typography locked.
 
-  Shape-aware crops: the page-width cap (1536px at most) pins the hero's width
+  Shape-aware crops: the page-width cap (1440px at most) pins the hero's width
   while its height keeps tracking the viewport, so on large screens the
   box collapses toward tablet and then phone proportions. Above the cap
   the box's aspect ratio depends only on viewport HEIGHT, so min-height
@@ -34,12 +34,12 @@
     assign base_ratio = img_d.aspect_ratio
     if section.settings.image_tablet != blank and img_t.aspect_ratio < base_ratio
       assign mid = base_ratio | plus: img_t.aspect_ratio | divided_by: 2.0
-      assign shape_t_h = 1496.0 | divided_by: mid | plus: 120 | round
+      assign shape_t_h = 1400.0 | divided_by: mid | plus: 120 | round
       assign base_ratio = img_t.aspect_ratio
     endif
     if section.settings.image_mobile != blank and img_m.aspect_ratio < base_ratio
       assign mid = base_ratio | plus: img_m.aspect_ratio | divided_by: 2.0
-      assign shape_m_h = 1496.0 | divided_by: mid | plus: 120 | round
+      assign shape_m_h = 1400.0 | divided_by: mid | plus: 120 | round
     endif
   endif
   # Focal point per crop, from the focus point set on the image itself in
@@ -175,14 +175,14 @@
           <source
             media="(min-width: 990px) and (min-height: {{ shape_m_h }}px)"
             srcset="{{ img_m | image_url: width: 1100 }} 1100w, {{ img_m | image_url: width: 1600 }} 1600w, {{ img_m | image_url: width: 2200 }} 2200w, {{ img_m | image_url: width: 2800 }} 2800w"
-            sizes="(min-width: 1536px) 1496px, (min-width: 1280px) 1240px, (min-width: 1024px) 984px, 728px"
+            sizes="(min-width: 1536px) 1400px, (min-width: 1280px) 1240px, (min-width: 1024px) 984px, 728px"
           >
         {%- endif -%}
         {%- if shape_t_h > 0 -%}
           <source
             media="(min-width: 990px) and (min-height: {{ shape_t_h }}px)"
             srcset="{{ img_t | image_url: width: 1100 }} 1100w, {{ img_t | image_url: width: 1600 }} 1600w, {{ img_t | image_url: width: 2200 }} 2200w, {{ img_t | image_url: width: 2800 }} 2800w"
-            sizes="(min-width: 1536px) 1496px, (min-width: 1280px) 1240px, (min-width: 1024px) 984px, 728px"
+            sizes="(min-width: 1536px) 1400px, (min-width: 1280px) 1240px, (min-width: 1024px) 984px, 728px"
           >
         {%- endif -%}
         <img
