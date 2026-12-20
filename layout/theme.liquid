@@ -108,11 +108,18 @@
     
             /* Site-wide cap so the layout doesn't grow enormous on large
                monitors. Applies to Dawn's .page-width areas (below) and to
-               every hand-built Stendig section (each reads --st-page-max). */
-            --st-page-max: 1440px;
+               every hand-built Stendig section (each reads --st-page-max).
+               It steps with the screen as Avant Arte's page does
+               (avantarte.com's .wrapper-website, measured 20 Dec 2026). */
+            --st-page-max: 480px;
             --page-width: min({{ settings.page_width | divided_by: 10 }}rem, var(--st-page-max));
             --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
           }
+          @media (min-width: 640px) { :root { --st-page-max: 640px; } }
+          @media (min-width: 768px) { :root { --st-page-max: 768px; } }
+          @media (min-width: 1024px) { :root { --st-page-max: 1024px; } }
+          @media (min-width: 1280px) { :root { --st-page-max: 1280px; } }
+          @media (min-width: 1536px) { :root { --st-page-max: 1536px; } }
     
           *,
           *::before,
