@@ -1,0 +1,128 @@
+{% comment %}
+  Jobs: the job page and its application form.
+
+  The job itself (title, team, the text under each heading) is written in
+  the admin, People › Jobs, and read from there by assets/jobs.js through
+  the shop's own signed route (/apps/add/jobs). Only a job set to Open in
+  the admin is shown. The words below that are the same for every job
+  (the links, the two notices, the form) live here.
+
+  The address picks the job: ?job=<id>. With none, one open job is shown
+  as it is, several as a list, none as one sentence.
+
+  Styles: assets/jobs.css. Check: docs/spikes/jobs-page.mjs.
+{% endcomment %}
+
+{{ 'jobs.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign root = routes.root_url
+  if root == '/'
+    assign root = ''
+  endif
+-%}
+
+<div class="jobs" data-jobs data-api="/apps/add/jobs">
+  <p class="jobs__say" data-jobs-wait role="status">Loading…</p>
+  <p class="jobs__say" data-jobs-none hidden>We have no open jobs at the moment.</p>
+  <p class="jobs__say" data-jobs-failed role="alert" hidden>We could not load this page. Please try again in a few minutes.</p>
+
+  <div class="jobs__list" data-jobs-list hidden>
+    <h1 class="jobs__title">Jobs</h1>
+    <ul data-jobs-rows></ul>
+  </div>
+
+  <div class="jobs__wrap" data-jobs-job hidden>
+    <div class="jobs__left">
+      <p class="jobs__muted" data-jobs-team></p>
+      <h1 class="jobs__title" data-jobs-title></h1>
+      <p class="jobs__muted" data-jobs-meta></p>
+      <a class="button jobs__applylink" href="#apply">Apply</a>
+    </div>
+
+    <div class="jobs__right">
+      <div class="jobs__parts" data-jobs-parts></div>
+
+      <section class="jobs__part">
+        <h2>Learn more about Stendig</h2>
+        <ul>
+          <li><a href="{{ root }}/blogs/journal/when-charles-met-massimo">When Charles met Massimo</a>, from our journal</li>
+          <li><a href="{{ root }}/blogs/journal">The journal</a>, articles about the calendar</li>
+          <li><a href="{{ root }}/collections/all">The collection</a>, all our calendars</li>
+        </ul>
+      </section>
+
+      <div class="jobs__notices">
+        <p>We will never ask you for money, bank details or ID when you apply. If someone does in our name, please <a href="{{ root }}/pages/contact-us">tell us</a>.</p>
+        <p>Stendig Calendars is an equal opportunity employer.</p>
+      </div>
+
+      <div class="jobs__apply" id="apply">
+        <form data-jobs-form novalidate>
+          <fieldset class="jobs__from">
+            <legend class="jobs__q">Where are you applying from?</legend>
+            <div class="jobs__seg" data-jobs-from>
+              <button type="button" aria-pressed="true" data-from="Portugal">Portugal</button>
+              <button type="button" aria-pressed="false" data-from="Rest of Europe">Rest of Europe</button>
+              <button type="button" aria-pressed="false" data-from="Rest of the world">Rest of the world</button>
+            </div>
+          </fieldset>
+
+          <div class="jobs__fields">
+            <h2 class="jobs__fieldshead">Your details</h2>
+
+            <label class="jobs__field">
+              <span>Full name</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Type here…" required>
+            </label>
+            <label class="jobs__field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="hello@example.com" required>
+            </label>
+            <label class="jobs__field">
+              <span>Phone (optional)</span>
+              <input type="tel" name="phone" autocomplete="tel" placeholder="Type here…">
+            </label>
+            <label class="jobs__field">
+              <span>LinkedIn</span>
+              <input type="url" name="linkedin" inputmode="url" placeholder="linkedin.com/in/yourname" required>
+            </label>
+            <div class="jobs__field">
+              <span id="jobs-cv-label">CV</span>
+              <label class="jobs__file">
+                <input type="file" name="cv" accept=".pdf,.doc,.docx" aria-labelledby="jobs-cv-label" required>
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5 8 13a3.2 3.2 0 0 1-4.5-4.5l6-6a2.1 2.1 0 0 1 3 3l-6 6a1 1 0 0 1-1.5-1.5L10.5 4.5"/></svg>
+                <span data-jobs-filename>Upload file</span>
+              </label>
+              <span class="jobs__hint">PDF or Word, up to 5 MB</span>
+            </div>
+            <label class="jobs__field">
+              <span>Why do you want this job? A few lines is enough.</span>
+              <textarea name="why" rows="5" placeholder="Type here…"></textarea>
+            </label>
+            {%- comment -%} Left empty by people; a filled one is a robot, and is not kept. {%- endcomment -%}
+            <label class="jobs__website" aria-hidden="true">
+              <span>Website</span>
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+
+          <p class="jobs__error" data-jobs-error role="alert" hidden></p>
+          <button type="submit" class="jobs__submit">Submit application</button>
+        </form>
+        <p class="jobs__thanks" data-jobs-thanks role="status" tabindex="-1" hidden>Thank you. Your application has been sent.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'jobs.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Jobs",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}
