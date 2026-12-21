@@ -49,7 +49,10 @@ const failures = []
 const check = (ok, msg) => { if (!ok) failures.push(msg) }
 
 // ---------- the sweep ----------
-const OWN_COPY = new Set(['sections/popup-signup.liquid', 'sections/waitlist-modal.liquid'])
+/* The job page is English on every storefront on purpose: a job is written
+   once, in English, in the admin (People › Jobs), and the form around it
+   reads in the language of the job. Translate the two together or not at all. */
+const OWN_COPY = new Set(['sections/popup-signup.liquid', 'sections/waitlist-modal.liquid', 'sections/main-jobs.liquid'])
 const files = []
 for (const dir of ['sections', 'snippets', 'layout']) for (const f of readdirSync(new URL(dir + '/', root))) if (f.endsWith('.liquid')) files.push(`${dir}/${f}`)
 /* A region that is not markup cannot hold copy. A CSS comment naming
