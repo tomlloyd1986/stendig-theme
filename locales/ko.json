@@ -1253,7 +1253,7 @@
       "login_form_password_placeholder": "비밀번호",
       "login_form_error": "잘못된 비밀번호입니다!",
       "login_form_submit": "입장",
-      "modal": "비밀번호 모달",
+      "modal": "비밀번호 입력 창",
       "admin_link_html": "스토어 소유자입니까? <a href=\"/admin\" class=\"link underlined-link\">여기에서 로그인</a>",
       "powered_by_shopify_html": "이 스토어는 {{ shopify }}로 운영될 예정입니다."
     },
@@ -1320,7 +1320,7 @@
     "unit_price_separator": "당",
     "vendor": "공급업체:",
     "error": "오류",
-    "refresh_page": "선택을 누르면 전체 페이지가 새로 고쳐집니다.",
+    "refresh_page": "항목을 선택하면 전체 페이지가 새로 고쳐집니다.",
     "link_messages": {
       "new_window": "새 창에서 열립니다.",
       "external": "외부 웹사이트를 엽니다."
@@ -1404,7 +1404,7 @@
       "sold_out": "대기자 명단 참여",
       "unavailable": "구매 불가",
       "vendor": "공급업체",
-      "video_exit_message": "{{ title }}이(가) 동일한 창에서 전체 화면으로 열립니다.",
+      "video_exit_message": "{{ title }}이(가) 동일한 창에서 전체 화면 동영상을 엽니다.",
       "view_full_details": "전체 세부 정보 보기",
       "xr_button": "사용자 공간에서 보기",
       "xr_button_label": "사용자 공간에서 보기, 증강 현실 창에서 품목 로드",

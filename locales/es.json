@@ -1253,7 +1253,7 @@
       "login_form_password_placeholder": "Su contraseña",
       "login_form_error": "Contraseña incorrecta",
       "login_form_submit": "Entrar",
-      "modal": "Modal de contraseña",
+      "modal": "Ventana de contraseña",
       "admin_link_html": "¿Es usted el propietario de la tienda? <a href=\"/admin\" class=\"link underlined-link\">Inicie sesión aquí</a>",
       "powered_by_shopify_html": "Esta tienda funcionará con {{ shopify }}"
     },
