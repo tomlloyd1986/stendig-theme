@@ -1304,7 +1304,8 @@
     },
     "slider": {
       "next_slide": "Faire défiler vers la droite",
-      "previous_slide": "Faire défiler vers la gauche"
+      "previous_slide": "Faire défiler vers la gauche",
+      "of": "sur"
     }
   },
   "newsletter": {
@@ -1629,7 +1630,7 @@
     },
     "months": {
       "jan": "janv.",
-      "feb": "févr",
+      "feb": "févr.",
       "mar": "mars",
       "apr": "avr.",
       "may": "mai",
@@ -1639,7 +1640,7 @@
       "sep": "sept.",
       "oct": "oct.",
       "nov": "nov.",
-      "dec": "déc"
+      "dec": "déc."
     }
   }
 }

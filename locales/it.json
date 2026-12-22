@@ -1311,7 +1311,8 @@
     },
     "slider": {
       "next_slide": "Scorri verso destra",
-      "previous_slide": "Scorri verso sinistra"
+      "previous_slide": "Scorri verso sinistra",
+      "of": "di"
     }
   },
   "newsletter": {
@@ -1364,7 +1365,8 @@
       "pinned": "In evidenza",
       "older": "Articoli meno recenti",
       "tags": {
-        "tips": "Consigli"
+        "tips": "Consigli",
+        "design": "Design"
       }
     }
   },

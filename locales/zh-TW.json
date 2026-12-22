@@ -1304,7 +1304,8 @@
     },
     "slider": {
       "next_slide": "向右捲動",
-      "previous_slide": "向左捲動"
+      "previous_slide": "向左捲動",
+      "of": "/"
     }
   },
   "newsletter": {
@@ -1325,7 +1326,7 @@
       "new_window": "在新視窗中開啟。",
       "external": "開啟外部網站。"
     },
-    "of": "的",
+    "of": "/",
     "next_slide": "向右捲動",
     "previous_slide": "向左捲動",
     "loading": "載入中......",
@@ -1444,7 +1445,7 @@
       "reset": "重設",
       "sort_button": "排序",
       "sort_by_label": "排序依據：",
-      "to": "給",
+      "to": "至",
       "clear_filter": "清除篩選條件"
     }
   },

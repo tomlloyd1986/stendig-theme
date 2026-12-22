@@ -1304,7 +1304,8 @@
     },
     "slider": {
       "next_slide": "오른쪽으로 이동",
-      "previous_slide": "왼쪽으로 이동"
+      "previous_slide": "왼쪽으로 이동",
+      "of": "/"
     }
   },
   "newsletter": {
@@ -1325,7 +1326,7 @@
       "new_window": "새 창에서 열립니다.",
       "external": "외부 웹사이트를 엽니다."
     },
-    "of": "중",
+    "of": "/",
     "next_slide": "오른쪽으로 슬라이드",
     "previous_slide": "왼쪽으로 슬라이드",
     "loading": "로드하는 중...",

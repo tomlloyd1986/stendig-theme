@@ -1304,7 +1304,8 @@
     },
     "slider": {
       "next_slide": "Desplazar a la derecha",
-      "previous_slide": "Desplazar a la izquierda"
+      "previous_slide": "Desplazar a la izquierda",
+      "of": "de"
     }
   },
   "newsletter": {
@@ -1444,7 +1445,7 @@
       "reset": "Restablecer",
       "sort_button": "Ordenar",
       "sort_by_label": "Ordenar por:",
-      "to": "Para",
+      "to": "Hasta",
       "clear_filter": "Borrar filtro"
     }
   },

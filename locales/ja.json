@@ -68,7 +68,8 @@
     },
     "slider": {
       "next_slide": "右へスクロール",
-      "previous_slide": "左へスクロール"
+      "previous_slide": "左へスクロール",
+      "of": "/"
     }
   },
   "newsletter": {
@@ -209,7 +210,7 @@
       "reset": "リセット",
       "sort_button": "並び替え",
       "sort_by_label": "並び替え: ",
-      "to": "受取人",
+      "to": "最高価格",
       "clear_filter": "絞り込みをクリア"
     }
   },

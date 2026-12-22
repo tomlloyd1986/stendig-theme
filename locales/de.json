@@ -1304,7 +1304,8 @@
     },
     "slider": {
       "next_slide": "Nach rechts blättern",
-      "previous_slide": "Nach links blättern"
+      "previous_slide": "Nach links blättern",
+      "of": "von"
     }
   },
   "newsletter": {
@@ -1357,7 +1358,8 @@
       "pinned": "Angeheftet",
       "older": "Ältere Beiträge",
       "tags": {
-        "tips": "Tipps"
+        "tips": "Tipps",
+        "design": "Design"
       }
     }
   },
