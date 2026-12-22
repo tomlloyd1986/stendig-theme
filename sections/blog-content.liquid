@@ -434,7 +434,7 @@
                   {%- elsif card_product.available -%}
                     {{ card_product.price | money }}
                   {%- else -%}
-                    Sold out
+                    {{ 'products.product.stock_sold_out' | t }}
                   {%- endif -%}
                 </span>
               </span>

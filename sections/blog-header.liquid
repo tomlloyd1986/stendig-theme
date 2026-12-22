@@ -30,6 +30,16 @@
     assign crumb_category = tag
     break
   endfor
+  # The label in the visitor language: blogs.journal.tags.<tag>, else the tag
+  assign crumb_label = crumb_category
+  if crumb_category != ""
+    assign crumb_handle = crumb_category | handleize
+    assign crumb_key = "blogs.journal.tags." | append: crumb_handle
+    assign crumb_word = crumb_key | t
+    unless crumb_word contains "ranslation missing"
+      assign crumb_label = crumb_word
+    endunless
+  endif
 -%}
 
 {% style %}
@@ -132,7 +142,7 @@
       </li>
       {%- if crumb_category != blank -%}
         <li>
-          <a class="blogh__crumb" href="{{ blog.url }}/tagged/{{ crumb_category | handleize }}">{{ crumb_category | escape }}</a>
+          <a class="blogh__crumb" href="{{ blog.url }}/tagged/{{ crumb_category | handleize }}">{{ crumb_label | escape }}</a>
           <svg class="blogh__chev" width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 1l3 3-3 3" stroke="rgba(18, 18, 18, 0.45)" stroke-width="1.2" fill="none"/></svg>
         </li>
       {%- endif -%}
