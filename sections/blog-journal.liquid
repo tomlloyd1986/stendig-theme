@@ -193,7 +193,8 @@
           # The label in the visitor's language: blogs.journal.tags.<tag>, else the tag
           assign category_label = category
           if category != ''
-            assign tag_key = 'blogs.journal.tags.' | append: category | handleize
+            assign tag_handle = category | handleize
+            assign tag_key = 'blogs.journal.tags.' | append: tag_handle
             assign tag_word = tag_key | t
             unless tag_word contains 'ranslation missing'
               assign category_label = tag_word
