@@ -100,7 +100,11 @@
   "blogs": {
     "journal": {
       "pinned": "Pinned",
-      "older": "Older articles"
+      "older": "Older articles",
+      "tags": {
+        "design": "Design",
+        "tips": "Tips"
+      }
     },
     "article": {
       "video": "Video",

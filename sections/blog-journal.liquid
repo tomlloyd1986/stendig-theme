@@ -190,6 +190,16 @@
             break
           endfor
 
+          # The label in the visitor's language: blogs.journal.tags.<tag>, else the tag
+          assign category_label = category
+          if category != ''
+            assign tag_key = 'blogs.journal.tags.' | append: category | handleize
+            assign tag_word = tag_key | t
+            unless tag_word contains 'ranslation missing'
+              assign category_label = tag_word
+            endunless
+          endif
+
           # Bucket the featured image's natural shape: portrait leans to
           # 3:4 or 4:5; square and landscape render 1:1 (never 16:9)
           assign ratio_class = 'jrn__media--r11'
@@ -210,7 +220,7 @@
                 sizes="(max-width: 749px) calc(100vw - 24px), (max-width: 989px) calc((100vw - 60px) / 2), 360px"
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
-                alt="{{ article.image.alt | default: article.title | escape }}"
+                alt="{{ article.title | escape }}"
                 loading="lazy"
               >
             {%- endif -%}
@@ -220,16 +230,16 @@
               {%- if is_pinned -%}
                 {%- assign pinned_default = 'blogs.journal.pinned' | t -%}
                 <span class="jrn__pin">{{ section.settings.pinned_label | default: pinned_default | escape }}</span>
-                {%- if category != '' %} &middot; {{ category | escape }}{% endif -%}
+                {%- if category != '' %} &middot; {{ category_label | escape }}{% endif -%}
               {%- else -%}
-                {{ category | escape }}
+                {{ category_label | escape }}
               {%- endif -%}
             </p>
           {%- endif -%}
           <h3 class="jrn__story-title">{{ article.title | escape }}</h3>
           <p class="jrn__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
           {%- if section.settings.show_dates -%}
-            <p class="jrn__date">{{ article.published_at | date: '%B %-d, %Y' }}</p>
+            <p class="jrn__date">{{ article.published_at | time_tag: format: 'date' }}</p>
           {%- endif -%}
         </a>
       {%- endfor -%}
