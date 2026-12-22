@@ -1355,7 +1355,10 @@
     },
     "journal": {
       "pinned": "Angeheftet",
-      "older": "Ältere Beiträge"
+      "older": "Ältere Beiträge",
+      "tags": {
+        "tips": "Tipps"
+      }
     }
   },
   "onboarding": {

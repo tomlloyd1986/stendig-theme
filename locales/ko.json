@@ -1355,7 +1355,11 @@
     },
     "journal": {
       "pinned": "고정됨",
-      "older": "이전 글"
+      "older": "이전 글",
+      "tags": {
+        "design": "디자인",
+        "tips": "팁"
+      }
     }
   },
   "onboarding": {

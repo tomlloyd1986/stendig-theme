@@ -1355,7 +1355,11 @@
     },
     "journal": {
       "pinned": "Destacado",
-      "older": "Artículos anteriores"
+      "older": "Artículos anteriores",
+      "tags": {
+        "design": "Diseño",
+        "tips": "Consejos"
+      }
     }
   },
   "onboarding": {

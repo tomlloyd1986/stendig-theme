@@ -1362,7 +1362,10 @@
     },
     "journal": {
       "pinned": "In evidenza",
-      "older": "Articoli meno recenti"
+      "older": "Articoli meno recenti",
+      "tags": {
+        "tips": "Consigli"
+      }
     }
   },
   "onboarding": {

@@ -120,7 +120,11 @@
     },
     "journal": {
       "pinned": "固定表示",
-      "older": "過去の記事"
+      "older": "過去の記事",
+      "tags": {
+        "design": "デザイン",
+        "tips": "ヒント"
+      }
     }
   },
   "onboarding": {

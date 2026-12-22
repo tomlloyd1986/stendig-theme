@@ -1355,7 +1355,11 @@
     },
     "journal": {
       "pinned": "置頂",
-      "older": "更早的文章"
+      "older": "更早的文章",
+      "tags": {
+        "design": "設計",
+        "tips": "實用技巧"
+      }
     }
   },
   "onboarding": {
