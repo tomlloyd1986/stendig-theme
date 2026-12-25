@@ -1315,6 +1315,11 @@
       "of": "di"
     }
   },
+  "waitlist": {
+    "sold_out": "Questo calendario è esaurito. Lasci la sua e-mail e la avviseremo quando sarà di nuovo disponibile.",
+    "sold_out_other": "Questo articolo è esaurito. Lasci la sua e-mail e la avviseremo quando sarà di nuovo disponibile.",
+    "thanks": "La avviseremo quando sarà di nuovo disponibile."
+  },
   "newsletter": {
     "label": "Indirizzo e-mail",
     "success": "Grazie per l'iscrizione",

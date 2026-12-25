@@ -1308,6 +1308,11 @@
       "of": "sur"
     }
   },
+  "waitlist": {
+    "sold_out": "Ce calendrier est épuisé. Laissez votre e-mail et nous vous préviendrons dès qu’il sera de nouveau disponible.",
+    "sold_out_other": "Cet article est épuisé. Laissez votre e-mail et nous vous préviendrons dès qu’il sera de nouveau disponible.",
+    "thanks": "Nous vous préviendrons dès qu’il sera de nouveau disponible."
+  },
   "newsletter": {
     "label": "E-mail",
     "success": "Merci de votre inscription",
