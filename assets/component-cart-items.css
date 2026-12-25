@@ -156,7 +156,9 @@ cart-remove-button .icon-remove {
   }
 }
 
-.loading-overlay:not(.hidden) ~ * {
+/* Only in the cart. The header brings this file to every page, and the search
+   page has a cover of its own: unscoped, this hid every result. */
+.cart-item .loading-overlay:not(.hidden) ~ * {
   visibility: hidden;
 }
 
