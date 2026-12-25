@@ -6,12 +6,15 @@ class CartNotification extends HTMLElement {
     this.header = document.querySelector('sticky-header');
     this.overlay = this.querySelector('.cart-drawer__overlay');
     this.onBodyClick = this.handleBodyClick.bind(this);
+    // On the document while the panel is open, so that Escape closes it
+    // wherever the keyboard is.
+    this.onKeyup = (evt) => evt.code === 'Escape' && this.close();
+    this.onKeydown = (evt) => evt.code === 'Tab' && keepTabInside(this.notification, evt);
 
     // Cleared once the element upgrades; the inline display:none prevents any
     // flash of the unstyled drawer before the async stylesheet loads.
     this.style.display = '';
 
-    this.notification.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
     if (this.overlay) this.overlay.addEventListener('click', () => this.close());
 
     // The header cart icon opens the drawer instead of the cart page.
@@ -19,6 +22,7 @@ class CartNotification extends HTMLElement {
     if (cartIcon) {
       cartIcon.addEventListener('click', (evt) => {
         evt.preventDefault();
+        this.setActiveElement(cartIcon);
         this.refreshAndOpen();
       });
     }
@@ -205,16 +209,11 @@ class CartNotification extends HTMLElement {
     this.classList.add('active');
     document.documentElement.classList.add('cart-drawer-open');
 
-    this.notification.addEventListener(
-      'transitionend',
-      () => {
-        this.notification.focus();
-        trapFocus(this.notification);
-      },
-      { once: true }
-    );
+    this.notification.addEventListener('transitionend', () => this.notification.focus(), { once: true });
 
     document.body.addEventListener('click', this.onBodyClick);
+    document.addEventListener('keyup', this.onKeyup);
+    document.addEventListener('keydown', this.onKeydown);
   }
 
   close() {
@@ -222,8 +221,10 @@ class CartNotification extends HTMLElement {
     document.documentElement.classList.remove('cart-drawer-open');
 
     document.body.removeEventListener('click', this.onBodyClick);
+    document.removeEventListener('keyup', this.onKeyup);
+    document.removeEventListener('keydown', this.onKeydown);
 
-    removeTrapFocus(this.activeElement);
+    if (this.activeElement) this.activeElement.focus();
     this.notification.setAttribute('inert', '');
   }
 
@@ -238,8 +239,25 @@ class CartNotification extends HTMLElement {
       const html = this.getSectionInnerHTML(sections[section.id], section.selector);
       if (this.renderedSections[section.id] === html) return;
       this.renderedSections[section.id] = html;
-      target.innerHTML = html;
+      this.redraw(target, html);
     });
+  }
+
+  // The button just pressed is redrawn with the rest, and the keyboard would
+  // be left on the page behind: it goes on from the same button on the same
+  // line, or from the panel when the line has gone.
+  redraw(target, html) {
+    const held = document.activeElement;
+    const lost = held !== target && target.contains(held);
+    const line = lost && held.closest('[data-line-key]');
+    const nth = line ? Array.from(line.querySelectorAll('button')).indexOf(held) : -1;
+
+    target.innerHTML = html;
+    if (!lost) return;
+
+    const lines = Array.from(target.querySelectorAll('[data-line-key]'));
+    const same = line && lines.find((row) => row.dataset.lineKey === line.dataset.lineKey);
+    ((same && same.querySelectorAll('button')[nth]) || this.notification).focus();
   }
 
   renderContents(parsedState) {
