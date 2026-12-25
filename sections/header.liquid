@@ -384,6 +384,26 @@
     .st-header__utility .st-header__link { transform: translateY({{ section.settings.nav_offset_desktop | default: 0 }}px); }
   }
 
+  /* An upright tablet has no room to spare once Search is on the bar. The
+     words close up, and a long country name is cut short, before the logo
+     gives any of its width. */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .st-header__logo-h, .st-header__logo { flex-shrink: 0; }
+    .st-header__utility { min-width: 0; }
+    .st-header__utility .st-location__toggle {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      /* room for the underline and the tails of the letters */
+      margin: -0.6rem 0;
+      padding: 0.6rem 0;
+    }
+  }
+  @media screen and (min-width: 750px) and (max-width: 819px) {
+    #shopify-section-{{ section.id }} .header,
+    .st-header__utility { gap: clamp(1.2rem, 1.2rem + (100vw - 750px) * 0.2, 2.4rem); }
+  }
+
   /* Mobile: 12px gutters; Collection, Resources and Search all live in the
      menu panel, so the bar reduces to [logo] .... [Cart (n)] [Menu] */
   @media screen and (max-width: 749px) {

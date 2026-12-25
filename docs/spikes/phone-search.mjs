@@ -15,7 +15,10 @@
  *
  * With both put right the box was 76px wide and its suggestions ran off the
  * screen: the row it sits in is moved by a transform, which made that row the
- * box's frame. So up to 989px the box takes the whole bar.
+ * box's frame. So up to 989px the box takes the whole bar. And with one more
+ * word on an upright tablet's bar the logo was squeezed, by a third in German
+ * and to almost nothing beside a long country name: now the gaps close up and
+ * the country is cut short first.
  *
  * THE BROWSER (Chromium): the whole header section under liquidjs, with the
  * theme's own styles and scripts, on the home page (where the bar floats over
@@ -31,9 +34,10 @@ const header = parts('sections/header.liquid')
 const UK = { name: 'United Kingdom', iso_code: 'GB', currency: { iso_code: 'GBP' }, market: { handle: 'gb' } }
 const US = { name: 'United States', iso_code: 'US', currency: { iso_code: 'USD' }, market: { handle: 'us' } }
 const EN = { iso_code: 'en', endonym_name: 'English' }
-const globals = (home) => ({
-  section: { id: 'header', settings: { ...settings.sections.header.settings, logo: { src: '/logo.png', width: 700, height: 101, alt: 'Stendig Calendars' }, altlogo: null, journal_url: '/blogs/journal', resources_menu: null } },
-  localization: { country: US, language: EN, available_languages: [EN], available_countries: [UK, US], market: { handle: 'us' } },
+const globals = (home, { lang = 'en', country = US, labels = {} } = {}) => ({
+  lang,
+  section: { id: 'header', settings: { ...settings.sections.header.settings, ...labels, logo: { src: '/logo.png', width: 700, height: 101, alt: 'Stendig Calendars' }, altlogo: null, journal_url: '/blogs/journal', resources_menu: null } },
+  localization: { country, language: EN, available_languages: [EN], available_countries: [UK, US], market: { handle: 'us' } },
   request: { page_type: home ? 'index' : 'page' },
   routes: { root_url: '/', search_url: '/search', cart_url: '/cart', all_products_collection_url: '/collections/all' },
   cart: { item_count: 0 }, shop: { name: 'Stendig Calendars' },
@@ -54,11 +58,11 @@ Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true 
 // The picker's own styles, after the header as in the layout, take its link
 // off the bar on a phone.
 const PICKER = between(read('snippets/location-picker.liquid'), '<style>', '</style>')
-const html = async (home) => page({
+const html = async (home, words) => page({
   template: home ? 'index' : 'page',
   head: `<script>${viewport}</script>`,
   body: `<div id="shopify-section-announcement-bar" class="shopify-section"></div>
-    <div id="shopify-section-header" class="shopify-section section-header">${await engine(globals(home)).parseAndRender(header.liquid)}</div>
+    <div id="shopify-section-header" class="shopify-section section-header">${await engine(globals(home, words)).parseAndRender(header.liquid)}</div>
     ${PICKER}
     <main style="height:3000px;background:#ddd">The page</main>`,
   scripts: `<link rel="stylesheet" href="/assets/component-predictive-search.css"><script src="/assets/predictive-search.js"></script><script>${header.js}</script>`,
@@ -70,9 +74,12 @@ const seen = (p, s) => p.evaluate((s) => { const e = document.querySelector(s); 
 const browser = await chromium.launch(CHROMIUM)
 try {
   const home = await html(true), inner = await html(false)
+  // German has the longest words; the live store's own, from Translate & Adapt
+  const german = (name) => html(false, { lang: 'de', country: { ...UK, name }, labels: { collection_label: 'Kollektion', resources_label: 'Wissenswertes' } })
+  const germany = await german('Deutschland'), emirates = await german('Vereinigte Arabische Emirate')
   const visit = async (options, path) => {
     const ctx = await browser.newContext(options)
-    await serve(ctx, { '/': home, '/pages/shipping': inner, '/logo.png': () => ({ type: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="26"/>' }), '/search/suggest': async (r, url) => ({ body: await suggestions(url.searchParams.get('q')) }), '/search': '<!doctype html><title>results</title>' })
+    await serve(ctx, { '/': home, '/pages/shipping': inner, '/de': germany, '/de-long': emirates, '/logo.png': () => ({ type: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="26"/>' }), '/search/suggest': async (r, url) => ({ body: await suggestions(url.searchParams.get('q')) }), '/search': '<!doctype html><title>results</title>' })
     const p = await ctx.newPage()
     p.on('pageerror', (e) => check(false, `a script on ${path} threw: ${e.message}`))
     await p.goto(ORIGIN + path)
@@ -149,6 +156,23 @@ try {
     await p.context().close()
   }
 
+  // the words give way on a narrow bar, never the logo
+  for (const [path, country] of [['/pages/shipping', 'in English'], ['/de', 'in German'], ['/de-long', 'in German with a long country name']]) {
+    const p = await visit({ viewport: { width: 750, height: 1100 }, hasTouch: true }, path)
+    for (const width of [750, 768, 800, 819, 820, 989]) {
+      const where = `on a ${width}px screen, ${country},`
+      await p.setViewportSize({ width, height: 1100 })
+      const bar = await p.evaluate(() => ['.header__heading-logo', '.st-header__collection', '.st-location__toggle', '.st-resources__toggle', '.st-header__search summary', '.st-header__cart'].map((s) => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return { left: r.left, right: r.right, width: r.width, cut: e.scrollWidth > e.clientWidth + 1 } }))
+      check(Math.round(bar[0].width) === 180, `${where} the logo is squeezed to ${Math.round(bar[0].width)}px of its 180px`)
+      const gaps = bar.slice(1).map((b, i) => b.left - bar[i].right)
+      check(Math.min(...gaps) >= 11.5, `${where} the words on the bar run into each other (gaps ${gaps.map(Math.round).join(', ')})`)
+      check(bar[5].right <= width - 20 + 0.5, `${where} the cart runs off the bar, to ${Math.round(bar[5].right)}px`)
+      check(!bar.some((b, i) => i !== 2 && b.cut), `${where} a word other than the country is cut short`)
+      check(bar[2].width >= 100, `${where} only ${Math.round(bar[2].width)}px of the country is left`)
+    }
+    await p.context().close()
+  }
+
   // the desk is as it was: the word on the bar opens a box beside it
   const p = await visit(DESK, '/pages/shipping')
   check(await box(p, '.st-header__search summary'), 'on a desktop the Search word is gone from the bar')
@@ -162,4 +186,4 @@ try {
 } finally {
   await browser.close()
 }
-done('on a phone and an upright tablet Search opens across the bar, stays open, takes typing, shows every suggestion above the keyboard, and shuts; the desktop is as it was')
+done('on a phone and an upright tablet Search opens across the bar, stays open, takes typing, shows every suggestion above the keyboard, and shuts; no tablet squeezes the logo; the desktop is as it was')
