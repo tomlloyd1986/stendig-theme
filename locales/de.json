@@ -1312,6 +1312,10 @@
     "sold_out_other": "Dieser Artikel ist ausverkauft. Hinterlassen Sie Ihre E-Mail-Adresse, und wir informieren Sie, sobald Sie ihn wieder kaufen können.",
     "thanks": "Wir informieren Sie, sobald Sie ihn wieder kaufen können."
   },
+  "google_description": {
+    "products": "Der Stendig-Kalender, 1966 von Massimo Vignelli entworfen, der kleinere V-Kalender und Streifen, mit denen Sie Ihren Stendig ohne Nägel aufhängen.",
+    "journal": "Geschichten über den Stendig-Kalender und die Menschen dahinter, Massimo Vignelli und Charles Stendig, dazu Tipps zum Umgang mit Ihrem Kalender."
+  },
   "newsletter": {
     "label": "E-Mail",
     "success": "Danke für Ihre Anmeldung",

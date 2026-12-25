@@ -76,6 +76,10 @@
     "sold_out_other": "This is sold out. Leave your email and we'll tell you when you can buy it again.",
     "thanks": "We'll tell you when you can buy it again."
   },
+  "google_description": {
+    "products": "The Stendig Calendar, designed by Massimo Vignelli in 1966, the smaller V Calendar, and strips to hang your Stendig without nails.",
+    "journal": "Stories about the Stendig Calendar and the people behind it, Massimo Vignelli and Charles Stendig, with tips on using yours."
+  },
   "newsletter": {
     "error": "Something went wrong — please try again.",
     "label": "Email",
