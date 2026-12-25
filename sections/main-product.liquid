@@ -562,8 +562,22 @@
 
 
                       {%- if block.settings.show_dynamic_checkout -%}
-                          <button class="product-form__submit ctm-buy-btn button button--full-width button--primary">
+                          {%- comment -%} return_to is where Shopify goes after an add, so this
+                              reaches the checkout even pressed before product-form.js has
+                              arrived; once it has, that script goes there the same way as
+                              the cart panel (docs/spikes/buy-it-now.mjs). {%- endcomment -%}
+                          <button
+                            type="submit"
+                            name="return_to"
+                            value="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/checkout"
+                            class="product-form__submit ctm-buy-btn button button--full-width button--primary"
+                          >
                             {{ 'products.product.buy_it_now' | t }}
+                            <div class="loading-overlay__spinner hidden">
+                              <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                              </svg>
+                            </div>
                           </button>
                           <div class="custom-payment-btn">
                             {{ form | payment_button }}
@@ -2061,8 +2075,6 @@
     ).textContent;
     variantSwitcher.outerHTML = noScriptInputWrapper.outerHTML;
 
-    console.log('variant', variantSwitcher);
-
     document.querySelector('#Variants-{{ section.id }}').addEventListener('change', function (event) {
       hiddenInput.value = event.currentTarget.value;
     });
@@ -2411,7 +2423,6 @@ function updateButtonVisibilityAndState() {
   if (!(selectedVariant in window.variantOOSWarehouses)) {
     selectedVariant = {{ product.selected_or_first_available_variant.id }};
   }
-  console.log(selectedVariant, "selectedVariant")
 
   let isAvailable = false;
 
@@ -2427,9 +2438,6 @@ function updateButtonVisibilityAndState() {
   // 2. Check for Delivery Date Selection (the value of the input, not the
   // attribute) — only when this product actually offers a date to pick.
   const isDateSelected = !deliveryDateRequired || (deliveryDateInputForm && deliveryDateInputForm.value);
-
-  console.log("Is Available:", isAvailable, "Is Date Selected:", isDateSelected);
-  console.log("Is Available:", isAvailable, "Is Date Selected:", isDateSelected);
 
   // --- Update Visibility Based on Availability ---
   if (isAvailable) {
@@ -2486,7 +2494,7 @@ if (deliveryDateButtons.length) {
           }
 
 // --- Initial load: the first option is the default ---
-document.addEventListener('DOMContentLoaded', () => {
+function showBuyingButtons() {
   // The FIRST button, not the ASAP one. A season of five dated options has no
   // ASAP button at all, so the old lookup found nothing and every shopper met
   // the required-field error before touching anything. Which option is the
@@ -2495,14 +2503,21 @@ document.addEventListener('DOMContentLoaded', () => {
   //
   // The snippet already marks it active and fills its own hidden input; this
   // is what carries the value into the FORM's input, which lives here rather
-  // than in the snippet and cannot be reached from it.
-  const firstDate = deliveryDateButtons[0];
-  if (firstDate) {
-    setSelectedDate(firstDate, firstDate.dataset.date);
-  }
+  // than in the snippet and cannot be reached from it. Run a second time it
+  // keeps whichever the shopper has pressed since.
+  const chosen = document.querySelector('.delivery-date-button-custom.active-custom') || deliveryDateButtons[0];
+  if (chosen) setSelectedDate(chosen, chosen.dataset.date);
+  else updateButtonVisibilityAndState();
+}
 
-  // Run the main check after a short delay
-  setTimeout(updateButtonVisibilityAndState, 150); 
+// Now, and not when the page's other scripts have arrived: on a slow phone
+// that is seconds later, and until this has run there is no Add to cart on the
+// page. Everything it reads is above this line.
+showBuyingButtons();
+document.addEventListener('DOMContentLoaded', () => {
+  showBuyingButtons();
+  // Once more after the variant pickers have settled
+  setTimeout(updateButtonVisibilityAndState, 150);
 });
 
 </script>
@@ -3944,20 +3959,6 @@ document.addEventListener('DOMContentLoaded', () => {
     hideBody();
   });
 
-  document.addEventListener("click", (e) => {
-    const target = e.target;
-
-    // console.log('Waiting List', target);
-
-
-    if (target.closest(".ctm_buy_it_now")) {
-      document
-        .querySelector(
-          '.shopify-payment-button__button.shopify-payment-button__button--branded [role="button"]'
-        )
-        .click();
-    }
-  }); 
   {% comment %} if (typeof var_sel !== 'undefined' && var_sel) {
       var_sel.addEventListener("change", () => {
         VariantAvailability();

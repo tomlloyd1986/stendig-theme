@@ -256,13 +256,9 @@
                  never a rare route: it is why some orders reached Brevo with a
                  market, a language and a path while others arrived bare.
 
-                 (The theme's own "Buy it now" text button beside them is NOT
-                 that route today. It carries class ctm-buy-btn while the
-                 handler that proxies it to the wallet button looks for
-                 ctm_buy_it_now, which nothing carries — so, being a bare
-                 <button> inside the form, it submits as an ordinary add to
-                 cart. That is a separate defect; the wallet button beside it
-                 is the express route either way.)
+                 (The theme's own "Buy it now" text button beside them goes
+                 through the cart: it adds, then posts the cart to the
+                 checkout with this stamp on it. assets/product-form.js.)
 
              The properties also settle a race the attributes have on their
              own: an attribute only sticks to a cart that HAS ITEMS, so the
@@ -293,6 +289,7 @@
             var mkt = ctx.market;
             var lang = ctx.language;
             var stamp = { _st_path: path, _st_market: mkt, _st_lang: lang };
+            window.STMarketStamp = stamp;
             var keys = ['_st_path', '_st_market', '_st_lang'];
 
             /* ---------- The carrier an express checkout has ----------
@@ -424,6 +421,7 @@
             cart_add_url: '{{ routes.cart_add_url }}',
             cart_change_url: '{{ routes.cart_change_url }}',
             cart_update_url: '{{ routes.cart_update_url }}',
+            cart_url: '{{ routes.cart_url }}',
             predictive_search_url: '{{ routes.predictive_search_url }}'
           };
     
