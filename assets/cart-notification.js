@@ -108,7 +108,8 @@ class CartNotification extends HTMLElement {
     }
   }
 
-  async refreshAndOpen() {
+  // The panel and the header's count, as the cart is now
+  async refresh() {
     try {
       const sectionIds = this.getSectionsToRender().map((section) => section.id);
       const response = await fetch(`${window.location.pathname}?sections=${sectionIds.join(',')}`);
@@ -117,6 +118,10 @@ class CartNotification extends HTMLElement {
     } catch (error) {
       console.error('Cart drawer refresh failed:', error);
     }
+  }
+
+  async refreshAndOpen() {
+    await this.refresh();
     this.open();
   }
 

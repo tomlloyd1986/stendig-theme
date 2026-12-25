@@ -39,6 +39,14 @@ export const parts = (p) => {
   }
 }
 
+// The piece of a file from `a` up to and including `b`, looking on from `after`.
+export const between = (src, a, b, after = '') => {
+  const from = src.indexOf(a, after ? src.indexOf(after) : 0)
+  const to = src.indexOf(b, from + a.length)
+  if (from < 0 || to < 0) throw new Error(`not found in the theme: ${from < 0 ? a : b}`)
+  return src.slice(from, to + b.length)
+}
+
 /**
  * An engine for one shopper: their language, and the globals every snippet
  * can read (`{% render %}` is scope-isolated under liquidjs, so Shopify's
@@ -67,7 +75,9 @@ export const engine = ({ lang = 'en', ...globals } = {}) => {
   e.registerFilter('money_with_currency', (v) => `$${(v / 100).toFixed(2)} USD`)
   for (const f of ['img_url', 'image_url']) e.registerFilter(f, (v, ...a) => `${v?.src ?? v}?width=${pairs(a).width ?? parseInt(a[0]) ?? ''}`)
   e.registerTag('style', wrap('style', '<style>', '</style>'))
-  e.registerTag('form', wrap('form', '<form method="post" action="/cart/add" id="product-form">', '</form>'))
+  e.registerTag('form', wrap('form', `<form method="post" action="${globals.routes?.cart_add_url ?? '/cart/add'}" id="product-form" class="form" novalidate>`, '</form>'))
+  // The wallet button's own markup is Shopify's; that it is asked for is ours.
+  e.registerFilter('payment_button', () => '<div data-shopify="payment-button" class="shopify-payment-button"></div>')
   return e
 }
 const wrap = (tag, open, close) => ({
@@ -102,12 +112,13 @@ const variables = `:root {
   --st-page-max: 1440px; --page-width: 1440px; --page-width-margin: 0rem;
 }`
 
-export const page = ({ template = 'page', lang = 'en', css = '', head = '', body = '', scripts = '' }) => `<!doctype html>
+// `at` is the store's folder: '' on the bare domain, '/en-gb' and so on.
+export const page = ({ template = 'page', lang = 'en', at = '', css = '', head = '', body = '', scripts = '' }) => `<!doctype html>
 <html class="js" lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${head}<style>${variables}${pageRules}</style>
 <link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/mw.style.css"><style>${css}</style></head>
 <body class="gradient template-${template}">${body}
-<script>window.routes = { cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update', predictive_search_url: '/search/suggest' }</script>
+<script>window.routes = { cart_add_url: '${at}/cart/add', cart_change_url: '${at}/cart/change', cart_update_url: '${at}/cart/update', cart_url: '${at}/cart', predictive_search_url: '${at}/search/suggest' }</script>
 <script src="/assets/global.js"></script>${scripts}</body></html>`
 
 const TYPES = { css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', html: 'text/html' }

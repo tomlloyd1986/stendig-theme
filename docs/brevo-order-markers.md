@@ -43,13 +43,11 @@ so this is not a rare route: **every express-checkout order reached Brevo with
 no market, no language and no path**, while every order that went through the
 cart was fine. That is the "some but not all" the markers were missing on.
 
-> The theme's own **"Buy it now"** text button beside them is not that route
-> today, and this is worth fixing separately. It carries class `ctm-buy-btn`,
-> while the handler meant to proxy it to the wallet button
-> (`sections/main-product.liquid`) looks for `ctm_buy_it_now` — a class nothing
-> carries. Being a bare `<button>` inside the product form it therefore submits
-> as an ordinary add to cart, so the button labelled Buy it now opens the cart
-> drawer instead of checkout.
+> The theme's own **"Buy it now"** text button beside them goes through the
+> cart (25 Dec 2026): `assets/product-form.js` adds the item and then posts the
+> cart to the checkout with the three attributes on it, so its orders are marked
+> like any other. Until then the button only added to the cart: it carried
+> `ctm-buy-btn` while its handler looked for `ctm_buy_it_now`.
 
 The properties fix a second, smaller hole at the same time. A cart attribute
 only sticks to a cart that has items, so the first write has to wait for the
