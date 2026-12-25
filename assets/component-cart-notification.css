@@ -159,7 +159,7 @@ html.cart-drawer-open body {
 .cart-drawer__item-meta {
   margin: 0;
   font-size: 1.4rem;
-  color: rgba(var(--color-foreground), 0.45);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .cart-drawer__item-qty {
@@ -214,7 +214,7 @@ html.cart-drawer-open body {
 }
 
 .cart-drawer__item-price s {
-  color: rgba(var(--color-foreground), 0.3);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .cart-drawer__remove {
@@ -282,7 +282,7 @@ html.cart-drawer-open body {
   margin: 0;
   font-size: 1.4rem;
   line-height: 1.5;
-  color: rgba(var(--color-foreground), 0.45);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .drawer-upsell__row {
@@ -316,7 +316,7 @@ html.cart-drawer-open body {
 }
 
 .drawer-upsell__price s {
-  color: rgba(var(--color-foreground), 0.3);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .drawer-upsell__variant-select {
@@ -398,7 +398,7 @@ html.cart-drawer-open body {
 }
 
 .cart-drawer__totals-muted {
-  color: rgba(var(--color-foreground), 0.45);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 @media screen and (max-width: 549px) {
