@@ -1313,6 +1313,10 @@
     "sold_out_other": "이 상품은 품절되었습니다. 이메일을 남겨 주시면 다시 구매하실 수 있을 때 알려 드립니다.",
     "thanks": "다시 구매하실 수 있을 때 알려 드리겠습니다."
   },
+  "google_description": {
+    "products": "Massimo Vignelli가 1966년에 디자인한 Stendig 캘린더, 더 작은 V 캘린더, 못 없이 걸 수 있는 접착 테이프를 만나보실 수 있습니다.",
+    "journal": "Stendig 캘린더와 이를 만든 Massimo Vignelli, Charles Stendig의 이야기, 그리고 캘린더 사용 팁을 소개합니다."
+  },
   "newsletter": {
     "label": "이메일",
     "success": "가입해주셔서 감사합니다.",

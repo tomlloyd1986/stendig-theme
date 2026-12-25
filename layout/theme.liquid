@@ -61,8 +61,23 @@
           {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
         </title>
     
-        {% if page_description %}
-          <meta name="description" content="{{ page_description | escape }}">
+        {%- liquid
+          # The lists of everything we sell and the Journal say nothing to
+          # Google unless a description is typed for them in the admin; until
+          # one is, the theme's own words stand in.
+          assign meta_description = page_description
+          if meta_description == blank
+            if request.page_type == 'collection'
+              if collection.handle == 'range' or collection.handle == 'all'
+                assign meta_description = 'google_description.products' | t
+              endif
+            elsif request.page_type == 'blog' and blog.handle == 'journal'
+              assign meta_description = 'google_description.journal' | t
+            endif
+          endif
+        -%}
+        {% if meta_description != blank %}
+          <meta name="description" content="{{ meta_description | escape }}">
         {% endif %}
     
         {% render 'meta-tags' %}

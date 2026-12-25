@@ -1313,6 +1313,10 @@
     "sold_out_other": "此商品已售完。留下您的電子郵件，重新開賣時我們會通知您。",
     "thanks": "重新開賣時，我們會通知您。"
   },
+  "google_description": {
+    "products": "Massimo Vignelli 於 1966 年設計的 Stendig 月曆、尺寸較小的 V 年曆，以及讓您免釘懸掛 Stendig 月曆的黏貼條。",
+    "journal": "Stendig 月曆的故事、催生它的 Massimo Vignelli 與 Charles Stendig，以及月曆的使用訣竅。"
+  },
   "newsletter": {
     "label": "電子郵件",
     "success": "感謝您訂閱",
