@@ -55,15 +55,6 @@
     .product .price--sold-out .price__badge-sold-out{
       display: none;
     }
-
-  @media screen and (min-width: 749px) {
-    .product__media-none {
-      display: none;
-    }
-    .product__media-itemBlk {
-      display: block;
-    }
-  }
 {% endstyle %}
 
 <link rel="stylesheet" href="{{ 'component-deferred-media.css' | asset_url }}" media="print" onload="this.media='all'">
@@ -101,21 +92,78 @@
         <a class="skip-to-content-link button visually-hidden" href="#ProductInfo-{{ section.id }}">
           {{ 'accessibility.skip_to_product_info' | t }}
         </a>
-        {% comment %} check has only default variant :{{ product.has_only_default_variant }} {% endcomment %}
-        {% comment %} {{ product.options_by_name['Colour'] | json }} {% endcomment %}
+        {%- comment -%}
+          The gallery shows one colourway's photos, led by the first of them.
+          Which, is decided here, so that the page opens on the right photo and
+          fetches no other; the script at the foot of this file answers the
+          same way when a colour is pressed. The colourway is the option of
+          that name or, as its name is translated, the only option there is.
+          Nothing matching means the descriptions do not say, so every photo
+          is shown. docs/spikes/gallery-opens-right.mjs
+        {%- endcomment -%}
+        {%- liquid
+          assign colour_option = nil
+          for option in product.options_with_values
+            assign option_name = option.name | downcase
+            if option_name contains 'color' or option_name contains 'colour'
+              assign colour_option = option
+              break
+            endif
+          endfor
+          if colour_option == nil and product.options_with_values.size == 1
+            assign colour_option = product.options_with_values.first
+          endif
+
+          assign opens_on = ''
+          if colour_option
+            assign colour_index = colour_option.position | minus: 1
+            assign opens_on = product.selected_or_first_available_variant.options[colour_index]
+          endif
+        -%}
+        {%- capture colour_word -%}{%- render 'colour-word', value: opens_on -%}{%- endcapture -%}
+        {%- liquid
+          assign colour_word = colour_word | strip
+          assign variant_photo = product.selected_or_first_available_variant.featured_media
+          assign lead_photo = nil
+          assign photo_says = variant_photo.alt | downcase
+          if variant_photo and photo_says contains colour_word
+            assign lead_photo = variant_photo
+          else
+            for media in product.media
+              assign photo_says = media.alt | downcase
+              if photo_says contains colour_word
+                assign lead_photo = media
+                break
+              endif
+            endfor
+          endif
+          if lead_photo == nil
+            assign colour_word = ''
+            assign lead_photo = variant_photo | default: product.media.first
+          endif
+        -%}
         <ul class="product__media-list grid grid--peek list-unstyled slider slider--mobile" role="list">
           {%- assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
           {%- if product.selected_or_first_available_variant.featured_media != null -%}
-            {%- assign media = product.selected_or_first_available_variant.featured_media -%}
+            {%- liquid
+              assign media = product.selected_or_first_available_variant.featured_media
+              assign photo_says = media.alt | downcase
+              assign leads = false
+              if media.id == lead_photo.id
+                assign leads = true
+              endif
+            -%}
             <li
-              class="product__media-item {% if product.options_by_name['Colour'] %}product__media-none {% else %}product__media-itemBlk{% endif %} grid__item slider__slide{% if media.media_type == 'model' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
+              class="product__media-item{% if leads %} display-block{% endif %} grid__item slider__slide{% if media.media_type == 'model' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
               data-media-id="{{ section.id }}-{{ media.id }}"
               data-media-alt="{{ media.alt | escape }}"
               data-media-type="{{ media.media_type }}"
+              style="display: {% if photo_says contains colour_word %}block{% else %}none{% endif %}"
             >
               {% render 'product-thumbnail',
                 media: media,
                 position: 'featured',
+                leads: leads,
                 loop: section.settings.enable_video_looping,
                 modal_id: section.id,
                 xr_button: true
@@ -124,18 +172,25 @@
           {%- endif -%}
           {%- for media in product.media -%}
             {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
-              
+              {%- liquid
+                assign photo_says = media.alt | downcase
+                assign leads = false
+                if media.id == lead_photo.id
+                  assign leads = true
+                endif
+              -%}
               <li
-                class="product__media-item {% if product.options_by_name['Colour'] %}product__media-none {% else %}product__media-itemBlk{% endif %} grid__item slider__slide{% if media.media_type == 'model' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
+                class="product__media-item{% if leads %} display-block{% endif %} grid__item slider__slide{% if media.media_type == 'model' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
                 data-media-id="{{ section.id }}-{{ media.id }}"
                 data-media-alt="{{ media.alt | escape }}"
                 data-media-type="{{ media.media_type }}"
                 data-variant-id="{{ variantId }}"
+                style="display: {% if photo_says contains colour_word %}block{% else %}none{% endif %}"
               >
-                
                 {% render 'product-thumbnail',
                   media: media,
                   position: forloop.index,
+                  leads: leads,
                   loop: section.settings.enable_video_looping,
                   modal_id: section.id,
                   xr_button: true
@@ -3755,97 +3810,21 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.add("show_body_V_pro");
   }
 
-  const productOptions = {{ product.options_with_values | json }};
-  /* Which option is the colourway.
-   *
-   * The name is TRANSLATED on every storefront but the English ones — "Farbe",
-   * "カラー", "顏色" — so a search for "color"/"colour" found nothing, the whole
-   * block returned early, and the thumbnails were never filtered at all on any
-   * translated page. English worked, so it looked correct wherever it was
-   * checked.
-   *
-   * So the name is tried first (it still reads best where it works, and picks
-   * the right option on a product that has several), and a product with EXACTLY
-   * ONE option falls back to that option whatever it is called. One option is
-   * the shape every product here has — the schema note above says as much — and
-   * the fallback is deliberately not "the first of several": on a product with
-   * Size first, that would filter the images by size.
-   *
-   * `product.options_with_values.first.name` is the same reading the
-   * variant-disabling block above already relies on for the same reason. */
-  const colorOptionMeta = (() => {
-    const named = productOptions.find((option) => {
-      const name = (option.name || "").toLowerCase();
-      return name.includes("color") || name.includes("colour");
-    });
-    const match = named || (productOptions.length === 1 ? productOptions[0] : null);
-
-    if (match) {
-      return {
-        name: match.name,
-        index: productOptions.indexOf(match) + 1,
-        enabled: true
-      };
-    }
-
-    return {
-      name: null,
-      index: null,
-      enabled: false
-    };
-  })();
-
-  /* The colourway a translated option value names.
-   *
-   * Media alt text is typed once, in English, in Shopify's media library; the
-   * option value is translated on every storefront but the English ones. So
-   * "Rot" had to be matched against an alt saying "Red", and was not — the
-   * filter hid every image instead.
-   *
-   * Alt text COULD be translated in Shopify instead, but that is a translation
-   * per image per language, redone every season as photographs are replaced,
-   * and silently wrong the moment one is missed. This is seven lines that need
-   * touching only when a colourway is added.
-   *
-   * The vocabulary comes from the alias lists the variant-disabling block used
-   * (further up this file, long since commented out). What it never had is
-   * Japanese and both of the 2027 blues, which is most of what is needed here.
-   *
-   * The keys are the English words the alt text actually uses. Matching is
-   * EXACT before it is loose, and the loose pass runs longest-alias-first, so
-   * "bleu double" cannot be answered by "bleu" — the two blues are the one
-   * pair in this list that can collide. */
-  const COLOUR_ALIASES = {
-    "red": ["rouge", "rot", "rosso", "rossa", "rojo", "roja", "赤", "빨간색", "紅色的", "rød", "rood"],
-    "white": ["blanc", "blanche", "weiß", "weiss", "bianco", "bianca", "blanco", "blanca", "白", "하얀색", "白色的", "wit", "hvid"],
-    "black": ["noir", "noire", "schwarz", "nero", "nera", "negro", "negra", "黒", "黑", "검은색", "黑色的", "sort", "zwart"],
-    "double blue": ["bleu double", "doppelblau", "blu doppio", "doble azul", "ダブルブルー", "더블 블루", "雙藍色"],
-    "light blue": ["bleu clair", "hellblau", "azzurro", "azul claro", "ライトブルー", "라이트 블루", "淺藍色"],
-    "yellow": ["jaune", "gelb", "giallo", "gialla", "amarillo", "amarilla", "黄", "노란색", "黃色的", "gul", "geel"]
+  /* The colourway option, and the English word each of its values goes by in
+   * the photos' descriptions: decided where the gallery is drawn, above, and
+   * in snippets/colour-word.liquid. */
+  const colorOption = {% if colour_option %}{ name: {{ colour_option.name | json }}, index: {{ colour_option.position }} }{% else %}null{% endif %};
+  const COLOUR_WORDS = {
+    {%- for value in colour_option.values -%}
+      {%- assign colour_name = value | strip -%}
+      {%- capture colour_said -%}{%- render 'colour-word', value: colour_name -%}{%- endcapture -%}
+      {%- assign colour_said = colour_said | strip -%}
+      {{ colour_name | json }}: {{ colour_said | json }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
   };
-
   const canonicalColour = (value) => {
-    const v = (value || "").trim().toLowerCase();
-    if (!v) return "";
-    const pairs = Object.keys(COLOUR_ALIASES).map((k) => [k, COLOUR_ALIASES[k]]);
-    for (const [canonical, aliases] of pairs) {
-      if (v === canonical || aliases.indexOf(v) !== -1) return canonical;
-    }
-    /* A value carrying a suffix — "Rot – 2027" — still names its colourway.
-       Longest first, or "Bleu double" is answered by nothing and "Bleu clair"
-       by whichever blue happened to be listed first. */
-    const loose = [];
-    for (const [canonical, aliases] of pairs) {
-      loose.push([canonical, canonical]);
-      for (const a of aliases) loose.push([a, canonical]);
-    }
-    loose.sort((a, b) => b[0].length - a[0].length);
-    for (const [needle, canonical] of loose) {
-      if (v.includes(needle)) return canonical;
-    }
-    /* A colourway nobody has listed: matched on its own words, as before. The
-       no-match guard below is what stops that emptying the gallery. */
-    return v;
+    const v = (value || "").trim();
+    return COLOUR_WORDS[v] || v.toLowerCase();
   };
 
   const updateThumbnails = (targetProduct, colorValue) => {
@@ -3934,15 +3913,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener("DOMContentLoaded", () => {
     const selected_prd = {{ product.selected_or_first_available_variant | json }};
 
-    if (!colorOptionMeta.enabled) {
+    if (!colorOption) {
       hideBody();
       return;
     }
 
-    const colorOptionName = colorOptionMeta.name;
-
     if (window.location.pathname.includes("/products")) {
-      const colorValue = selected_prd[`option${colorOptionMeta.index}`];
+      const colorValue = selected_prd[`option${colorOption.index}`];
       const product = document.querySelector(".product");
       updateThumbnails(product, colorValue);
     }
@@ -3950,7 +3927,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener("change", (e) => {
       const target = e.target;
 
-      if (target.matches(`input[name="${colorOptionName}"]`)) {
+      if (target.matches(`input[name="${colorOption.name}"]`)) {
         const closestProduct = target.closest(".product");
         updateThumbnails(closestProduct, target.value);
       }
