@@ -18,8 +18,12 @@
  *     That is the worse of the two: a removed app whose theme half was left
  *     wired in goes on collecting and goes on costing every visitor.
  *
- * THE SWEEP: no file named for either app, and neither app named anywhere in
- * the Liquid, the JSON or the assets.
+ *   - T LAB itself, uninstalled since (25 Dec 2026). Its block was left
+ *     switched on in the theme's settings, so every page carried Shopify's
+ *     "Failed to render app block" note in its code.
+ *
+ * THE SWEEP: no file named for any of the three, and none of them named
+ * anywhere in the Liquid, the JSON or the assets.
  *
  * AND THE FAULT A REMOVAL ITSELF CAUSES, which is the reason the other half
  * of this file exists: every `render` and `include` names a snippet that is
@@ -47,6 +51,7 @@ const check = (ok, msg) => { if (!ok) failures.push(msg) }
 const APPS = [
   { app: 'langify', prefix: /^ly-/, says: /langify/i },
   { app: 'CustomerLabs', prefix: /^cl_/, says: /customerlabs|CLabsgbVar/i },
+  { app: 'T Lab', prefix: /^t-lab/, says: /t-lab-ai-language-translate/i },
 ]
 
 // ---------- the files each app left ----------
@@ -129,4 +134,4 @@ if (failures.length) {
   console.error('removed-app-leftovers: FAIL\n  - ' + failures.join('\n  - '))
   process.exit(1)
 }
-console.log(`removed-app-leftovers: no file or mention left by langify or CustomerLabs; every render and include resolves, and every asset_url names a file that is there (${theme.length} files read, ${reached.size} reached from the storefront)`)
+console.log(`removed-app-leftovers: no file or mention left by langify, CustomerLabs or T Lab; every render and include resolves, and every asset_url names a file that is there (${theme.length} files read, ${reached.size} reached from the storefront)`)
