@@ -60,7 +60,9 @@ class DetailsModal extends HTMLElement {
   }
 
   close(focusToggle = true) {
-    removeTrapFocus(focusToggle ? this.summaryToggle : null);
+    // returnFocusTo: what opened the box when that was not the summary
+    removeTrapFocus(focusToggle ? this.returnFocusTo || this.summaryToggle : null);
+    this.returnFocusTo = null;
     if(this.detailsContainer) this.detailsContainer.removeAttribute('open');
     document.body.removeEventListener('click', this.onBodyClickEvent);
     document.body.classList.remove('overflow-hidden');
