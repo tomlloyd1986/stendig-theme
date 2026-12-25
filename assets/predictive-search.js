@@ -17,6 +17,13 @@ class PredictiveSearch extends HTMLElement {
     }, 300).bind(this));
     this.input.addEventListener('focus', this.onFocus.bind(this));
 
+    // the keyboard coming up or going down
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        if (this.getAttribute('open')) this.setResultsMaxHeight();
+      });
+    }
+
     this.addEventListener('focusout', this.onFocusOut.bind(this));
     this.addEventListener('keyup', this.onKeyup.bind(this));
     this.addEventListener('keydown', this.onKeydown.bind(this));
@@ -179,14 +186,23 @@ class PredictiveSearch extends HTMLElement {
     this.setLiveRegionText(this.querySelector('[data-predictive-search-live-region-count-value]').textContent);
   } 
 
-  getResultsMaxHeight() {
-    this.resultsMaxHeight = window.innerHeight - document.getElementById('shopify-section-header').getBoundingClientRect().bottom;
-    return this.resultsMaxHeight;
+  // The header's list ends at the foot of what can be SEEN. A phone's keyboard
+  // is up whenever there are suggestions, and it covers the page without
+  // changing innerHeight, so the last of them could not be reached.
+  setResultsMaxHeight() {
+    const list = this.predictiveSearchResults;
+    const view = window.visualViewport;
+    const inHeader = list.classList.contains('predictive-search--header');
+    const top = inHeader
+      ? list.getBoundingClientRect().top
+      : document.getElementById('shopify-section-header').getBoundingClientRect().bottom;
+    const foot = inHeader && view ? view.offsetTop + view.height : window.innerHeight;
+    list.style.maxHeight = `${Math.max(0, foot - top)}px`;
   }
 
   open() {
-    this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
     this.setAttribute('open', true);
+    this.setResultsMaxHeight();
     this.input.setAttribute('aria-expanded', true);
   }
 
@@ -203,7 +219,6 @@ class PredictiveSearch extends HTMLElement {
     this.input.setAttribute('aria-activedescendant', '');
     this.removeAttribute('open');
     this.input.setAttribute('aria-expanded', false);
-    this.resultsMaxHeight = false
     this.predictiveSearchResults.removeAttribute('style');
   }
 }
