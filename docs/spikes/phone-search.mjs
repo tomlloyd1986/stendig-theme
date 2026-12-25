@@ -24,7 +24,7 @@
  *   npm i --no-save liquidjs playwright && node docs/spikes/phone-search.mjs
  */
 import { chromium } from 'playwright'
-import { CHROMIUM, checker, DESK, engine, ORIGIN, page, parts, PHONE, serve, settings } from './lib/theme.mjs'
+import { between, CHROMIUM, checker, DESK, engine, ORIGIN, page, parts, PHONE, read, serve, settings } from './lib/theme.mjs'
 
 const { check, done } = checker()
 const header = parts('sections/header.liquid')
@@ -51,11 +51,15 @@ const viewport = `window.__kb = 0; const vv = new EventTarget();
 Object.defineProperties(vv, { height: { get: () => innerHeight - window.__kb }, width: { get: () => innerWidth }, offsetTop: { get: () => 0 }, scale: { get: () => 1 } });
 Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true });`
 
+// The picker's own styles, after the header as in the layout, take its link
+// off the bar on a phone.
+const PICKER = between(read('snippets/location-picker.liquid'), '<style>', '</style>')
 const html = async (home) => page({
   template: home ? 'index' : 'page',
   head: `<script>${viewport}</script>`,
   body: `<div id="shopify-section-announcement-bar" class="shopify-section"></div>
     <div id="shopify-section-header" class="shopify-section section-header">${await engine(globals(home)).parseAndRender(header.liquid)}</div>
+    ${PICKER}
     <main style="height:3000px;background:#ddd">The page</main>`,
   scripts: `<link rel="stylesheet" href="/assets/component-predictive-search.css"><script src="/assets/predictive-search.js"></script><script>${header.js}</script>`,
 })
@@ -68,7 +72,7 @@ try {
   const home = await html(true), inner = await html(false)
   const visit = async (options, path) => {
     const ctx = await browser.newContext(options)
-    await serve(ctx, { '/': home, '/pages/shipping': inner, '/search/suggest': async (r, url) => ({ body: await suggestions(url.searchParams.get('q')) }), '/search': '<!doctype html><title>results</title>' })
+    await serve(ctx, { '/': home, '/pages/shipping': inner, '/logo.png': () => ({ type: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="26"/>' }), '/search/suggest': async (r, url) => ({ body: await suggestions(url.searchParams.get('q')) }), '/search': '<!doctype html><title>results</title>' })
     const p = await ctx.newPage()
     p.on('pageerror', (e) => check(false, `a script on ${path} threw: ${e.message}`))
     await p.goto(ORIGIN + path)

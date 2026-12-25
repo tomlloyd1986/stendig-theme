@@ -73,7 +73,8 @@ export const engine = ({ lang = 'en', ...globals } = {}) => {
   e.registerFilter('json', (v) => JSON.stringify(v ?? null))
   e.registerFilter('money', (v) => `$${(v / 100).toFixed(2)}`)
   e.registerFilter('money_with_currency', (v) => `$${(v / 100).toFixed(2)} USD`)
-  for (const f of ['img_url', 'image_url']) e.registerFilter(f, (v, ...a) => `${v?.src ?? v}?width=${pairs(a).width ?? parseInt(a[0]) ?? ''}`)
+  e.registerFilter('img_url', (v, size) => `${v?.src ?? v}?width=${parseInt(size)}`)
+  e.registerFilter('image_url', (v, ...a) => `${v?.src ?? v}?${new URLSearchParams(pairs(a))}`)
   e.registerTag('style', wrap('style', '<style>', '</style>'))
   e.registerTag('form', wrap('form', `<form method="post" action="${globals.routes?.cart_add_url ?? '/cart/add'}" id="product-form" class="form" novalidate>`, '</form>'))
   // The wallet button's own markup is Shopify's; that it is asked for is ours.
