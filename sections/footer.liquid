@@ -93,9 +93,9 @@
               # note in sections/popup-signup.liquid.
               assign nl_lang = localization.language.iso_code | downcase | split: '-' | first
               assign nl_market = 'primary'
-              if nl_path != '/'
+              if nl_path contains '-'
                 assign nl_market = nl_path | remove_first: '/' | split: '-' | last | downcase
-              else
+              elsif nl_path == '/'
                 assign nl_path = ''
               endif
             -%}

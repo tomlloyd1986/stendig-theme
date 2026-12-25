@@ -22,7 +22,8 @@
 {%- liquid
   # Which market's shelf answers "is this in stock". Markets moved from
   # subdomains to subfolders, so the code comes from the URL prefix
-  # ("/en-kr" -> "kr") and the bare domain is the primary market. Read off
+  # ("/en-kr" -> "kr") and the bare domain is the primary market, as is a
+  # language on its own ("/de": no dash, no country). Read off
   # request.host, as this did, every market resolved to 'main' and the
   # cross-sell was answered for the international shelf: strips out of stock
   # in Korea were offered to a Korean customer, and strips out of stock on
@@ -32,7 +33,7 @@
   # delivery-date-buttons.liquid.
   assign host_clean = request.host | downcase | remove: 'www.'
   assign domain_code = 'main'
-  if routes.root_url != '/'
+  if routes.root_url contains '-'
     assign domain_code = routes.root_url | remove_first: '/' | split: '-' | last | downcase
   else
     assign host_parts = host_clean | split: '.'

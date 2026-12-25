@@ -23,6 +23,12 @@ writes three values twice, under two different carriers:
 | `/en-de` | `/en-de` | `de` | `en` |
 | `/fr-ch` | `/fr-ch` | `ch` | `fr` |
 | bare domain | *(absent)* | `primary` | `en` |
+| `/de` | `/de` | `primary` | `de` |
+
+`/de` is the international store read in German, not Germany: a folder names a
+country only when it has both halves. Until 25 Dec 2026 its orders and signups
+were marked `de`, and those of `/fr`, `/it`, `/es`, `/ja`, `/ko` and `/zh` with
+the language in the same way.
 
 - **Cart attributes** — `order.customAttributes`. What an order placed through
   the cart or the add-to-cart drawer carries.
@@ -257,10 +263,10 @@ fix and it is a bigger change than this one.
 
 ## Reading a blank PATH
 
-`PATH` is empty **on purpose** on the primary market: Brevo templates build
-URLs as `domain + PATH + /page`, and the bare domain has no prefix. Shopify
-drops an empty attribute and an empty property alike, so a primary-market order
-carries no `_st_path` at all.
+`PATH` is empty **on purpose** on the bare domain: Brevo templates build
+URLs as `domain + PATH + /page`, and it has no prefix. Shopify drops an empty
+attribute and an empty property alike, so an order from it carries no
+`_st_path` at all.
 
 So a blank `PATH` never means "unstamped" by itself. **`MARKET` is what tells
 the two apart:** `primary` is a bare-domain order that was stamped correctly;

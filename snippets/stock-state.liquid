@@ -5,7 +5,8 @@
   # Availability prefers the warehouse metafields — custom.oos_warehouses /
   # _manual on product and variant, the same source the product page's
   # waitlist logic uses — resolved for the warehouse serving this market's
-  # subfolder ('/en-au' -> 'au'; root domain -> 'main'). Some products
+  # subfolder ('/en-au' -> 'au'; the root domain, and a language on its
+  # own ('/de'), -> 'main'). Some products
   # (the Stendig) carry the lists on their variants with the product
   # level empty, so a product-scoped check also counts as out when every
   # variant's own list says out for this warehouse. When no metafield is
@@ -36,7 +37,7 @@
   assign wh_open = false
   assign wh_default_open = false
   assign wh_mk = 'main'
-  if routes.root_url != '/'
+  if routes.root_url contains '-'
     assign wh_mk = routes.root_url | remove_first: '/' | split: '-' | last | downcase
   endif
   for wh in settings.warehouses

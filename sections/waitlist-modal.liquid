@@ -49,9 +49,9 @@
   assign lang_code = localization.language.iso_code | downcase | split: '-' | first
   assign path_prefix = routes.root_url
   assign market_key = 'primary'
-  if path_prefix != '/'
+  if path_prefix contains '-'
     assign market_key = path_prefix | remove_first: '/' | split: '-' | last | downcase
-  else
+  elsif path_prefix == '/'
     assign path_prefix = ''
   endif
 -%}
