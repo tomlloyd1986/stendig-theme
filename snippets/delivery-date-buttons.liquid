@@ -4,12 +4,13 @@
 {% comment %}
   Rules target a market code (e.g. "de"), with "main" for the primary market
   on the bare domain. Markets moved from subdomains to subfolders, so the code
-  comes from the URL prefix ("/de-de" -> "de"); request.host is now identical
+  comes from the URL prefix ("/de-de" -> "de"; "/de" is the primary market in
+  German, having no country half); request.host is now identical
   for every market and can no longer distinguish them. A legacy subdomain
   hostname still resolves, so old rules keep working if such a domain is hit.
 {% endcomment %}
 {% assign current_subdomain = 'main' %}
-{% if routes.root_url != '/' %}
+{% if routes.root_url contains '-' %}
   {% assign current_subdomain = routes.root_url | remove_first: '/' | split: '-' | last | downcase %}
 {% else %}
   {% assign host_parts = current_domain | split: '.' %}
