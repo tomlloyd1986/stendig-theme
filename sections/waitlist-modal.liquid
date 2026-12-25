@@ -423,7 +423,8 @@
       this.onKeydown = (e) => {
         if (!this.modal.classList.contains('is-open')) return;
         if (e.key === 'Escape') this.close();
-        if (e.key === 'Tab') this.keepTabInside(e);
+        // Every state's fields are in the panel and only one state's show
+        if (e.key === 'Tab') keepTabInside(this.panel, e);
       };
       document.addEventListener('keydown', this.onKeydown);
 
@@ -526,18 +527,6 @@
       const vid = new URLSearchParams(window.location.search).get('variant');
       if (vid && this.skuMap[vid]) return this.skuMap[vid];
       return this.dataset.sku || '';
-    }
-
-    /* Tab goes round what this state of the panel shows, never out to the
-       page behind it. Read at each press: every state's fields are in the
-       panel and only one state's are on the screen. */
-    keepTabInside(e) {
-      const stops = Array.from(this.panel.querySelectorAll('button, input')).filter((el) => el.getClientRects().length);
-      const at = stops.indexOf(document.activeElement);
-      if (at > 0 && at < stops.length - 1) return;
-      if (at === (e.shiftKey ? stops.length - 1 : 0)) return;
-      e.preventDefault();
-      stops[e.shiftKey ? stops.length - 1 : 0].focus();
     }
 
     open(trigger) {
