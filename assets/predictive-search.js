@@ -127,6 +127,8 @@ class PredictiveSearch extends HTMLElement {
   }
 
   getSearchResults(searchTerm) {
+    if (this.noSuggestions) return;
+
     const queryKey = searchTerm.replace(" ", "-").toLowerCase();
     this.setLiveRegionLoadingState();
 
@@ -138,9 +140,10 @@ class PredictiveSearch extends HTMLElement {
     fetch(`${routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&${encodeURIComponent('resources[type]')}=product&${encodeURIComponent('resources[limit]')}=4&section_id=predictive-search`)
       .then((response) => { 
         if (!response.ok) {
-          var error = new Error(response.status);
-          this.close();
-          throw error;
+          // 417: Shopify has no suggestions in Chinese, Japanese or Korean.
+          // Enter still searches.
+          this.noSuggestions = response.status === 417;
+          throw new Error(response.status);
         }
 
         return response.text();
@@ -151,8 +154,9 @@ class PredictiveSearch extends HTMLElement {
         this.renderSearchResults(resultsMarkup);
       })
       .catch((error) => {
+        this.removeAttribute('loading');
         this.close();
-        throw error;
+        if (!this.noSuggestions) throw error;
       }); 
   }
 
