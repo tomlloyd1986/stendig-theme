@@ -27,15 +27,18 @@
  * every colourway's. It takes the same answer now, item for item, and this
  * checks that it does.
  *
- * The functions are lifted out of the section VERBATIM rather than retyped, so
- * this tests what ships. Not liquidjs: the code under test is the JavaScript
- * inside the section, and its Liquid inputs are supplied here.
+ * Which option is the colour, and the English word for each colourway, are
+ * decided in Liquid since 25 Dec 2026, so that the page can open on the right
+ * photo (gallery-opens-right.mjs); the script is handed the answers. So both
+ * are rendered here under liquidjs, and the script's own function is lifted
+ * out of the section VERBATIM rather than retyped: this tests what ships.
  *
- *   node docs/spikes/variant-images-locale.mjs
+ *   npm i --no-save liquidjs && node docs/spikes/variant-images-locale.mjs
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { Liquid } from 'liquidjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const src = readFileSync(join(root, 'sections/main-product.liquid'), 'utf8')
@@ -44,21 +47,22 @@ const ok = (m) => console.log(`  ok  ${m}`)
 
 /* ---------- the code under test, lifted from the section ---------- */
 
-const metaBlock = /const colorOptionMeta = \(\(\) => \{[\s\S]*?\}\)\(\);/.exec(src)
-if (!metaBlock) throw new Error('colorOptionMeta is no longer where this spike looks for it')
-const colourOption = (productOptions) =>
-  new Function('productOptions', `${metaBlock[0]}; return colorOptionMeta`)(productOptions)
-
-const aliasBlock = /const COLOUR_ALIASES = \{[\s\S]*?\n  \};/.exec(src)
-if (!aliasBlock) throw new Error('COLOUR_ALIASES is no longer where this spike looks for it')
-const canonBlock = /const canonicalColour = \(value\) => \{[\s\S]*?\n  \};/.exec(src)
-if (!canonBlock) throw new Error('canonicalColour is no longer where this spike looks for it')
+const engine = new Liquid({ root: join(root, 'snippets'), extname: '.liquid' })
+engine.registerFilter('json', (v) => JSON.stringify(v ?? null))
+const decide = /\{%- liquid\s+assign colour_option = nil[\s\S]*?-%\}/.exec(src)
+if (!decide) throw new Error('the colour option is no longer decided where this spike looks for it')
+const handed = /  const colorOption = [\s\S]*?  const canonicalColour = \(value\) => \{[\s\S]*?\n  \};/.exec(src)
+if (!handed) throw new Error('canonicalColour is no longer where this spike looks for it')
 const thumbBlock = /const updateThumbnails = \(targetProduct, colorValue\) => \{[\s\S]*?\n  \};/.exec(src)
 if (!thumbBlock) throw new Error('updateThumbnails is no longer where this spike looks for it')
 
-const prelude = `${aliasBlock[0]}\n${canonBlock[0]}`
-const canonicalColour = new Function(`${prelude}; return canonicalColour`)()
-const updateThumbnails = new Function(`${prelude}\n${thumbBlock[0]}; return updateThumbnails`)()
+// The script as one product's page carries it
+const scriptFor = (options) => engine.parseAndRenderSync(`${decide[0]}${handed[0]}`, {
+  product: { options_with_values: options.map((o, i) => ({ ...o, position: i + 1 })), selected_or_first_available_variant: { options: options.map((o) => o.values[0]) } },
+})
+const colourOption = (options) => new Function(`${scriptFor(options)}; return colorOption`)()
+const canonicalOf = (values) => new Function(`${scriptFor([{ name: 'Colour', values }])}; return canonicalColour`)()
+const updateThumbnails = new Function(`${scriptFor([{ name: 'Colour', values: ['Red', 'Rot', 'Hellblau', 'Black', 'Yellow', 'Türkis'] }])}\n${thumbBlock[0]}; return updateThumbnails`)()
 
 /* ---------- the smallest DOM these two actually touch ---------- */
 
@@ -109,7 +113,7 @@ const LANGS = [
 ]
 for (const [lang, opts] of LANGS) {
   const m = colourOption(opts)
-  if (!m.enabled) faults.push(`the colour option is not found on ${lang} (${opts[0].name}), so nothing is filtered at all`)
+  if (!m) faults.push(`the colour option is not found on ${lang} (${opts[0].name}), so nothing is filtered at all`)
   else if (m.index !== 1) faults.push(`${lang} found the option at index ${m.index}, not 1`)
 }
 ok('the colour option is found whatever the storefront calls it')
@@ -118,7 +122,7 @@ ok('the colour option is found whatever the storefront calls it')
    option, never the first of many. On Size + Colour with translated names,
    taking the first would filter the photographs by size. */
 const many = colourOption([{ name: 'Größe', values: ['S'] }, { name: 'Farbe', values: ['Rot'] }])
-if (many.enabled) faults.push('a product with two translated options was guessed at rather than left alone')
+if (many) faults.push('a product with two translated options was guessed at rather than left alone')
 else ok('two options and no recognisable name: left alone rather than guessed')
 
 /* Where the name IS recognisable it still wins, so a multi-option English
@@ -181,6 +185,7 @@ const LIVE = {
   ko: { '빨간색': 'red', '더블 블루': 'double blue', '라이트 블루': 'light blue', '검은색': 'black', '하얀색': 'white' },
   'zh-TW': { '紅色的': 'red', '雙藍色': 'double blue', '淺藍色': 'light blue', '黑色的': 'black', '白色的': 'white' },
 }
+const canonicalColour = canonicalOf(Object.values(LIVE).flatMap((v) => Object.keys(v)))
 for (const [lang, values] of Object.entries(LIVE)) {
   for (const [shown, want] of Object.entries(values)) {
     const got = canonicalColour(shown)
@@ -201,7 +206,7 @@ ok('the two blues are never confused for one another')
 
 /* A value carrying a season or a suffix still names its colourway. */
 for (const [shown, want] of [['Rot – 2027', 'red'], ['Bleu double (2027)', 'double blue'], ['Light Blue 2027', 'light blue']]) {
-  const got = canonicalColour(shown)
+  const got = canonicalOf([shown])(shown)
   if (got !== want) faults.push(`a suffixed value must still name its colourway: "${shown}" gave ${JSON.stringify(got)}`)
 }
 ok('a value carrying a season or a suffix still names its colourway')

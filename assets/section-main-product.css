@@ -567,6 +567,11 @@ a.product__text {
   z-index: 101;
 }
 
+/* Only out of sight, its full-size photos were fetched with the page */
+.product-media-modal:not([open]) .product-media-modal__content {
+  display: none;
+}
+
 .product-media-modal__dialog {
   display: flex;
   align-items: center;
