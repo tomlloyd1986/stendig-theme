@@ -162,7 +162,13 @@
     letter-spacing: -0.01em;
     color: inherit;
   }
-  .st-header__logo .header__heading-logo { display: block; }
+  /* The width is stated: at base.css's 100% the logo took no room until its
+     file arrived, and the whole page then jumped down by its height. */
+  .st-header__logo .header__heading-logo {
+    display: block;
+    width: {{ section.settings.logo_width }}px;
+    max-width: 100%;
+  }
 
   .st-header__link {
     font-family: var(--font-body-family);
@@ -437,7 +443,6 @@
             {%- if section.settings.altlogo.src != blank and section.settings.transparent-header -%}
               <img srcset="{{ section.settings.altlogo | img_url: image_size }} 1x, {{ section.settings.altlogo | img_url: image_size, scale: 2 }} 2x"
                 src="{{ section.settings.altlogo | img_url: image_size }}"
-                loading="lazy"
                 class="header__heading-logo altlogo"
                 width="{{ section.settings.altlogo.width }}"
                 height="{{ section.settings.altlogo.height }}"
@@ -446,7 +451,6 @@
             {%- endif -%}
             <img srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
               src="{{ section.settings.logo | img_url: image_size }}"
-              loading="lazy"
               class="header__heading-logo"
               width="{{ section.settings.logo.width }}"
               height="{{ section.settings.logo.height }}"
