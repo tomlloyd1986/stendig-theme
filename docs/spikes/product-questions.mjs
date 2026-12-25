@@ -2,7 +2,10 @@
  * Liquid under liquidjs, then Chromium. The questions block on the two
  * product pages: every question on the template is on the page and in the
  * FAQPage data, all rows start closed, no bold, and the block is exactly as
- * wide as the text column above it (blog-content's body width).
+ * wide as the text column above it (blog-content's body width). And every link
+ * in an answer opens: Shopify prints the editor's own shopify://products/… as
+ * it stands in a rich text answer, so five links in every country went nowhere
+ * (the site review of 24 Dec 2026).
  *
  *   npm i --no-save liquidjs playwright && node docs/spikes/product-questions.mjs
  */
@@ -41,11 +44,18 @@ for (const file of ['templates/product.stendig.json', 'templates/product.v-calen
   check(t.sections[before]?.type === 'blog-content' && t.sections[after]?.type === 'product-related', `${file}: sits after the text and photos, before "You may also like"`)
   const asked = sec.block_order.map((k) => sec.blocks[k].settings)
   const links = asked.flatMap((q) => [...q.answer.matchAll(/href="([^"]+)"/g)].map((m) => m[1]))
-  check(links.every((l) => l.startsWith('shopify://')), `${file}: links are Shopify's own, so they keep the market (${links.length})`)
+  check(links.every((l) => l.startsWith('shopify://')), `${file}: links are stored as Shopify's own (${links.length})`)
 
-  const html = await engine.parseAndRender(read('sections/product-questions.liquid'), {
+  const render = (root_url) => engine.parseAndRender(read('sections/product-questions.liquid'), {
+    routes: { root_url },
     section: { id: 'pq', settings: sec.settings, blocks: sec.block_order.map((k) => { const st = sec.blocks[k].settings; return { settings: { ...st, article: st.article ? { url: `/blogs/${st.article}` } : '' }, shopify_attributes: '' } }) },
   })
+  const html = await render('/')
+  for (const [root, store] of [['/', ''], ['/en-gb', '/en-gb'], ['/de-de', '/de-de']]) {
+    const printed = [...(await render(root)).matchAll(/<a href="([^"]+)">([^<]*)<\/a>/g)].filter((m) => !m[1].startsWith('/blogs/'))
+    const dead = printed.filter((m) => !new RegExp(`^${store}/(products|pages|collections|blogs|policies)/[\\w-]+$`).test(m[1]))
+    check(printed.length === links.length && !dead.length, `${file}: on ${store || 'the bare domain'} the answers' links open${dead.map((m) => `: "${m[2]}" goes to ${m[1]}`).join('')}`)
+  }
   const article = asked.find((q) => q.article)
   if (file.includes('stendig')) check(article && html.includes(`href="/blogs/${article.article}">${article.link_label}</a>`), `${file}: the answer on removing a sheet links to the article`)
   check(!/full refund/i.test(JSON.stringify(asked)), `${file}: the returns answer does not promise a full refund`)
