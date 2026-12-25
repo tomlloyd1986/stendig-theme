@@ -71,6 +71,11 @@
       "success_message": "Link copied to clipboard"
     }
   },
+  "waitlist": {
+    "sold_out": "This calendar is sold out. Leave your email and we'll tell you when you can buy it again.",
+    "sold_out_other": "This is sold out. Leave your email and we'll tell you when you can buy it again.",
+    "thanks": "We'll tell you when you can buy it again."
+  },
   "newsletter": {
     "error": "Something went wrong — please try again.",
     "label": "Email",

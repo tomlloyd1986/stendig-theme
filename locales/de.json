@@ -1307,6 +1307,11 @@
       "previous_slide": "Nach links blättern"
     }
   },
+  "waitlist": {
+    "sold_out": "Dieser Kalender ist ausverkauft. Hinterlassen Sie Ihre E-Mail-Adresse, und wir informieren Sie, sobald Sie ihn wieder kaufen können.",
+    "sold_out_other": "Dieser Artikel ist ausverkauft. Hinterlassen Sie Ihre E-Mail-Adresse, und wir informieren Sie, sobald Sie ihn wieder kaufen können.",
+    "thanks": "Wir informieren Sie, sobald Sie ihn wieder kaufen können."
+  },
   "newsletter": {
     "label": "E-Mail",
     "success": "Danke für Ihre Anmeldung",

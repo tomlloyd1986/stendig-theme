@@ -1307,6 +1307,11 @@
       "previous_slide": "Desplazar a la izquierda"
     }
   },
+  "waitlist": {
+    "sold_out": "Este calendario está agotado. Deje su correo electrónico y le avisaremos cuando pueda volver a comprarlo.",
+    "sold_out_other": "Este artículo está agotado. Deje su correo electrónico y le avisaremos cuando pueda volver a comprarlo.",
+    "thanks": "Le avisaremos cuando pueda volver a comprarlo."
+  },
   "newsletter": {
     "label": "Correo electrónico",
     "success": "Gracias por suscribirse",
