@@ -463,6 +463,7 @@
             {%- if section.settings.altlogo.src != blank and section.settings.transparent-header -%}
               <img srcset="{{ section.settings.altlogo | img_url: image_size }} 1x, {{ section.settings.altlogo | img_url: image_size, scale: 2 }} 2x"
                 src="{{ section.settings.altlogo | img_url: image_size }}"
+                fetchpriority="high"
                 class="header__heading-logo altlogo"
                 width="{{ section.settings.altlogo.width }}"
                 height="{{ section.settings.altlogo.height }}"
@@ -471,6 +472,7 @@
             {%- endif -%}
             <img srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
               src="{{ section.settings.logo | img_url: image_size }}"
+              fetchpriority="high"
               class="header__heading-logo"
               width="{{ section.settings.logo.width }}"
               height="{{ section.settings.logo.height }}"

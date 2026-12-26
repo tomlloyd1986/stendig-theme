@@ -14,7 +14,7 @@
  *   npm i --no-save liquidjs playwright && node docs/spikes/part-filled-add.mjs
  */
 import { chromium } from 'playwright'
-import { shop, SLIDE } from './lib/cart.mjs'
+import { shop, slid } from './lib/cart.mjs'
 import { checker, CHROMIUM, DESK, PHONE } from './lib/theme.mjs'
 
 const { check, done } = checker()
@@ -38,7 +38,7 @@ try {
     check(!now.open, 'the cart panel opened over the message')
     check(now.held === 'add', `the keyboard was moved from Add to cart to ${now.held}`)
     await p.locator('#cart-icon-bubble').click()
-    await p.waitForTimeout(SLIDE)
+    await slid(p)
     now = await look(p)
     check(now.open && now.panel === '26', `the panel shows ${now.panel} calendars, not 26`)
     await p.context().close()

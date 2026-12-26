@@ -7,6 +7,10 @@
  * was also marked to wait for the layout. Its width is stated now, and it is
  * asked for with the rest of the page.
  *
+ * With the rest of the page was still last: a browser puts a picture behind
+ * every script until told otherwise, and a slow phone showed a blank corner
+ * for four seconds. It is asked for ahead of them, and is there by 2.2.
+ *
  * THE BROWSER (Chromium): the whole header section under liquidjs, with the
  * logo's file held back, measured before and after it comes.
  *
@@ -44,6 +48,10 @@ try {
     const held = new Promise((r) => { arrive = r })
     await serve(ctx, { '/': home, '/pages/shipping': inner, '/logo.svg': async () => { await held; return { type: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="26"/>' } } })
     const p = await ctx.newPage()
+    const cdp = await ctx.newCDPSession(p)
+    let rank
+    await cdp.send('Network.enable')
+    cdp.on('Network.requestWillBeSent', ({ request }) => { if (new URL(request.url).pathname === '/logo.svg') rank ??= request.initialPriority })
     await p.goto(ORIGIN + path, { waitUntil: 'domcontentloaded' })
     await p.waitForTimeout(150)
     const before = await measure(p)
@@ -56,6 +64,7 @@ try {
       const moved = was && is ? Math.max(...[0, 1].map((i) => Math.abs(is[i] - was[i]))) : 0
       check(moved === 0, `${where}, ${width}px wide: ${name} jumps ${moved}px when the logo arrives`)
     }
+    check(rank === 'High', `${where}, ${width}px wide: the browser ranks the logo ${rank}, behind every script, and its corner stays blank until they are in`)
     // the narrowest phones have always squeezed it, in proportion
     const [w, h] = after['the logo'].slice(2)
     check(w === (width < 375 ? 158 : saved.logo_width) && h === Math.round((w * 101) / 700), `${where}, ${width}px wide: the logo is drawn ${w} by ${h}`)
@@ -64,4 +73,4 @@ try {
 } finally {
   await browser.close()
 }
-done('the logo has its room before its file is there, and nothing moves when it comes')
+done('the logo has its room before its file is there, nothing moves when it comes, and it is asked for ahead of the scripts')
