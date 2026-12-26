@@ -70,6 +70,7 @@ export const engine = ({ lang = 'en', ...globals } = {}) => {
   })
   e.registerFilter('asset_url', (name) => `/assets/${name}`)
   e.registerFilter('stylesheet_tag', (href) => `<link rel="stylesheet" href="${href}">`)
+  e.registerFilter('preload_tag', (href, ...a) => `<link rel="preload" as="${pairs(a).as}" href="${href}">`)
   e.registerFilter('json', (v) => JSON.stringify(v ?? null))
   e.registerFilter('money', (v) => `$${(v / 100).toFixed(2)}`)
   e.registerFilter('money_with_currency', (v) => `$${(v / 100).toFixed(2)} USD`)
