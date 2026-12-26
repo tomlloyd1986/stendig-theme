@@ -5,9 +5,9 @@
 {%- liquid
   assign ld_description = product.metafields.global.description_tag
   # That is the English one in every language. The product's own page has it
-  # in the shopper's, as page_description.
+  # in the shopper's, as page_description: coded for HTML, which this is not.
   if ld_description != blank and request.page_type == 'product'
-    assign ld_description = page_description
+    assign ld_description = page_description | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
   endif
   if ld_description == blank
     assign ld_description = product.description | replace: '</li>', '. </li>' | replace: '</p>', ': </p>' | strip_html | strip_newlines | replace: '  ', ' ' | replace: ' .', '.' | replace: ' :', ':' | replace: ':.', ':' | strip

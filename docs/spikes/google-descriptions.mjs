@@ -56,6 +56,9 @@ const product = (tag) => ({
 })
 const told = async (tag, page_type, page_description) => JSON.parse(/<script[^>]*>([\s\S]*?)<\/script>/.exec(await engine({ lang: 'de', shop, cart: { currency: { iso_code: 'EUR' } }, request: { page_type }, page_description }).parseAndRender(facts, { product: product(tag) }))[1]).description
 check(await told(ENGLISH, 'product', GERMAN) === GERMAN, `the German product page tells Google in English: “${await told(ENGLISH, 'product', GERMAN)}”`)
+// Shopify hands page_description over coded for HTML. These facts are not HTML, so Google would read the code.
+const CODED = 'Le format de l&#39;original &amp; le &quot;V&quot;', PLAIN = `Le format de l'original & le "V"`
+check(await told(ENGLISH, 'product', CODED) === PLAIN, `the product page tells Google “${await told(ENGLISH, 'product', CODED)}”, with the code for a quote mark in place of the mark`)
 check(await told(undefined, 'product', 'Alle 365 TageIn Rot') === 'Alle 365 Tage. In Rot.', `a product with no search description of its own reads “${await told(undefined, 'product', 'Alle 365 TageIn Rot')}”`)
 check(await told(ENGLISH, 'index', 'The home page') === ENGLISH, 'a product shown on another page is given that page’s description')
 done('the product facts are in the page’s language, and the lists and the Journal are described in all eight')
