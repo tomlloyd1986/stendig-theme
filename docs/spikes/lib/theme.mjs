@@ -77,7 +77,8 @@ export const engine = ({ lang = 'en', ...globals } = {}) => {
   e.registerFilter('img_url', (v, size) => `${v?.src ?? v}?width=${parseInt(size)}`)
   e.registerFilter('image_url', (v, ...a) => `${v?.src ?? v}?${new URLSearchParams(pairs(a))}`)
   e.registerTag('style', wrap('style', '<style>', '</style>'))
-  e.registerTag('form', wrap('form', `<form method="post" action="${globals.routes?.cart_add_url ?? '/cart/add'}" id="product-form" class="form" novalidate>`, '</form>'))
+  // Shopify closes a product's form with the product's own number.
+  e.registerTag('form', wrap('form', `<form method="post" action="${globals.routes?.cart_add_url ?? '/cart/add'}" id="product-form" class="form" novalidate>`, `${globals.product ? `<input type="hidden" name="product-id" value="${globals.product.id}">` : ''}</form>`))
   // The wallet button's own markup is Shopify's; that it is asked for is ours.
   e.registerFilter('payment_button', () => '<div data-shopify="payment-button" class="shopify-payment-button"></div>')
   return e

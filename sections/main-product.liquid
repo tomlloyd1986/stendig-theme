@@ -2469,6 +2469,23 @@ function setSelectedDate(button, value) {
   updateButtonVisibilityAndState();
 }
 
+// The colour marked is the colour bought. global.js sees to that once it has
+// arrived; one pressed before then was marked while the first colour was sent.
+function takeMarkedColour() {
+  const picker = document.querySelector('variant-radios');
+  if (!picker || !deliveryDateInputForm) return;
+  const marked = Array.from(picker.querySelectorAll('input:checked'), (input) => input.value);
+  const variant = JSON.parse(picker.querySelector('[type="application/json"]').textContent)
+    .find((v) => v.options.every((option, i) => option === marked[i]));
+  const id = deliveryDateInputForm.form.querySelector('input[name="id"]');
+  if (!variant || id.value === String(variant.id)) return;
+
+  id.value = variant.id;
+  const url = new URL(window.location.href);
+  url.searchParams.set('variant', variant.id);
+  window.history.replaceState({}, '', url);
+}
+
 function updateButtonVisibilityAndState() {
   const url = new URL(window.location.href);
   let selectedVariant = url.searchParams.get("variant") || {{ product.selected_or_first_available_variant.id }};
@@ -2533,6 +2550,7 @@ function updateButtonVisibilityAndState() {
 const variantRadios = document.querySelectorAll('variant-radios input');
 variantRadios.forEach(v => {
   v.addEventListener('change', () => {
+    takeMarkedColour();
     // Timeout to allow the URL param to update after variant change
     setTimeout(updateButtonVisibilityAndState, 200); 
   });
@@ -2560,9 +2578,57 @@ function showBuyingButtons() {
   // is what carries the value into the FORM's input, which lives here rather
   // than in the snippet and cannot be reached from it. Run a second time it
   // keeps whichever the shopper has pressed since.
+  takeMarkedColour();
   const chosen = document.querySelector('.delivery-date-button-custom.active-custom') || deliveryDateButtons[0];
   if (chosen) setSelectedDate(chosen, chosen.dataset.date);
   else updateButtonVisibilityAndState();
+}
+
+// Before product-form.js arrives a press is a plain post, seconds long on a
+// slow phone. The button spins as it does afterwards, and a second tap does
+// not add a second calendar (docs/spikes/pressed-early.mjs).
+if (deliveryDateInputForm) {
+  const form = deliveryDateInputForm.form;
+  const spin = (button, on) => {
+    const spinner = button.querySelector('.loading-overlay__spinner');
+    button.classList.toggle('loading', on);
+    if (spinner) spinner.classList.toggle('hidden', !on);
+    if (on) button.setAttribute('aria-disabled', true);
+    else button.removeAttribute('aria-disabled');
+  };
+  form.addEventListener('submit', (event) => {
+    if (customElements.get('product-form')) return;
+    if (form.querySelector('.loading')) {
+      event.preventDefault();
+      return;
+    }
+    const pressed = event.submitter || atcBtn;
+    if (pressed) spin(pressed, true);
+    if (!pressed || pressed !== buyBtn) return;
+
+    const sent = new FormData(form);
+    const purchase = `buy-it-now:${sent.get('product-id')}`;
+    try {
+      if (sessionStorage.getItem(purchase)) {
+        // Pressed before, and only product-form.js can take that one back out
+        event.preventDefault();
+        customElements.whenDefined('product-form').then(() => {
+          spin(pressed, false);
+          pressed.click();
+        });
+        return;
+      }
+      // What product-form.js's remember() keeps
+      sessionStorage.setItem(purchase, JSON.stringify({
+        id: sent.get('id'),
+        date: sent.get('properties[Delivery Date]') || '',
+        quantity: Number(sent.get('quantity')) || 1
+      }));
+    } catch (e) {}
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) form.querySelectorAll('.loading').forEach((button) => spin(button, false));
+  });
 }
 
 // Now, and not when the page's other scripts have arrived: on a slow phone
@@ -3910,6 +3976,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // From here on, and not once the other scripts have arrived: a colour is
+  // often pressed before they have.
+  if (colorOption) {
+    document.addEventListener("change", (e) => {
+      const target = e.target;
+
+      if (target.matches(`input[name="${colorOption.name}"]`)) {
+        const closestProduct = target.closest(".product");
+        updateThumbnails(closestProduct, target.value);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const selected_prd = {{ product.selected_or_first_available_variant | json }};
 
@@ -3919,19 +3998,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (window.location.pathname.includes("/products")) {
-      const colorValue = selected_prd[`option${colorOption.index}`];
+      const marked = document.querySelector(`input[name="${colorOption.name}"]:checked`);
+      const colorValue = marked ? marked.value : selected_prd[`option${colorOption.index}`];
       const product = document.querySelector(".product");
       updateThumbnails(product, colorValue);
     }
-
-    document.addEventListener("change", (e) => {
-      const target = e.target;
-
-      if (target.matches(`input[name="${colorOption.name}"]`)) {
-        const closestProduct = target.closest(".product");
-        updateThumbnails(closestProduct, target.value);
-      }
-    });
 
     hideBody();
   });
