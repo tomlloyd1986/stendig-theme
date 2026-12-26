@@ -2612,12 +2612,17 @@ if (deliveryDateInputForm) {
     const sent = new FormData(form);
     const purchase = `buy-it-now:${sent.get('product-id')}`;
     try {
-      if (sessionStorage.getItem(purchase)) {
-        // Pressed before, and only product-form.js can take that one back out
+      if (document.readyState !== 'complete' && sessionStorage.getItem(purchase)) {
+        // Pressed before, and only product-form.js can take that one back out:
+        // the press waits for it, or for the page to finish without it
         event.preventDefault();
-        customElements.whenDefined('product-form').then(() => {
+        const press = () => {
           spin(pressed, false);
           pressed.click();
+        };
+        customElements.whenDefined('product-form').then(press);
+        window.addEventListener('load', () => {
+          if (!customElements.get('product-form')) press();
         });
         return;
       }

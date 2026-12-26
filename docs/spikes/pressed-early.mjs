@@ -46,7 +46,7 @@ const vCalendar = (soldOut) => {
 }
 
 const LATE = 3000
-const visit = async (browser, { soldOut, addTakes = 0, after = '' } = {}) => {
+const visit = async (browser, { soldOut, addTakes = 0, after = '', never } = {}) => {
   const product = vCalendar(soldOut)
   const e = engine({ product, routes: { root_url: '/en-gb', cart_add_url: '/en-gb/cart/add' }, section: { id: 's', settings: {} }, block: { settings: { show_dynamic_checkout: true } } })
   e.options.globals.settings = { ...e.options.globals.settings, warehouses: [{ location: { value: 'UK 3PL' }, domains: { value: ['main', 'gb'] }, is_default: { value: true }, sell_regardless: { value: false } }] }
@@ -77,7 +77,7 @@ const visit = async (browser, { soldOut, addTakes = 0, after = '' } = {}) => {
   await serve(ctx, pages)
   // the theme's files, seconds late
   let late = LATE
-  await ctx.route(/\/assets\/(global|cart-notification|product-form)\.js/, async (r) => { await new Promise((go) => setTimeout(go, late)); return r.fallback() })
+  await ctx.route(/\/assets\/(global|cart-notification|product-form)\.js/, async (r) => { await new Promise((go) => setTimeout(go, late)); return never && /product-form/.test(r.request().url()) ? r.abort() : r.fallback() })
   const p = await ctx.newPage()
   p.on('pageerror', (err) => check(false, `a script on the page threw: ${err.message}`))
   await p.goto(`${ORIGIN}/en-gb/products/v-calendar${after}`, { waitUntil: 'commit' })
@@ -189,8 +189,9 @@ try {
     }),
 
     // Buy it now early, Back, and again: once the scripts are there, and before
-    ...['once the page has loaded', 'before the page has loaded'].map(async (when) => {
-      const { p, cart, arrive, quick } = await visit(browser)
+    ...['once the page has loaded', 'before the page has loaded', 'and product-form.js never arrives'].map(async (when) => {
+      const never = /never/.test(when)
+      const { p, cart, arrive, quick } = await visit(browser, { never })
       await white(p); await p.tap('.ctm-buy-btn'); await p.waitForTimeout(500)
       check(/after a plain post/.test(await p.textContent('body')), 'Buy it now never left the page, so this proves nothing')
       if (when.startsWith('once')) quick()
@@ -203,6 +204,7 @@ try {
       await (await touching(p, '.ctm-buy-btn'))()
       await p.waitForFunction(() => /the checkout|after a plain post/.test(document.body.textContent), null, { timeout: 8000 }).catch(() => {})
       check(/the checkout|after a plain post/.test(await p.textContent('body')), `Buy it now pressed early, Back, and pressed again ${when}: it never reaches the checkout`)
+      if (never) return // nothing on the page can take the first one out
       check(cart.length === 1 && cart[0].quantity === 1, `Buy it now pressed early, Back, and pressed again ${when}: the checkout holds ${cart.map((l) => `${l.quantity} x ${NAMES[l.variant_id - 1]}`).join(' and ')}`)
     }),
   ])
