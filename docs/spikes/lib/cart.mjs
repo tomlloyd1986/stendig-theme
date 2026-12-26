@@ -74,4 +74,11 @@ export const shop = async (browser, device, { lines = [], stock = 1000 } = {}) =
   return p
 }
 
-export const SLIDE = 500 // the panel's 0.4s, and a little
+// Waits out the panel's slide, in or out, however busy the machine is. One
+// that never starts is left for the check to say so in its own words.
+export const slid = async (p, open = true) => {
+  await p.waitForFunction((want) => document.querySelector('cart-notification').classList.contains('active') === want, open, { timeout: 3000 }).catch(() => {})
+  await p.waitForTimeout(50)
+  await p.waitForFunction(() => ['cart-notification', '#cart-notification'].every((s) => document.querySelector(s).getAnimations().length === 0))
+  await p.waitForTimeout(50)
+}

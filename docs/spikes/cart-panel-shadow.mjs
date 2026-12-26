@@ -16,7 +16,7 @@
  *   npm i --no-save liquidjs playwright && node docs/spikes/cart-panel-shadow.mjs
  */
 import { chromium } from 'playwright'
-import { CALENDAR, shop, SLIDE } from './lib/cart.mjs'
+import { CALENDAR, shop, slid } from './lib/cart.mjs'
 import { checker, CHROMIUM, DESK } from './lib/theme.mjs'
 
 const { check, done } = checker()
@@ -42,7 +42,7 @@ try {
   }
   await clean('with the cart closed')
   await p.locator('#cart-icon-bubble').click()
-  await p.waitForTimeout(SLIDE)
+  await slid(p)
   const panel = await p.locator('#cart-notification').boundingBox()
   check(panel.x + panel.width === wide && panel.width === 480, `the open panel stands at ${panel.x}, ${panel.width} wide, on a page of ${wide}`)
   // base.css takes the shadow off whatever the keyboard is on, so not the panel itself
@@ -50,7 +50,7 @@ try {
   const beside = await darkest(p, { x: panel.x - 20, y: 300, width: 18, height: 200 }), away = await darkest(p, { x: 200, y: 300, width: 18, height: 200 })
   check(beside < away, `the open panel has lost its shadow (${beside} beside it, ${away} away from it)`)
   await p.locator('.cart-drawer__close').click()
-  await p.waitForTimeout(SLIDE)
+  await slid(p, false)
   await clean('closed again')
   await p.evaluate(() => document.querySelector('link[href*="component-cart-notification"]').remove())
   await clean("before the panel's stylesheet has arrived")

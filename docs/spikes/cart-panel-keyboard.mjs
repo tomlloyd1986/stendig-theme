@@ -15,7 +15,7 @@
  *   npm i --no-save liquidjs playwright && node docs/spikes/cart-panel-keyboard.mjs
  */
 import { chromium } from 'playwright'
-import { CALENDAR, shop, SLIDE, STRIPS } from './lib/cart.mjs'
+import { CALENDAR, shop, slid, STRIPS } from './lib/cart.mjs'
 import { checker, CHROMIUM, DESK } from './lib/theme.mjs'
 
 const { check, done } = checker()
@@ -28,8 +28,9 @@ const look = (p) => p.evaluate(() => {
     id: at.id || at.name, calendars: document.querySelector('[data-line-key="calendar"]')?.dataset.quantity, y: scrollY,
   }
 })
-const open = async (p) => { await p.locator('#cart-icon-bubble').focus({ preventScroll: true }); await p.keyboard.press('Enter'); await p.waitForTimeout(SLIDE) }
-const press = async (p, control) => { await p.locator(control).focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200) }
+const open = async (p) => { await p.locator('#cart-icon-bubble').focus({ preventScroll: true }); await p.keyboard.press('Enter'); await slid(p) }
+const answered = async (p, act) => { await Promise.all([p.waitForResponse(/\/cart\/change/), act()]); await p.waitForTimeout(150) }
+const press = async (p, control) => { await p.locator(control).focus(); await answered(p, () => p.keyboard.press('Enter')) }
 const shut = async (p, what) => {
   await p.keyboard.press('Escape')
   await p.waitForTimeout(100)
@@ -61,9 +62,8 @@ try {
     async () => {
       const p = await shop(browser, DESK, two())
       await p.locator('#cart-icon-bubble').click()
-      await p.waitForTimeout(SLIDE)
-      await p.locator(PLUS).click()
-      await p.waitForTimeout(200)
+      await slid(p)
+      await answered(p, () => p.locator(PLUS).click())
       await shut(p, 'after plus has been clicked')
     },
     // Tab, before a change and after one
@@ -84,7 +84,7 @@ try {
       const p = await shop(browser, DESK)
       await p.locator('[name="add"]').focus()
       await p.keyboard.press('Enter')
-      await p.waitForTimeout(SLIDE)
+      await slid(p)
       check((await look(p)).open, 'Add to cart does not open the panel')
       await shut(p, 'straight after an add')
       check((await look(p)).id === 'add', 'closed after an add, the keyboard is not back on Add to cart')
