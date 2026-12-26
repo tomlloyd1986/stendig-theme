@@ -15,10 +15,16 @@
  * its own and base.css's: an eighth of ours pushes one of those out, and the
  * first words of the page came a third of a second later for it.
  *
+ * The header asks late for what only a tap calls up, and late was last. A tap
+ * on Add to cart before ten seconds added the calendar and showed nothing;
+ * Search opened with no box and a stray shape across the page. They still hold
+ * nothing up, but come ahead of the pictures now, by 2.8 seconds.
+ *
  * LIQUID: the head asks for every stylesheet each page's sections wait for,
  * no page is asked for one it does not use, and nothing waits for the styles
  * of stars and store pick-up that are not shown. THE BROWSER (Chromium): what
- * rank it gives each, with the header's own links above the section's.
+ * rank it gives each, with the header's own links above the section's, and
+ * what rank it gives the styles a tap calls for.
  *
  *   npm i --no-save liquidjs playwright && node docs/spikes/styles-come-first.mjs
  */
@@ -58,8 +64,31 @@ for (const type of ['index', 'page', 'blog', 'article', '404']) check(early(awai
 const header = (await engine().parseAndRender(between(read('sections/header.liquid'), '<link rel="stylesheet"', '{%- endif -%}'))) + '<header><img src="/logo.png" width="180" height="20" alt="Stendig"></header>'
 check(/component-price\.css" media="print"/.test(header), 'this check no longer finds the header asking late for component-price.css')
 
+// What a tap in the header calls up, on any page.
+const suggestions = await engine().parseAndRender(between(read('layout/theme.liquid'), '{%- if settings.predictive_search_enabled -%}', '{%- endif -%}'))
+const search = 'Search opens with no box and a stray shape across the page'
+const TAPS = {
+  'component-cart-notification.css': 'a tap on Add to cart shows nothing', 'component-search.css': search, 'component-predictive-search.css': search,
+  'component-loading-overlay.css': 'Search has no spinner to show', 'component-price.css': 'the prices Search suggests are not set out',
+}
+
 const browser = await chromium.launch(CHROMIUM)
 try {
+  {
+    const ctx = await browser.newContext(PHONE)
+    await serve(ctx, { '/': page({ body: `${suggestions}${header}<main><p>an ordinary page</p></main>` }) })
+    const p = await ctx.newPage()
+    const cdp = await ctx.newCDPSession(p)
+    await cdp.send('Network.enable')
+    const rank = {}
+    cdp.on('Network.requestWillBeSent', ({ request }) => { rank[request.url.split('/').pop()] ??= request.initialPriority })
+    await p.goto(ORIGIN, { waitUntil: 'load' })
+    for (const [file, without] of Object.entries(TAPS)) {
+      check(rank[file] === 'High', `${without} until ${file} is in, and the browser ranks that ${rank[file]}${rank[file] === 'VeryLow' ? ', behind every other file' : ''}`)
+      check((suggestions + header).includes(`${file}" media="print"`), `${file} is only for what a tap calls up, and the page waits for it`)
+    }
+    await ctx.close()
+  }
   for (const [type, what] of Object.entries(PAGES)) {
     const files = waitedFor(type), html = await head(type)
     check(files.length >= 4, `this check found only ${files.length} stylesheets that a ${type} page waits for`)
@@ -82,4 +111,4 @@ try {
 } finally {
   await browser.close()
 }
-done('product, list, search and cart pages ask first, and once, for the styles they wait for; other pages for none')
+done('product, list, search and cart pages ask first, and once, for the styles they wait for, other pages for none, and what a tap calls up comes ahead of the pictures')
