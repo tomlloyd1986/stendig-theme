@@ -23,6 +23,12 @@ writes three values twice, under two different carriers:
 | `/en-de` | `/en-de` | `de` | `en` |
 | `/fr-ch` | `/fr-ch` | `ch` | `fr` |
 | bare domain | *(absent)* | `primary` | `en` |
+| `/de` | `/de` | `primary` | `de` |
+
+`/de` is the international store read in German, not Germany: a folder names a
+country only when it has both halves. Until 25 Dec 2026 its orders and signups
+were marked `de`, and those of `/fr`, `/it`, `/es`, `/ja`, `/ko` and `/zh` with
+the language in the same way.
 
 - **Cart attributes** — `order.customAttributes`. What an order placed through
   the cart or the add-to-cart drawer carries.
@@ -43,13 +49,11 @@ so this is not a rare route: **every express-checkout order reached Brevo with
 no market, no language and no path**, while every order that went through the
 cart was fine. That is the "some but not all" the markers were missing on.
 
-> The theme's own **"Buy it now"** text button beside them is not that route
-> today, and this is worth fixing separately. It carries class `ctm-buy-btn`,
-> while the handler meant to proxy it to the wallet button
-> (`sections/main-product.liquid`) looks for `ctm_buy_it_now` — a class nothing
-> carries. Being a bare `<button>` inside the product form it therefore submits
-> as an ordinary add to cart, so the button labelled Buy it now opens the cart
-> drawer instead of checkout.
+> The theme's own **"Buy it now"** text button beside them goes through the
+> cart (25 Dec 2026): `assets/product-form.js` adds the item and then posts the
+> cart to the checkout with the three attributes on it, so its orders are marked
+> like any other. Until then the button only added to the cart: it carried
+> `ctm-buy-btn` while its handler looked for `ctm_buy_it_now`.
 
 The properties fix a second, smaller hole at the same time. A cart attribute
 only sticks to a cart that has items, so the first write has to wait for the
@@ -259,10 +263,10 @@ fix and it is a bigger change than this one.
 
 ## Reading a blank PATH
 
-`PATH` is empty **on purpose** on the primary market: Brevo templates build
-URLs as `domain + PATH + /page`, and the bare domain has no prefix. Shopify
-drops an empty attribute and an empty property alike, so a primary-market order
-carries no `_st_path` at all.
+`PATH` is empty **on purpose** on the bare domain: Brevo templates build
+URLs as `domain + PATH + /page`, and it has no prefix. Shopify drops an empty
+attribute and an empty property alike, so an order from it carries no
+`_st_path` at all.
 
 So a blank `PATH` never means "unstamped" by itself. **`MARKET` is what tells
 the two apart:** `primary` is a bare-domain order that was stamped correctly;

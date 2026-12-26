@@ -38,7 +38,9 @@ cart-notification.active .cart-drawer__overlay {
   font-size: 1.4rem;
   border-left: 0.1rem solid rgba(var(--color-foreground), 0.08);
   box-shadow: -1.6rem 0 4rem rgba(0, 0, 0, 0.08);
-  transform: translateX(100%);
+  /* The 8rem is the shadow's reach: parked at the edge itself, the panel
+     left a grey haze down the right of every page. */
+  transform: translateX(calc(100% + 8rem));
   will-change: transform;
   transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
   z-index: 9999;
@@ -157,7 +159,7 @@ html.cart-drawer-open body {
 .cart-drawer__item-meta {
   margin: 0;
   font-size: 1.4rem;
-  color: rgba(var(--color-foreground), 0.45);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .cart-drawer__item-qty {
@@ -212,7 +214,7 @@ html.cart-drawer-open body {
 }
 
 .cart-drawer__item-price s {
-  color: rgba(var(--color-foreground), 0.3);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .cart-drawer__remove {
@@ -280,7 +282,7 @@ html.cart-drawer-open body {
   margin: 0;
   font-size: 1.4rem;
   line-height: 1.5;
-  color: rgba(var(--color-foreground), 0.45);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .drawer-upsell__row {
@@ -314,7 +316,7 @@ html.cart-drawer-open body {
 }
 
 .drawer-upsell__price s {
-  color: rgba(var(--color-foreground), 0.3);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 .drawer-upsell__variant-select {
@@ -396,7 +398,7 @@ html.cart-drawer-open body {
 }
 
 .cart-drawer__totals-muted {
-  color: rgba(var(--color-foreground), 0.45);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 @media screen and (max-width: 549px) {

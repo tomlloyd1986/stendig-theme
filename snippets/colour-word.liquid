@@ -1,0 +1,42 @@
+{%- comment -%}
+    The English word a colourway's photos are described with.
+
+    A photo's description is typed once, in Shopify's media library, while the
+    colour's name is translated on every store but the English ones: "Rot" has
+    to find the photos that say "Red". A new colourway needs one line below:
+    its English word, then what the other languages call it.
+
+    The longest name found in the value wins, so "Bleu double" is never
+    answered by the other blue and "Rot – 2027" is still red. A colour nobody
+    has listed answers with its own words.
+
+    Accepts:
+    - value: {String} The colour as the page shows it
+
+    Usage:
+    {% render 'colour-word', value: value %}
+{%- endcomment -%}
+{%- capture colours -%}
+  red, rouge, rot, rosso, rossa, rojo, roja, 赤, 빨간색, 紅色, rød, rood;
+  white, blanc, blanche, weiß, weiss, bianco, bianca, blanco, blanca, 白, 하얀색, 白色的, wit, hvid;
+  black, noir, noire, schwarz, nero, nera, negro, negra, 黒, 黑, 검은색, 黑色的, sort, zwart;
+  double blue, bleu double, doppelblau, blu doppio, azul doble, doble azul, 2色のブルー, ダブルブルー, 두 가지 파랑, 더블 블루, 雙色藍, 雙藍色;
+  light blue, bleu clair, hellblau, azzurro, azul claro, 淡いブルー, ライトブルー, 연한 파란색, 라이트 블루, 淺藍色;
+  yellow, jaune, gelb, giallo, gialla, amarillo, amarilla, 黄, 노란색, 黃色的, gul, geel
+{%- endcapture -%}
+{%- liquid
+  assign wanted = value | strip | downcase
+  assign word = wanted
+  assign longest = 0
+  assign colours = colours | split: ';'
+  for colour in colours
+    assign names = colour | strip | split: ', '
+    for name in names
+      if wanted contains name and name.size > longest
+        assign longest = name.size
+        assign word = names | first
+      endif
+    endfor
+  endfor
+  echo word
+-%}

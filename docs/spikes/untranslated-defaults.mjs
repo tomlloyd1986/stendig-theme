@@ -123,7 +123,6 @@ check(missing.length === 0, `keys the theme asks \`t\` for that locales/en.defau
  * removed, so that taking the app away changes nothing a customer reads. */
 const PUBLISHED = ['de', 'fr', 'it', 'es', 'ko', 'zh-TW']
 const ENGLISH_ON_EVERY_STOREFRONT = new Set([
-  'general.slider.of',
 ])
 /* Resolved by PATH and never off a flattened map: a COUNT is stored as a
    pluralisation object (`{ one, other }`), which flattening splits into

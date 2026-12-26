@@ -1308,6 +1308,15 @@
       "of": "sur"
     }
   },
+  "waitlist": {
+    "sold_out": "Ce calendrier est épuisé. Laissez votre e-mail et nous vous préviendrons dès qu’il sera de nouveau disponible.",
+    "sold_out_other": "Cet article est épuisé. Laissez votre e-mail et nous vous préviendrons dès qu’il sera de nouveau disponible.",
+    "thanks": "Nous vous préviendrons dès qu’il sera de nouveau disponible."
+  },
+  "google_description": {
+    "products": "Le Calendrier Stendig, dessiné par Massimo Vignelli en 1966, le Calendrier V, plus petit, et des languettes pour accrocher votre Stendig sans clous.",
+    "journal": "L’histoire du Calendrier Stendig et de ceux qui en sont à l’origine, Massimo Vignelli et Charles Stendig, avec des conseils pour bien utiliser le vôtre."
+  },
   "newsletter": {
     "label": "E-mail",
     "success": "Merci de votre inscription",

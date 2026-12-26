@@ -14,7 +14,8 @@
     {% render 'product-card', show_vendor: section.settings.show_vendor %}
 {% endcomment %}
 
-{{ 'component-rating.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Only where stars are shown: the page stops at every card until it has this. {%- endcomment -%}
+{%- if show_rating -%}{{ 'component-rating.css' | asset_url | stylesheet_tag }}{%- endif -%}
 
 {%- comment -%}
   Optional curation overrides (used by the 2026 Collection section):

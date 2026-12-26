@@ -20,6 +20,12 @@
   The SKU is the product's current variant (?variant= aware), or a
   data-sku attribute on the trigger.
 
+  Words: the eyebrow is the product's own name. The line under the heading
+  and the one on the confirmation say which thing is sold out, so they are
+  theme text (locales, `waitlist`) in every language, and not settings: as
+  settings they went on naming the Stendig and 2026 on every product
+  (docs/spikes/waitlist-names-the-product.mjs).
+
   Phone numbers (normalised to +<country code><digits>; the input is
   pre-seeded with the calling code of the IP-detected country, falling
   back to the market's) ride a second form POST to the same endpoint as
@@ -43,9 +49,9 @@
   assign lang_code = localization.language.iso_code | downcase | split: '-' | first
   assign path_prefix = routes.root_url
   assign market_key = 'primary'
-  if path_prefix != '/'
+  if path_prefix contains '-'
     assign market_key = path_prefix | remove_first: '/' | split: '-' | last | downcase
-  else
+  elsif path_prefix == '/'
     assign path_prefix = ''
   endif
 -%}
@@ -177,7 +183,7 @@
     color: #121212;
     margin: 0 0 10px;
   }
-  .stw__input::placeholder { color: rgba(18, 18, 18, 0.55); }
+  .stw__input::placeholder { color: rgba(18, 18, 18, 0.6); }
   .stw__input:focus,
   .stw__input:focus-visible {
     outline: none;
@@ -209,7 +215,7 @@
     line-height: 18px;
     font-weight: 400;
     letter-spacing: 0;
-    color: rgba(18, 18, 18, 0.55);
+    color: rgba(18, 18, 18, 0.6);
     margin: auto 0 0;
     padding-top: 16px;
   }
@@ -288,13 +294,15 @@
       </button>
 
       <div class="stw__state stw__state--signup">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="stw__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-        {%- endif -%}
+        <p class="stw__eyebrow">{{ product.title | escape }}</p>
         <h2 class="stw__heading">{{ section.settings.heading | escape }}</h2>
-        {%- if section.settings.body != blank -%}
-          <p class="stw__body">{{ section.settings.body | escape }}</p>
-        {%- endif -%}
+        <p class="stw__body">
+          {%- if product.handle contains 'calendar' -%}
+            {{ 'waitlist.sold_out' | t }}
+          {%- else -%}
+            {{ 'waitlist.sold_out_other' | t }}
+          {%- endif -%}
+        </p>
 
         <form class="stw__form" action="{{ section.settings.brevo_form_url }}" method="post" onsubmit="return false" data-stw-form>
           <p class="stw__error" data-stw-error>{{ section.settings.error_text | default: 'Something went wrong — please try again.' | escape }}</p>
@@ -353,9 +361,7 @@
           <p class="stw__eyebrow">{{ section.settings.ty_eyebrow | escape }}</p>
         {%- endif -%}
         <h2 class="stw__heading">{{ section.settings.ty_heading | default: "You're on the waitlist" | escape }}</h2>
-        {%- if section.settings.ty_body != blank -%}
-          <p class="stw__body">{{ section.settings.ty_body | escape }}</p>
-        {%- endif -%}
+        <p class="stw__body">{{ 'waitlist.thanks' | t }}</p>
         <button type="button" class="stw__continue" data-stw-close>{{ section.settings.continue_label | default: 'Continue browsing' | escape }} &rarr;</button>
       </div>
     </div>
@@ -415,7 +421,10 @@
       document.addEventListener('click', this.onDocClick, true);
 
       this.onKeydown = (e) => {
-        if (e.key === 'Escape' && this.modal.classList.contains('is-open')) this.close();
+        if (!this.modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') this.close();
+        // Every state's fields are in the panel and only one state's show
+        if (e.key === 'Tab') keepTabInside(this.panel, e);
       };
       document.addEventListener('keydown', this.onKeydown);
 
@@ -521,6 +530,7 @@
     }
 
     open(trigger) {
+      this.openedBy = trigger;
       this.sku = this.currentSku(trigger);
       // Re-arm the sign-up form when opening for a SKU not yet joined
       // (e.g. joined Red, switched variant to Yellow without a reload);
@@ -550,6 +560,7 @@
         this.modal.classList.remove('is-open', 'is-closing');
       }, 180);
       document.body.classList.remove('overflow-hidden');
+      if (this.openedBy) this.openedBy.focus({ preventScroll: true });
       this.emit('waitlist_dismiss');
     }
 
@@ -592,7 +603,7 @@
         this.identify(email);
         this.emit('waitlist_submit');
         if (this.phoneForm) this.enterPhone();
-        else this.panel.classList.add('is-thanks');
+        else this.toThanks();
       }).catch(() => this.panel.classList.add('has-error'));
     }
 
@@ -632,6 +643,8 @@
     toThanks() {
       this.panel.classList.remove('has-error', 'is-phone');
       this.panel.classList.add('is-thanks');
+      // What was pressed has just gone from the screen
+      this.querySelector('.stw__state--thanks button').focus();
     }
 
     sendPhone() {
@@ -733,9 +746,8 @@
     { "type": "checkbox", "id": "enabled", "label": "Enable waitlist modal", "default": true },
     { "type": "text", "id": "brevo_form_url", "label": "Brevo form URL", "info": "The action URL of a Brevo subscription form (…sibforms.com/serve/…). The modal only appears when this is set. Usually the same form as the signup popup." },
     { "type": "header", "content": "Sign-up state" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Stendig" },
+    { "type": "paragraph", "content": "The product's own name stands above the heading. The line under the heading, and the one on the confirmation, are theme text in every language: Edit default theme content, then Waitlist." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Join the waitlist" },
-    { "type": "textarea", "id": "body", "label": "Body", "default": "The 2026 edition is sold out. Leave your email and be the first to hear when next year's calendars go on sale." },
     { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Email address" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Join waitlist" },
     { "type": "textarea", "id": "smallprint", "label": "Smallprint", "default": "By joining the waitlist, you are opting in to receive marketing emails from Stendig Calendars" },
@@ -752,7 +764,6 @@
     { "type": "header", "content": "Confirmation state" },
     { "type": "text", "id": "ty_eyebrow", "label": "Eyebrow", "default": "Thank you" },
     { "type": "text", "id": "ty_heading", "label": "Heading", "default": "You're on the waitlist" },
-    { "type": "textarea", "id": "ty_body", "label": "Body", "default": "We'll let you know when next year's calendars go on sale.", "info": "Shown whether or not a phone number was added — keep it channel-neutral." },
     { "type": "text", "id": "continue_label", "label": "Continue link label", "default": "Continue browsing", "info": "Dismisses the modal. The arrow is added automatically." },
     { "type": "text", "id": "error_text", "label": "Submission error message", "default": "Something went wrong — please try again." },
     { "type": "text", "id": "extra_triggers", "label": "Additional trigger selector", "info": "Optional CSS selector for any other Join-waitlist button that does not carry data-waitlist-trigger. Clicks on matches open this modal." },

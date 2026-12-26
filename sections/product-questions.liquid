@@ -11,6 +11,12 @@
     endif
   endfor
 -%}
+{%- comment -%}
+  A link chosen in the theme editor is stored as shopify://products/…, and in
+  a rich text answer Shopify prints it like that, which opens nothing. It is
+  written out here as an address in the shopper's own store.
+{%- endcomment -%}
+{%- assign pq_link = 'href="' | append: routes.root_url | append: '/' | replace: '//', '/' -%}
 {%- if pq_count > 0 -%}
 {% style %}
   #shopify-section-{{ section.id }} .pq {
@@ -92,7 +98,7 @@
             {% render 'icon-caret' %}
           </summary>
           <div class="pq__a rte">
-            {{ block.settings.answer }}
+            {{ block.settings.answer | replace: 'href="shopify://', pq_link }}
             {%- if block.settings.article != blank and block.settings.link_label != blank -%}
               <p><a href="{{ block.settings.article.url }}">{{ block.settings.link_label | escape }}</a></p>
             {%- endif -%}

@@ -54,6 +54,19 @@ function trapFocus(container, elementToFocus = container) {
   elementToFocus.focus();
 }
 
+// Tab goes round what the container shows, and never out to the page behind
+// it. trapFocus remembers the first and last it was given; this looks at each
+// press, for a panel whose contents change while it is open.
+function keepTabInside(container, event) {
+  const stops = getFocusableElements(container).filter((element) => element.getClientRects().length);
+  const at = stops.indexOf(document.activeElement);
+  const edge = event.shiftKey ? 0 : stops.length - 1;
+  if (at !== -1 && at !== edge) return;
+
+  event.preventDefault();
+  stops[stops.length - 1 - edge].focus();
+}
+
 // Here run the querySelector to figure out if the browser supports :focus-visible or not and run code based on it.
 try {
   document.querySelector(":focus-visible");

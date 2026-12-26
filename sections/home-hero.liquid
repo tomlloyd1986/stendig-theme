@@ -52,6 +52,16 @@
   assign focal_t = img_t.presentation.focal_point | default: 'center bottom'
   assign focal_m = img_m.presentation.focal_point | default: 'center bottom'
 
+  # A phone shows less than half of a wide photo. It is sent a cut of it, 3
+  # wide by 4 high, taken at the focus point: the same view, as sharp, for
+  # fewer bytes. A photo that is no wider than that already goes as it is.
+  assign cut_w = 0
+  if img_m.aspect_ratio > 0.75
+    assign cut_w = img_m.height | times: 0.75 | round
+    assign cut_x = img_m.presentation.focal_point.x | default: 50
+    assign cut_x = img_m.width | minus: cut_w | times: cut_x | divided_by: 100.0 | round
+  endif
+
   # Locale-aware fallback: routes.root_url is '/' on the default market and
   # e.g. '/en-au' on subfolder markets, so the range link stays in-market.
   assign hero_link = section.settings.link
@@ -152,6 +162,13 @@
   >
     {%- if img_d != blank -%}
       <picture class="hero__media">
+        {%- if cut_w > 0 -%}
+          <source
+            media="(max-width: 749px) and (max-aspect-ratio: 3/4)"
+            srcset="{{ img_m | image_url: width: 550, crop: 'region', crop_left: cut_x, crop_top: 0, crop_width: cut_w, crop_height: img_m.height }} 550w, {{ img_m | image_url: width: 850, crop: 'region', crop_left: cut_x, crop_top: 0, crop_width: cut_w, crop_height: img_m.height }} 850w, {{ img_m | image_url: width: 1150, crop: 'region', crop_left: cut_x, crop_top: 0, crop_width: cut_w, crop_height: img_m.height }} 1150w"
+            sizes="64vw"
+          >
+        {%- endif -%}
         {%- if img_m != blank -%}
           <source
             media="(max-width: 749px)"

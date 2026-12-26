@@ -229,6 +229,11 @@ fieldset.product-form__input .form__label {
   margin-bottom: 1rem;
 }
 
+/* the spinner in the ink of the button's own label: Buy it now is black */
+.product-form__submit .path {
+  stroke: rgb(var(--color-button-text));
+}
+
 .no-js .product-form__submit.button--secondary {
   --color-button: var(--color-base-accent-1);
   --color-button-text: var(--color-base-solid-button-labels);
@@ -560,6 +565,11 @@ a.product__text {
   visibility: visible;
   opacity: 1;
   z-index: 101;
+}
+
+/* Only out of sight, its full-size photos were fetched with the page */
+.product-media-modal:not([open]) .product-media-modal__content {
+  display: none;
 }
 
 .product-media-modal__dialog {

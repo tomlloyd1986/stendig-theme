@@ -49,16 +49,13 @@
   /* Trigger — the header's "Location: United Kingdom". The label is muted,
      the country is the full ink; while the drawer is open it underlines,
      as the Resources trigger does while its dropdown is open. */
-  .st-location__label { color: rgba(var(--color-foreground), 0.55); }
+  .st-location__label { color: rgba(var(--color-foreground), 0.6); }
   .st-location__toggle[aria-expanded="true"] {
     text-decoration: underline;
     text-underline-offset: 0.3em;
     text-decoration-thickness: 1px;
   }
-  @media screen and (max-width: 749px) {
-    /* On a phone the picker lives in the menu; the bar keeps to [logo] [Cart] [Menu] */
-    .st-location__toggle { display: none; }
-  }
+  /* On a phone the picker lives in the menu; header.liquid hides this trigger. */
 
   /* Overlay and drawer: the cart drawer's, to the value. */
   .st-location__overlay {
@@ -163,7 +160,7 @@
     font-family: var(--font-body-family);
     font-size: 1.4rem;
     line-height: 2.1rem;
-    color: rgba(var(--color-foreground), 0.55);
+    color: rgba(var(--color-foreground), 0.6);
   }
   .st-location__language:hover,
   .st-location__language.is-current {
@@ -199,7 +196,7 @@
     color: rgb(var(--color-foreground));
     outline: none;
   }
-  .st-location__filter-input::placeholder { color: rgba(var(--color-foreground), 0.55); }
+  .st-location__filter-input::placeholder { color: rgba(var(--color-foreground), 0.6); }
   .st-location__filter-input:focus { border-bottom-color: rgb(var(--color-foreground)); }
   .st-location__filter-input::-webkit-search-decoration,
   .st-location__filter-input::-webkit-search-cancel-button { -webkit-appearance: none; }
@@ -231,7 +228,7 @@
     padding: 1.2rem 0;
     font-size: 1.4rem;
     line-height: 2.1rem;
-    color: rgba(var(--color-foreground), 0.55);
+    color: rgba(var(--color-foreground), 0.6);
   }
   /* Two levels, one shown at a time. "Rest of world" is a row like the
      others with an arrow at its end; the way back is a row above the
@@ -247,7 +244,7 @@
   }
   .st-location__back {
     justify-content: flex-start;
-    color: rgba(var(--color-foreground), 0.55);
+    color: rgba(var(--color-foreground), 0.6);
   }
   .st-location__back:hover { color: rgb(var(--color-foreground)); text-decoration: none; }
   .st-location__glyph { font-size: 1.4rem; line-height: 2.1rem; }

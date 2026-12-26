@@ -231,7 +231,7 @@ try {
   check(await trigger.isVisible(), 'the trigger is not visible on desktop')
   check((await trigger.innerText()).replace(/\s+/g, ' ').trim() === 'Location: United Kingdom', `the trigger reads "${await trigger.innerText()}"`)
   const inks = await trigger.evaluate((el) => [getComputedStyle(el.querySelector('.st-location__label')).color, getComputedStyle(el).color])
-  check(inks[0] === 'rgba(18, 18, 18, 0.55)' && inks[1] === 'rgb(18, 18, 18)', `the label is ${inks[0]} against a country in ${inks[1]} — the label should be the muted one`)
+  check(inks[0] === 'rgba(18, 18, 18, 0.6)' && inks[1] === 'rgb(18, 18, 18)', `the label is ${inks[0]} against a country in ${inks[1]} — the label should be the muted one`)
   await trigger.click()
   await desktop.waitForTimeout(500)
   // The cart drawer's box: 48rem of content plus its hairline (the theme

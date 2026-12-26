@@ -54,13 +54,13 @@
   assign path_prefix = routes.root_url
 
   # Market key derived from the subfolder ('/en-au' -> 'au'); the root
-  # domain is 'primary'. PATH is '' (not '/') on the primary market so
+  # domain is 'primary', and so is a language on its own ('/de'). PATH is '' (not '/') on the primary market so
   # Brevo templates can build URLs as domain + PATH + /page for every
   # contact.
   assign market_key = 'primary'
-  if path_prefix != '/'
+  if path_prefix contains '-'
     assign market_key = path_prefix | remove_first: '/' | split: '-' | last | downcase
-  else
+  elsif path_prefix == '/'
     assign path_prefix = ''
   endif
 
@@ -90,7 +90,7 @@
   # warehouse entries configured the popup falls back gracefully: codes
   # never match, so "All markets" mode still shows everywhere.
   assign wh_mk = 'main'
-  if routes.root_url != '/'
+  if routes.root_url contains '-'
     assign wh_mk = routes.root_url | remove_first: '/' | split: '-' | last | downcase
   endif
   assign popup_wh = ''
@@ -237,7 +237,7 @@
     color: #121212;
     margin: 0 0 10px;
   }
-  .stp__input::placeholder { color: rgba(18, 18, 18, 0.55); }
+  .stp__input::placeholder { color: rgba(18, 18, 18, 0.6); }
   /* The black border is the focus state; suppress Dawn's offset outline,
      which the fixed-height panel clips into stray lines above and below */
   .stp__input:focus,
@@ -340,7 +340,7 @@
     line-height: 18px;
     font-weight: 400;
     letter-spacing: 0;
-    color: rgba(18, 18, 18, 0.55);
+    color: rgba(18, 18, 18, 0.6);
     margin: 8px 0 0;
   }
   .stp__error {

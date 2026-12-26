@@ -531,7 +531,7 @@ noscript .localization-selector.link {
   font-size: 1.4rem;
   font-weight: 400;
   letter-spacing: 0;
-  color: rgba(var(--color-foreground), 0.55);
+  color: rgba(var(--color-foreground), 0.6);
   margin-bottom: 2.4rem;
 }
 
@@ -604,7 +604,7 @@ noscript .localization-selector.link {
 .footer__copyright,
 .footer__copyright .copyright__content {
   font-size: 1.35rem;
-  color: rgba(var(--color-foreground), 0.55);
+  color: rgba(var(--color-foreground), 0.6);
 }
 
 @media screen and (max-width: 749px) {

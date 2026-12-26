@@ -1,9 +1,13 @@
-<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- comment -%}
+  The page is drawn without these, but Search and the cart panel cannot open
+  without them. Unmarked, a slow phone had them after ten seconds, last of all.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'" fetchpriority="high">
+<link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'" fetchpriority="high">
 <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- if settings.predictive_search_enabled -%}
-  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" media="print" onload="this.media='all'" fetchpriority="high">
 {%- endif -%}
 
 <noscript>{{ 'component-search.css' | asset_url | stylesheet_tag }}</noscript>
@@ -162,7 +166,13 @@
     letter-spacing: -0.01em;
     color: inherit;
   }
-  .st-header__logo .header__heading-logo { display: block; }
+  /* The width is stated: at base.css's 100% the logo took no room until its
+     file arrived, and the whole page then jumped down by its height. */
+  .st-header__logo .header__heading-logo {
+    display: block;
+    width: {{ section.settings.logo_width }}px;
+    max-width: 100%;
+  }
 
   .st-header__link {
     font-family: var(--font-body-family);
@@ -325,7 +335,7 @@
     line-height: 24px;
     font-weight: 400;
     letter-spacing: 0;
-    color: rgba(18, 18, 18, 0.55);
+    color: rgba(18, 18, 18, 0.6);
     text-decoration: none;
     padding: 10px 0;
   }
@@ -366,6 +376,38 @@
     .st-mmenu { display: none !important; }
   }
 
+  /* Search. base.css hides it below 990px on a header without Dawn's own
+     menu, which left phones and upright tablets with no search at all. */
+  #shopify-section-{{ section.id }} .st-header__search { display: inline-flex; }
+
+  /* Up to 989px the open box takes the whole bar. The nudge therefore goes on
+     each word and not on the row: a transformed row becomes the box's frame,
+     and on a phone that row is 130px wide. docs/spikes/phone-search.mjs. */
+  @media screen and (max-width: 989px) {
+    .st-header__utility { transform: none; }
+    .st-header__utility .st-header__link { transform: translateY({{ section.settings.nav_offset_desktop | default: 0 }}px); }
+  }
+
+  /* An upright tablet has no room to spare once Search is on the bar. The
+     words close up, and a long country name is cut short, before the logo
+     gives any of its width. */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .st-header__logo-h, .st-header__logo { flex-shrink: 0; }
+    .st-header__utility { min-width: 0; }
+    .st-header__utility .st-location__toggle {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      /* room for the underline and the tails of the letters */
+      margin: -0.6rem 0;
+      padding: 0.6rem 0;
+    }
+  }
+  @media screen and (min-width: 750px) and (max-width: 819px) {
+    #shopify-section-{{ section.id }} .header,
+    .st-header__utility { gap: clamp(1.2rem, 1.2rem + (100vw - 750px) * 0.2, 2.4rem); }
+  }
+
   /* Mobile: 12px gutters; Collection, Resources and Search all live in the
      menu panel, so the bar reduces to [logo] .... [Cart (n)] [Menu] */
   @media screen and (max-width: 749px) {
@@ -374,23 +416,30 @@
       padding-top: 2rem;
       padding-bottom: 2.8rem;
     }
-    .st-header__utility {
-      gap: 2.4rem;
-      transform: translateY({{ section.settings.nav_offset_mobile | default: 0 }}px);
-    }
+    .st-header__utility { gap: 2.4rem; }
+    .st-header__utility .st-header__link { transform: translateY({{ section.settings.nav_offset_mobile | default: 0 }}px); }
     #shopify-section-{{ section.id }} .page-width {
       padding-left: 12px;
       padding-right: 12px;
     }
     .st-header__nav { display: none; }
-    .st-resources__toggle { display: none; }
+    /* Said here and not beside the picker, which comes at the end of the page:
+       until then the country stood on the bar and squeezed the logo. */
+    .st-resources__toggle, .st-location__toggle { display: none; }
     .st-resources { display: none !important; }
     /* Search's summary trigger is hidden but the <details> stays reachable —
        the menu panel's Search row opens it as a modal. display: contents +
        hiding the closed details keeps it out of the flex gap arithmetic. */
-    .st-header__search { display: contents; }
+    #shopify-section-{{ section.id }} .st-header__search { display: contents; }
     .st-header__search summary { display: none; }
     .st-header__search details:not([open]) { display: none; }
+    /* Open: the field from the gutter to the ✕, and the suggestions the width
+       of the screen, on the same gutters. */
+    #shopify-section-{{ section.id }} .search-modal__content { padding: 0 5.2rem 0 1.2rem; }
+    #shopify-section-{{ section.id }} .search-modal__close-button { right: 0; }
+    #shopify-section-{{ section.id }} .predictive-search--header { left: 0; width: 100%; border-width: 0 0 0.1rem; }
+    #shopify-section-{{ section.id }} .predictive-search__heading { width: calc(100% - 2.4rem); }
+    #shopify-section-{{ section.id }} .predictive-search__item { padding-left: 1.2rem; padding-right: 1.2rem; }
     #shopify-section-{{ section.id }} .header > *:first-child { margin-right: auto; }
     /* The cart stays on the bar while the menu is open (2 Oct 2026, on the
        drawn option the owner picked): the ✕ stands beside it, as Menu did. */
@@ -420,7 +469,7 @@
             {%- if section.settings.altlogo.src != blank and section.settings.transparent-header -%}
               <img srcset="{{ section.settings.altlogo | img_url: image_size }} 1x, {{ section.settings.altlogo | img_url: image_size, scale: 2 }} 2x"
                 src="{{ section.settings.altlogo | img_url: image_size }}"
-                loading="lazy"
+                fetchpriority="high"
                 class="header__heading-logo altlogo"
                 width="{{ section.settings.altlogo.width }}"
                 height="{{ section.settings.altlogo.height }}"
@@ -429,7 +478,7 @@
             {%- endif -%}
             <img srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
               src="{{ section.settings.logo | img_url: image_size }}"
-              loading="lazy"
+              fetchpriority="high"
               class="header__heading-logo"
               width="{{ section.settings.logo.width }}"
               height="{{ section.settings.logo.height }}"
@@ -741,12 +790,13 @@
     }
 
     hide() {
-      // Never while the mobile menu, which hangs from the header, is open.
+      // Never while the mobile menu, which hangs from the header, is open, or
+      // the search box: a phone may scroll the page to raise its keyboard.
       if (document.body.classList.contains('st-menu-open')) return;
+      if (this.querySelector('details-modal details[open]')) return;
       if (this.header.classList.contains('shopify-section-header-hidden')) return;
       this.header.classList.add('shopify-section-header-hidden');
       this.closeMenuDisclosure();
-      this.closeSearchModal();
       const menus = this.querySelector('st-nav-menus');
       if (menus && menus.setResources) menus.setResources(false);
     }
@@ -758,11 +808,6 @@
     closeMenuDisclosure() {
       this.disclosures = this.disclosures || this.header.querySelectorAll('details-disclosure');
       this.disclosures.forEach(disclosure => disclosure.close());
-    }
-
-    closeSearchModal() {
-      this.searchModal = this.searchModal || this.header.querySelector('details-modal');
-      if (this.searchModal) this.searchModal.close(false);
     }
 
   }
@@ -814,10 +859,16 @@
         });
       });
       if (this.searchRow) {
-        this.searchRow.addEventListener('click', () => {
+        this.searchRow.addEventListener('click', (e) => {
+          // The box shuts on a tap outside it, and this tap is one: allowed
+          // on to the page it would shut the box it has just opened.
+          e.stopPropagation();
           this.setMenu(false);
           // The hidden summary still drives Dawn's details-modal
-          if (this.searchSummary) this.searchSummary.click();
+          if (!this.searchSummary) return;
+          // …but cannot take the focus back when the box shuts; Menu can.
+          this.searchSummary.closest('details-modal').returnFocusTo = this.menuToggle;
+          this.searchSummary.click();
         });
       }
 
