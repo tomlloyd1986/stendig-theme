@@ -2592,12 +2592,16 @@ function showBuyingButtons() {
 // not add a second calendar (docs/spikes/pressed-early.mjs).
 if (deliveryDateInputForm) {
   const form = deliveryDateInputForm.form;
+  let limit, held;
   const spin = (button, on) => {
     const spinner = button.querySelector('.loading-overlay__spinner');
     button.classList.toggle('loading', on);
     if (spinner) spinner.classList.toggle('hidden', !on);
     if (on) button.setAttribute('aria-disabled', true);
     else button.removeAttribute('aria-disabled');
+    // A shopper who stopped the page on its way can press again in the end
+    clearTimeout(limit);
+    if (on) limit = setTimeout(() => spin(button, false), 30000);
   };
   form.addEventListener('submit', (event) => {
     if (customElements.get('product-form')) return;
@@ -2607,15 +2611,21 @@ if (deliveryDateInputForm) {
     }
     const pressed = event.submitter || atcBtn;
     if (pressed) spin(pressed, true);
-    if (!pressed || pressed !== buyBtn) return;
 
     const sent = new FormData(form);
     const purchase = `buy-it-now:${sent.get('product-id')}`;
     try {
+      if (!pressed || pressed !== buyBtn) {
+        // The cart page is about to show the shopper all of it: from here it stays
+        sessionStorage.removeItem(purchase);
+        return;
+      }
       if (document.readyState !== 'complete' && sessionStorage.getItem(purchase)) {
         // Pressed before, and only product-form.js can take that one back out:
         // the press waits for it, or for the page to finish without it
         event.preventDefault();
+        if (held) return;
+        held = true;
         const press = () => {
           spin(pressed, false);
           pressed.click();

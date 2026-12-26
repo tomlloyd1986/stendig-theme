@@ -56,12 +56,17 @@ if (!customElements.get('product-form')) {
           }
 
           this.cartNotification.renderContents(response);
+          // The panel has shown the shopper all of the cart: from here it stays
+          sessionStorage.removeItem(purchase);
         })
         .catch((e) => {
           console.error(e);
         })
         .finally(() => {
           if (!leaving) this.setLoading(null);
+          // Stopped on its way to the checkout, the page works again in the end.
+          // No sooner: a slow checkout must not open on a cart being changed.
+          else this.limit = setTimeout(() => this.setLoading(null), 30000);
         });
     }
 
@@ -123,6 +128,7 @@ if (!customElements.get('product-form')) {
 
     // Spins the one button that was pressed; null puts them all back.
     setLoading(button) {
+      clearTimeout(this.limit);
       this.querySelectorAll('[type="submit"]').forEach((submit) => {
         const loading = submit === button;
         const spinner = submit.querySelector('.loading-overlay__spinner');

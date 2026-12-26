@@ -15,12 +15,12 @@
  * left to global.js, which is asked for it as soon as it arrives.
  *
  * THE BROWSER (Chromium): the section's own photos, colours, form and scripts
- * under liquidjs, with the theme's real files held back for three seconds.
+ * under liquidjs, with the theme's real files held back until the check lets them in.
  *
  *   npm i --no-save liquidjs playwright && node docs/spikes/pressed-early.mjs
  */
 import { chromium } from 'playwright'
-import { between, checker, CHROMIUM, engine, ORIGIN, page, parts, PHONE, serve } from './lib/theme.mjs'
+import { between, checker, CHROMIUM, engine, hurry, ORIGIN, page, parts, PHONE, serve, stop } from './lib/theme.mjs'
 
 const { check, done } = checker()
 const { liquid } = parts('sections/main-product.liquid')
@@ -45,8 +45,7 @@ const vCalendar = (soldOut) => {
   }
 }
 
-const LATE = 3000
-const visit = async (browser, { soldOut, addTakes = 0, after = '', never } = {}) => {
+const visit = async (browser, { soldOut, addTakes = 0, after = '', never, hurried } = {}) => {
   const product = vCalendar(soldOut)
   const e = engine({ product, routes: { root_url: '/en-gb', cart_add_url: '/en-gb/cart/add' }, section: { id: 's', settings: {} }, block: { settings: { show_dynamic_checkout: true } } })
   e.options.globals.settings = { ...e.options.globals.settings, warehouses: [{ location: { value: 'UK 3PL' }, domains: { value: ['main', 'gb'] }, is_default: { value: true }, sell_regardless: { value: false } }] }
@@ -74,16 +73,18 @@ const visit = async (browser, { soldOut, addTakes = 0, after = '', never } = {})
     '/en-gb/cart': () => ({ body: 'the checkout' }),
   }
   for (const m of media) pages[`/photo/${m.id}`] = () => ({ type: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2560"></svg>' })
+  if (hurried) await hurry(ctx)
   await serve(ctx, pages)
-  // the theme's files, seconds late
-  let late = LATE
-  await ctx.route(/\/assets\/(global|cart-notification|product-form)\.js/, async (r) => { await new Promise((go) => setTimeout(go, late)); return never && /product-form/.test(r.request().url()) ? r.abort() : r.fallback() })
+  // the theme's files, for as long as it takes
+  let letIn
+  const gate = new Promise((go) => { letIn = go })
+  await ctx.route(/\/assets\/(global|cart-notification|product-form)\.js/, async (r) => { await gate; return never && /product-form/.test(r.request().url()) ? r.abort() : r.fallback() })
   const p = await ctx.newPage()
   p.on('pageerror', (err) => check(false, `a script on the page threw: ${err.message}`))
   await p.goto(`${ORIGIN}/en-gb/products/v-calendar${after}`, { waitUntil: 'commit' })
   await p.waitForTimeout(700)
   check(!(await p.evaluate(() => !!customElements.get('product-form'))), 'the theme\'s scripts are already in, so this proves nothing')
-  return { p, posts, cart, arrive: () => p.waitForFunction(() => !!customElements.get('product-form') && document.readyState !== 'loading').then(() => p.waitForTimeout(500)), quick: () => { late = 0 } }
+  return { p, posts, cart, letIn, arrive: () => { letIn(); return p.waitForFunction(() => !!customElements.get('product-form') && document.readyState !== 'loading').then(() => p.waitForTimeout(500)) } }
 }
 const look = (p) => p.evaluate(() => {
   const seen = (s) => !!document.querySelector(s)?.checkVisibility()
@@ -100,8 +101,11 @@ const touching = async (p, s) => {
   const b = await p.locator(s).boundingBox()
   return async () => { await p.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(300) }
 }
+// On the page a plain post leads to, there to go Back from.
+const landed = (p) => p.waitForFunction(() => document.readyState === 'complete' && /after a plain post/.test(document.body.textContent), null, { timeout: 8000 }).then(() => p.waitForTimeout(100), () => {})
 const held = (cart) => cart.reduce((n, line) => n + line.quantity, 0)
-const white = (p) => p.locator('variant-radios label', { hasText: 'White' }).tap()
+const colour = (p, name) => p.locator('variant-radios label', { hasText: name }).tap()
+const white = (p) => colour(p, 'White')
 const same = (a, b) => String(a) === String(b)
 const WHITES = [31, 32]
 
@@ -170,7 +174,7 @@ try {
     ...['[name="add"]', '.ctm-buy-btn'].map(async (button) => {
       const { p, cart } = await visit(browser, { addTakes: 6000 })
       const finger = await touching(p, button)
-      await finger(); await finger(); await p.waitForTimeout(LATE); await finger()
+      await finger(); await finger(); await p.waitForTimeout(3000); await finger()
       check(held(cart) === 1, `${button === '.ctm-buy-btn' ? 'Buy it now' : 'Add to cart'} tapped again while the page is loading: the cart holds ${held(cart)}`)
     }),
 
@@ -188,13 +192,37 @@ try {
       check(!(await p.evaluate(() => !!document.querySelector('.loading, [type="submit"][aria-disabled], .loading-overlay__spinner:not(.hidden)'))), `back on the page, ${name} is still spinning and cannot be pressed`)
     }),
 
+    // pressed, and the browser's Stop: the buttons come back, though not at once
+    (async () => {
+      const { p, posts } = await visit(browser, { addTakes: 6000, hurried: true })
+      const finger = await touching(p, '.ctm-buy-btn')
+      await finger(); await stop(p); await p.waitForTimeout(700); await finger()
+      check(posts.length === 1, `pressed while the page is loading, and again a second later: it is sent ${posts.length} times`)
+      await p.waitForTimeout(2500); await finger(); await p.waitForTimeout(300)
+      check(posts.length === 2, 'Buy it now is pressed while the page is loading, then Stop, and half a minute later both buttons are still dead')
+    })(),
+
+    // White bought early, Back, and Red added early: the cart page has shown both, and both stay
+    (async () => {
+      const { p, cart, letIn, arrive } = await visit(browser)
+      await white(p); await p.tap('.ctm-buy-btn'); await landed(p)
+      await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(700)
+      await colour(p, 'Red'); await p.tap('[name="add"]'); await landed(p)
+      const says = () => cart.map((l) => `${l.quantity} x ${NAMES[l.variant_id - 1]}`).join(' and ')
+      check(says() === '1 x White and 1 x Red', `Add to cart left the cart with ${says()}, so this proves nothing`)
+      letIn(); await p.goBack({ waitUntil: 'commit' }); await arrive()
+      await colour(p, 'Red'); await p.waitForTimeout(300); await (await touching(p, '.ctm-buy-btn'))()
+      await p.waitForFunction(() => /the checkout/.test(document.body.textContent), null, { timeout: 5000 }).catch(() => {})
+      check(says() === '1 x White and 2 x Red', `the cart page showed White and Red, Buy it now was pressed for Red, and the checkout holds ${says()}`)
+    })(),
+
     // Buy it now early, Back, and again: once the scripts are there, and before
     ...['once the page has loaded', 'before the page has loaded', 'and product-form.js never arrives'].map(async (when) => {
       const never = /never/.test(when)
-      const { p, cart, arrive, quick } = await visit(browser, { never })
-      await white(p); await p.tap('.ctm-buy-btn'); await p.waitForTimeout(500)
+      const { p, cart, letIn, arrive } = await visit(browser, { never })
+      await white(p); await p.tap('.ctm-buy-btn'); await landed(p)
       check(/after a plain post/.test(await p.textContent('body')), 'Buy it now never left the page, so this proves nothing')
-      if (when.startsWith('once')) quick()
+      if (when.startsWith('once')) letIn()
       await p.goBack({ waitUntil: 'commit' })
       if (when.startsWith('once')) await arrive()
       else {
@@ -202,6 +230,7 @@ try {
         check(!(await p.evaluate(() => !!customElements.get('product-form'))), 'the scripts are already in, so this proves nothing')
       }
       await (await touching(p, '.ctm-buy-btn'))()
+      letIn()
       await p.waitForFunction(() => /the checkout|after a plain post/.test(document.body.textContent), null, { timeout: 8000 }).catch(() => {})
       check(/the checkout|after a plain post/.test(await p.textContent('body')), `Buy it now pressed early, Back, and pressed again ${when}: it never reaches the checkout`)
       if (never) return // nothing on the page can take the first one out
