@@ -185,6 +185,15 @@ const LIVE = {
   ko: { '빨간색': 'red', '더블 블루': 'double blue', '라이트 블루': 'light blue', '검은색': 'black', '하얀색': 'white' },
   'zh-TW': { '紅色的': 'red', '雙藍色': 'double blue', '淺藍色': 'light blue', '黑色的': 'black', '白色的': 'white' },
 }
+/* And as Shopify has them on 26 Dec 2026, reworded since. Nobody added the new
+   words, so in these four languages Double Blue showed every colour's photos. */
+const REWORDED = {
+  es: { 'Azul doble': 'double blue' },
+  ja: { '2色のブルー': 'double blue', '淡いブルー': 'light blue' },
+  ko: { '두 가지 파랑': 'double blue', '연한 파란색': 'light blue' },
+  'zh-TW': { '紅色': 'red', '雙色藍': 'double blue', '黑色': 'black', '白色': 'white' },
+}
+for (const [lang, values] of Object.entries(REWORDED)) LIVE[lang] = { ...values, ...LIVE[lang] }
 const canonicalColour = canonicalOf(Object.values(LIVE).flatMap((v) => Object.keys(v)))
 for (const [lang, values] of Object.entries(LIVE)) {
   for (const [shown, want] of Object.entries(values)) {
