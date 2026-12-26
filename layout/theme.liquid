@@ -168,6 +168,27 @@
     
         {{ 'base.css' | asset_url | stylesheet_tag }}
         {{ 'mw.style.css' | asset_url | stylesheet_tag }}
+        {%- comment -%}
+          The styles a page's main section waits for before it draws anything. Left to
+          the section they come last: the header asks for some as its least urgent files.
+          Keep in step with the sections (docs/spikes/styles-come-first.mjs).
+        {%- endcomment -%}
+        {%- case request.page_type -%}
+          {%- when 'product' -%}
+            {%- assign first_styles = 'section-main-product,component-accordion,component-price,component-rte,component-slider,component-rating,component-loading-overlay,component-pickup-availability' -%}
+          {%- when 'collection' -%}
+            {%- assign first_styles = 'template-collection,component-card,component-price,component-product-grid' -%}
+          {%- when 'search' -%}
+            {%- assign first_styles = 'template-collection,component-card,component-price,component-product-grid,component-facets' -%}
+          {%- when 'cart' -%}
+            {%- assign first_styles = 'component-cart,component-cart-items,component-totals,component-price,component-discounts,component-loading-overlay' -%}
+        {%- endcase -%}
+        {%- if first_styles -%}
+          {%- assign first_styles = first_styles | split: ',' -%}
+          {%- for first_style in first_styles %}
+            {{ first_style | append: '.css' | asset_url | preload_tag: as: 'style' }}
+          {%- endfor -%}
+        {%- endif %}
     
         {%- comment -%}
           Preload the self-hosted brand fonts declared in base.css (these
