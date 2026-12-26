@@ -23,16 +23,19 @@ if (!customElements.get('product-form')) {
       this.cartNotification.setActiveElement(document.activeElement);
       this.setLoading(buyItNow ? evt.submitter : this.querySelector('[type="submit"]'));
 
+      const sent = JSON.parse(serializeForm(this.form));
       const config = fetchConfig('javascript');
       config.headers['X-Requested-With'] = 'XMLHttpRequest';
       config.body = JSON.stringify({
-        ...JSON.parse(serializeForm(this.form)),
+        ...sent,
         sections: this.cartNotification.getSectionsToRender().map((section) => section.id),
         sections_url: window.location.pathname
       });
 
+      const purchase = `buy-it-now:${sent['product-id']}`;
       let leaving = false;
-      fetch(`${routes.cart_add_url}`, config)
+      (buyItNow ? this.takeBackLast(purchase) : Promise.resolve())
+        .then(() => fetch(`${routes.cart_add_url}`, config))
         .then((response) => response.json())
         .then((response) => {
           if (response.status) {
@@ -45,6 +48,7 @@ if (!customElements.get('product-form')) {
 
           if (buyItNow) {
             leaving = true;
+            this.remember(purchase, sent);
             this.goToCheckout();
             // what a shopper who comes back finds
             this.cartNotification.updateSections(response.sections);
@@ -59,6 +63,40 @@ if (!customElements.get('product-form')) {
         .finally(() => {
           if (!leaving) this.setLoading(null);
         });
+    }
+
+    // Buy it now is one purchase however often it is pressed: back from the
+    // checkout and pressed again, with another date or colour or the same, it
+    // would send two. What its last press added for this product comes out.
+    remember(purchase, sent) {
+      const { id, quantity, properties = {} } = sent;
+      try {
+        sessionStorage.setItem(purchase, JSON.stringify({
+          id,
+          date: properties['Delivery Date'] || '',
+          quantity: Number(quantity) || 1
+        }));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async takeBackLast(purchase) {
+      try {
+        const last = JSON.parse(sessionStorage.getItem(purchase));
+        if (!last) return;
+        sessionStorage.removeItem(purchase);
+
+        const cart = await (await fetch(`${routes.cart_url}.js`, { cache: 'no-store' })).json();
+        const line = cart.items.find((item) => String(item.variant_id) === last.id
+          && ((item.properties || {})['Delivery Date'] || '') === last.date);
+        if (!line) return;
+
+        const body = JSON.stringify({ id: line.key, quantity: Math.max(0, line.quantity - last.quantity) });
+        await fetch(`${routes.cart_change_url}.js`, { ...fetchConfig(), body });
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     // As the cart panel's Checkout button goes: a post to the cart. It takes

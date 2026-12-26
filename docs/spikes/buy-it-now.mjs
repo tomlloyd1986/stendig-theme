@@ -16,6 +16,11 @@
  * answer that post with their own /checkout, and the cart post saves the
  * attributes sent with it.)
  *
+ * And it is one purchase however often it is pressed. In the second reading
+ * of 26 Dec 2026, Back from the checkout and pressed again it sent two
+ * calendars, one for each date when another had been chosen. What its last
+ * press added comes out first, and nothing else in the cart is touched.
+ *
  * THE BROWSER (Chromium): the section's own form with the theme's own
  * product-form.js and cart-notification.js, against a scripted cart.
  *
@@ -30,7 +35,29 @@ const stamp = between(read('layout/theme.liquid'), '/* st-market-stamp-start */'
 const resolver = between(read('snippets/market-context.liquid'), '<script>', '</script>').slice(8, -9)
 const count = (n) => `<div class="shopify-section"><span class="st-header__cart-count">${n}</span></div>`
 
-const visit = async (browser, { at = '/en-gb', add = () => ({ body: { id: 11, sections: { 'cart-notification-product': '<div class="shopify-section">1 calendar</div>', 'cart-icon-bubble': count(1) } } }), scripts = true } = {}) => {
+// A cart that keeps what it is sent, a line to each variant and date, from a
+// store with `left` of everything.
+const basket = (left = 100, ...lines) => {
+  const line = (id, date, quantity) => ({ key: `${id}:${date}`, variant_id: +id, quantity, properties: date ? { 'Delivery Date': date } : {} })
+  const cart = { lines: lines.map((l) => line(...l)), says: () => cart.lines.map((l) => `${l.quantity} x ${l.key}`).join(' and ') || 'nothing' }
+  const add = (r) => {
+    const { id, quantity, properties } = JSON.parse(r.postData())
+    const inCart = cart.lines.filter((l) => l.variant_id === +id).reduce((n, l) => n + l.quantity, 0)
+    if (inCart + +quantity > left) return { status: 422, body: { status: 422, description: 'You can\'t add more to the cart.' } }
+    const more = line(id, properties['Delivery Date'], +quantity), same = cart.lines.find((l) => l.key === more.key)
+    if (same) same.quantity += more.quantity; else cart.lines.push(more)
+    return { body: { id: +id, sections: {} } }
+  }
+  const change = (r) => {
+    const { id, quantity } = JSON.parse(r.postData())
+    cart.lines = cart.lines.map((l) => (l.key === id ? { ...l, quantity } : l)).filter((l) => l.quantity)
+    return { type: 'application/json', body: {} }
+  }
+  return Object.assign(cart, { add, change })
+}
+
+const visit = async (browser, { at = '/en-gb', cart, add = () => ({ body: { id: 11, sections: { 'cart-notification-product': '<div class="shopify-section">1 calendar</div>', 'cart-icon-bubble': count(1) } } }), scripts = true } = {}) => {
+  if (cart) add = cart.add
   const product = { id: 1, title: 'Stendig', selling_plan_groups: null, variants: [{ id: 11 }], selected_or_first_available_variant: { id: 11, available: true } }
   const e = engine({ product, routes: { root_url: at || '/', cart_add_url: `${at}/cart/add` }, block: { settings: { show_dynamic_checkout: true } } })
   const js = [resolver, `(${'function () {'}${stamp}})()`].join('\n').replace('{{ routes.root_url | json }}', JSON.stringify(at || '/')).replace("{{ localization.language.iso_code | downcase | split: '-' | first | json }}", '"en"')
@@ -55,6 +82,8 @@ const visit = async (browser, { at = '/en-gb', add = () => ({ body: { id: 11, se
     [`${at}/cart/add`]: async (r) => { log(r); return r.isNavigationRequest() ? { body: 'after a plain post' } : { type: 'application/javascript', ...(await add(r)) } },
     [`${at}/cart`]: (r) => { log(r); return { body: 'the checkout' } },
     '/cart.js': () => ({ type: 'application/json', body: { item_count: 0, attributes: {} } }),
+    [`${at}/cart.js`]: () => (cart ? { type: 'application/json', body: { items: cart.lines } } : { status: 500 }),
+    [`${at}/cart/change.js`]: (r) => cart.change(r),
   })
   const p = await ctx.newPage()
   p.on('pageerror', (err) => check(false, `a script on the page threw: ${err.message}`))
@@ -113,6 +142,41 @@ try {
     await p.context().close()
   }
 
+  // Back from the checkout and pressed again: still the one purchase (2 of
+  // them, the number on the page), even with no more than that in stock
+  const back = async (p, date) => { await p.goBack(); if (date) await p.evaluate((d) => { document.getElementById('delivery-date-input-final').value = d }, date); await press(p, '.ctm-buy-btn') }
+  const atCheckout = (p) => new URL(p.url()).pathname.endsWith('/cart')
+  await Promise.all([
+    ['with nothing changed', null, basket(2), '2 x 11:7 Jan'],
+    ['for another date', '14 Feb', basket(2), '2 x 11:14 Feb'],
+    ['with the same calendar in the cart already', null, basket(100, [11, '7 Jan', 1]), '3 x 11:7 Jan'],
+    ['for another date, with other things in the cart', '14 Feb', basket(100, [12, '', 1], [11, 'By Xmas', 1]), '1 x 12: and 1 x 11:By Xmas and 2 x 11:14 Feb'],
+  ].map(async ([how, date, cart, right]) => {
+    const { p } = await visit(browser, { cart })
+    await press(p, '.ctm-buy-btn')
+    check(atCheckout(p), `Buy it now stopped short of the checkout, so this proves nothing (${cart.says()})`)
+    await back(p, date)
+    check(cart.says() === right, `Buy it now, Back, and Buy it now again ${how}: the checkout holds ${cart.says()}, not ${right}`)
+    if (!check(atCheckout(p), `Buy it now, Back, and pressed again ${how}: it stays on the page and says "${await p.evaluate(() => document.querySelector('.product-form__error-message')?.textContent)}"`)) return
+    await back(p, date)
+    check(cart.says() === right, `pressed a third time ${how}: the checkout holds ${cart.says()}, not ${right}`)
+    await p.context().close()
+  }))
+
+  // bought, and the same again: a new purchase, not a change to the old one
+  {
+    const cart = basket()
+    const { p } = await visit(browser, { cart })
+    await press(p, '.ctm-buy-btn'); cart.lines = []
+    await back(p)
+    check(cart.says() === '2 x 11:7 Jan' && atCheckout(p), `bought, and Buy it now pressed again for more: the checkout holds ${cart.says()}`)
+    // and with the cart out of reach it goes ahead, rather than leave a shopper stuck
+    cart.change = () => ({ status: 500 })
+    await back(p)
+    check(atCheckout(p), 'the cart cannot be changed just now, and Buy it now does nothing at all')
+    await p.context().close()
+  }
+
   // Add to cart is as it was: the panel, and nobody leaves the page
   {
     const { p, posts } = await visit(browser)
@@ -133,4 +197,4 @@ try {
 } finally {
   await browser.close()
 }
-done('Buy it now adds what was chosen and goes to the checkout, marked with its market, even pressed early; Add to cart still opens the panel; the wallet button stays')
+done('Buy it now adds what was chosen and goes to the checkout, marked with its market, even pressed early, and once however often it is pressed; Add to cart still opens the panel; the wallet button stays')
