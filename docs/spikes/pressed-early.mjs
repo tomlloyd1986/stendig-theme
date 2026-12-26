@@ -11,7 +11,8 @@
  * for it, so a second tap added a second calendar.
  *
  * The section's own script now takes the marked colour, moves the photos,
- * spins the button that was pressed and lets one press through.
+ * spins the button that was pressed and lets one press through. The price is
+ * left to global.js, which is asked for it as soon as it arrives.
  *
  * THE BROWSER (Chromium): the section's own photos, colours, form and scripts
  * under liquidjs, with the theme's real files held back for three seconds.
@@ -37,7 +38,7 @@ const NAMES = ['Red', 'Black', 'White'], RED = 1, WHITE = 3
 const photo = (id, alt) => ({ id, alt, media_type: 'image', src: `/photo/${id}`, aspect_ratio: 0.8, preview_image: { src: `/photo/${id}`, alt, width: 2048, height: 2560, aspect_ratio: 0.8 } })
 const media = NAMES.flatMap((name, c) => [1, 2].map((n) => photo((c + 1) * 10 + n, name)))
 const vCalendar = (soldOut) => {
-  const variants = NAMES.map((n, i) => ({ id: i + 1, option1: n, options: [n], available: true, featured_media: media[i * 2], metafields: { custom: { oos_warehouses: { value: n === soldOut ? ['uk 3pl'] : [] } } } }))
+  const variants = NAMES.map((n, i) => ({ id: i + 1, option1: n, options: [n], available: n !== soldOut, featured_media: media[i * 2], metafields: { custom: { oos_warehouses: { value: n === soldOut ? ['uk 3pl'] : [] } } } }))
   return {
     id: 7, title: 'V Calendar 2027', url: '/en-gb/products/v-calendar', media, images: [], variants, selling_plan_groups: null, metafields: { custom: {} },
     options_with_values: [{ name: 'Colour', position: 1, values: NAMES, selected_value: 'Red' }], options_by_name: { Colour: {} }, selected_or_first_available_variant: variants[0],
@@ -55,9 +56,9 @@ const visit = async (browser, { soldOut, addTakes = 0, after = '' } = {}) => {
   const take = ({ id, quantity = 1, properties = {} }) => { const line = cart.find((l) => l.variant_id === +id); if (line) line.quantity += +quantity; else cart.push({ key: `${id}:x`, variant_id: +id, quantity: +quantity, properties }) }
   const ctx = await browser.newContext(PHONE)
   const pages = {
-    '/en-gb/products/v-calendar': (r, url) => ({ type: url.searchParams.has('sections') ? 'application/json' : 'text/html', body: url.searchParams.has('sections') ? {} : page({
+    '/en-gb/products/v-calendar': (r, url) => (url.searchParams.has('section_id') ? { type: 'text/html', body: `<div id="price-s">what ${NAMES[url.searchParams.get('variant') - 1]} costs</div>` } : { type: 'text/html', body: page({
       template: 'product', at: '/en-gb', head: '<link rel="stylesheet" href="/assets/section-main-product.css"><link rel="stylesheet" href="/assets/component-loading-overlay.css">', css: styles,
-      body: `<main>${body}</main><cart-notification><div id="cart-notification" inert><div id="cart-notification-content"></div></div></cart-notification>
+      body: `<main><div id="price-s">what Red costs</div>${body}</main><cart-notification><div id="cart-notification" inert><div id="cart-notification-content"></div></div></cart-notification>
         <script>window.variantStrings = { addToCart: 'Add to cart', soldOut: 'Sold out', unavailable: 'Unavailable' }</script>`,
       scripts: '<script src="/assets/cart-notification.js"></script><script src="/assets/product-form.js"></script>',
     }) }),
@@ -90,7 +91,7 @@ const look = (p) => p.evaluate(() => {
     marked: document.querySelector('variant-radios input:checked').value, sends: +document.querySelector('#product-form-s [name="id"]').value, address: location.search,
     photos: [...document.querySelectorAll('.product__media-list > li')].filter((li) => li.checkVisibility()).map((li) => +li.dataset.mediaId.split('-')[1]),
     zoom: [...document.querySelectorAll('.product-media-modal__content > [data-media-id]')].filter((x) => x.style.display !== 'none').map((x) => +x.dataset.mediaId),
-    add: seen('[name="add"]'), buy: seen('.ctm-buy-btn'), waitlist: seen('.custom-join-waitlist-btns'),
+    add: seen('[name="add"]'), says: document.querySelector('[name="add"] > span').textContent.trim(), buy: seen('.ctm-buy-btn'), waitlist: seen('.custom-join-waitlist-btns'), price: document.getElementById('price-s').textContent,
   }
 })
 // A finger, which does not wait to see where the press leads as p.tap does.
@@ -133,6 +134,7 @@ try {
       const s = await look(p)
       check(s.sends === WHITE, `White was pressed while the page was loading: it is still marked, and the order would still say ${NAMES[s.sends - 1]}`)
       check(same(s.photos, WHITES), `White was pressed while the page was loading and the photos went back to ${s.photos}`)
+      check(s.price === 'what White costs', `White was pressed while the page was loading and the price still says ${s.price}`)
       await p.tap('[name="add"]'); await p.waitForTimeout(500)
       check(posts.length === 1 && !posts[0].plain && +posts[0].sent.id === WHITE, `White is marked and Add to cart adds ${NAMES[posts[0]?.sent.id - 1]}`)
       // and the ordinary way still works, back to Red
@@ -148,6 +150,19 @@ try {
       await white(p); await p.waitForTimeout(400)
       const s = await look(p); await arrive(); const t = await look(p)
       for (const [when, x] of [['before', s], ['after', t]]) check(x.waitlist && !x.add && !x.buy, `White has sold out and is pressed: ${when} the scripts arrive the page ${x.add ? 'still offers Add to cart' : 'shows no Join waitlist'}`)
+    })(),
+
+    // and the other way: a link to a colour that has sold out, and one that has not
+    (async () => {
+      const { p, posts, arrive } = await visit(browser, { soldOut: 'Red' })
+      const r = await look(p)
+      check(r.waitlist && !r.add && r.says !== 'Add to cart', 'Red has sold out and can be bought, so this proves nothing')
+      await white(p); await p.waitForTimeout(400)
+      const s = await look(p); await arrive(); const t = await look(p)
+      for (const [when, x] of [['before', s], ['after', t]]) check(x.add && x.buy && !x.waitlist && x.says === 'Add to cart', `White can be bought and is pressed: ${when} the scripts arrive the page ${x.add ? `has a button that adds it to the cart and reads "${x.says}"` : 'offers no Add to cart'}`)
+      check(t.price === 'what White costs', `White is pressed and the page goes on saying ${t.price}`)
+      await p.tap('[name="add"]'); await p.waitForTimeout(500)
+      check(posts.length === 1 && +posts[0].sent.id === WHITE, `White is marked and Add to cart adds ${NAMES[posts[0]?.sent.id - 1]}`)
     })(),
 
     // two taps, and a third much later. (Once a post is under way the browser

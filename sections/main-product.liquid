@@ -2481,6 +2481,12 @@ function takeMarkedColour() {
   if (!variant || id.value === String(variant.id)) return;
 
   id.value = variant.id;
+  const words = atcBtn && atcBtn.querySelector('span');
+  if (words) {
+    words.textContent = variant.available
+      ? {{ 'products.product.add_to_cart' | t | json }}
+      : {{ 'products.product.sold_out' | t | json }};
+  }
   const url = new URL(window.location.href);
   url.searchParams.set('variant', variant.id);
   window.history.replaceState({}, '', url);
@@ -2639,6 +2645,17 @@ document.addEventListener('DOMContentLoaded', () => {
   showBuyingButtons();
   // Once more after the variant pickers have settled
   setTimeout(updateButtonVisibilityAndState, 150);
+
+  // The rest of what global.js does for a colour, when it was pressed before
+  // global.js was here: the price and its badge, and the instalments' form.
+  const picker = document.querySelector('variant-radios');
+  if (!picker || !deliveryDateInputForm || !customElements.get('variant-radios')) return;
+  const id = deliveryDateInputForm.form.querySelector('input[name="id"]').value;
+  if (id === '{{ product.selected_or_first_available_variant.id }}') return;
+  picker.updateOptions();
+  picker.updateMasterId();
+  picker.updateVariantInput();
+  picker.renderProductInfo();
 });
 
 </script>
