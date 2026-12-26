@@ -2481,12 +2481,9 @@ function takeMarkedColour() {
   if (!variant || id.value === String(variant.id)) return;
 
   id.value = variant.id;
+  // The words on the button are those of the colour the page opened on
   const words = atcBtn && atcBtn.querySelector('span');
-  if (words) {
-    words.textContent = variant.available
-      ? {{ 'products.product.add_to_cart' | t | json }}
-      : {{ 'products.product.sold_out' | t | json }};
-  }
+  if (words && variant.available) words.textContent = {{ 'products.product.add_to_cart' | t | json }};
   const url = new URL(window.location.href);
   url.searchParams.set('variant', variant.id);
   window.history.replaceState({}, '', url);
