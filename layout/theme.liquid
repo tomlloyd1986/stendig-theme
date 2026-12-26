@@ -171,11 +171,11 @@
         {%- comment -%}
           The styles a page's main section waits for before it draws anything. Left to
           the section they come last: the header asks for some as its least urgent files.
-          Keep in step with the sections (docs/spikes/styles-come-first.mjs).
+          Seven at most, in step with the sections (docs/spikes/styles-come-first.mjs).
         {%- endcomment -%}
         {%- case request.page_type -%}
           {%- when 'product' -%}
-            {%- assign first_styles = 'section-main-product,component-accordion,component-price,component-rte,component-slider,component-rating,component-loading-overlay,component-pickup-availability' -%}
+            {%- assign first_styles = 'section-main-product,component-accordion,component-price,component-rte,component-slider,component-loading-overlay' -%}
           {%- when 'collection' -%}
             {%- assign first_styles = 'template-collection,component-card,component-price,component-product-grid' -%}
           {%- when 'search' -%}

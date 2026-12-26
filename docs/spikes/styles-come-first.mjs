@@ -11,8 +11,13 @@
  * media="print", which the browser fetches after everything else. Asked for
  * from the head they come first: 1.7, 2.0, 1.8 and 1.7 seconds.
  *
+ * Shopify sends word of ten such files ahead of a page and no more. Three are
+ * its own and base.css's: an eighth of ours pushes one of those out, and the
+ * first words of the page came a third of a second later for it.
+ *
  * LIQUID: the head asks for every stylesheet each page's sections wait for,
- * and no page is asked for one it does not use. THE BROWSER (Chromium): what
+ * no page is asked for one it does not use, and nothing waits for the styles
+ * of stars and store pick-up that are not shown. THE BROWSER (Chromium): what
  * rank it gives each, with the header's own links above the section's.
  *
  *   npm i --no-save liquidjs playwright && node docs/spikes/styles-come-first.mjs
@@ -25,9 +30,14 @@ const { check, done } = checker()
 
 // What a page's sections wait for: a stylesheet asked for in the page itself
 // stops the browser there. The 3D viewer's is only for a product with a 3D model.
-const waits = (section) => [...read(`sections/${section}.liquid`)
-  .replace(/<noscript>[\s\S]*?<\/noscript>/g, '').replace(/\{%-? if first_3d_model[\s\S]*?endif -?%\}/, '')
-  .matchAll(/\{\{ '([\w-]+\.css)' \| asset_url \| stylesheet_tag \}\}/g)].map((m) => m[1])
+// The product card's come with it, and no template shows a card's stars.
+const asks = (src) => [...src.matchAll(/\{\{ '([\w-]+\.css)' \| asset_url \| stylesheet_tag \}\}/g)].map((m) => m[1])
+const card = read('snippets/product-card.liquid').replace(/\{%-? if show_rating -?%\}[\s\S]*?\{%-? endif -?%\}/, '')
+const waits = (section) => {
+  const src = read(`sections/${section}.liquid`).replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
+    .replace(/\{%-? if first_3d_model[\s\S]*?endif -?%\}/, '').replace(/\{%-? when 'rating' -?%\}[\s\S]*?\{%-? (?:when|endcase)/, '')
+  return [...asks(src), ...(/render 'product-card'/.test(src) ? asks(card) : [])]
+}
 const templates = readdirSync(new URL('../../templates/', import.meta.url))
 const waitedFor = (type) => {
   const all = templates.filter((f) => new RegExp(`^${type}(\\.[\\w-]+)?\\.json$`).test(f)).flatMap((f) => {
@@ -36,6 +46,7 @@ const waitedFor = (type) => {
   })
   return [...new Set(all)]
 }
+for (const f of templates.filter((f) => f.endsWith('.json'))) check(!/"show_rating": ?true/.test(read(`templates/${f}`)) && !Object.values(json(`templates/${f}`).sections).some((s) => Object.values(s.blocks ?? {}).some((b) => b.type === 'rating')), `${f} shows stars now, so their styles belong among the first`)
 const PAGES = { product: 'its photos and Add to cart', collection: 'the calendars in the list', search: 'the results', cart: 'what is in it' }
 
 const layout = between(read('layout/theme.liquid'), "{{ 'base.css' | asset_url | stylesheet_tag }}", 'NeueHaasGrotDisp-45Light.woff2?v=1754861408" type="font/woff2" crossorigin>')
@@ -52,6 +63,7 @@ try {
   for (const [type, what] of Object.entries(PAGES)) {
     const files = waitedFor(type), html = await head(type)
     check(files.length >= 4, `this check found only ${files.length} stylesheets that a ${type} page waits for`)
+    check(files.length <= 7, `a ${type} page has ${files.length} stylesheets to ask for ahead of itself, and Shopify has room for seven`)
     for (const file of early(html)) check(files.includes(file), `the head of a ${type} page asks early for ${file}, which nothing on it waits for`)
     const ctx = await browser.newContext(PHONE)
     await serve(ctx, { '/': page({ template: type, head: html, body: `${header}<main>${files.map((f) => `<link rel="stylesheet" href="/assets/${f}">`).join('')}<p>${what}</p></main>` }) })
