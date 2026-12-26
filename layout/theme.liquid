@@ -160,10 +160,9 @@
               font-size: 1.6rem;
             }
           }
-          ul.list.list-payment {
-    display: flex
-;
-}
+          /* On one line, 610px of payment marks made the page wider than a phone
+             until their stylesheet came, last of all. */
+          ul.list.list-payment { display: flex; flex-wrap: wrap; }
         {% endstyle %}
     
         {{ 'base.css' | asset_url | stylesheet_tag }}
