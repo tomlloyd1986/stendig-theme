@@ -20,6 +20,9 @@
  * of 26 Dec 2026, Back from the checkout and pressed again it sent two
  * calendars, one for each date when another had been chosen. What its last
  * press added comes out first, and nothing else in the cart is touched.
+ * Once Add to cart has shown the shopper the cart with that one in it, it
+ * stays: Red bought, Black added and Black bought used to lose the Red one.
+ * And Stop, pressed on the way to the checkout, left both buttons dead.
  *
  * THE BROWSER (Chromium): the section's own form with the theme's own
  * product-form.js and cart-notification.js, against a scripted cart.
@@ -27,7 +30,7 @@
  *   npm i --no-save liquidjs playwright && node docs/spikes/buy-it-now.mjs
  */
 import { chromium } from 'playwright'
-import { between, checker, CHROMIUM, engine, ORIGIN, page, PHONE, read, serve } from './lib/theme.mjs'
+import { between, checker, CHROMIUM, engine, hurry, ORIGIN, page, PHONE, read, serve, stop } from './lib/theme.mjs'
 
 const { check, done } = checker()
 const form = between(read('sections/main-product.liquid'), '<product-form class="product-form">', '</product-form>')
@@ -56,7 +59,7 @@ const basket = (left = 100, ...lines) => {
   return Object.assign(cart, { add, change })
 }
 
-const visit = async (browser, { at = '/en-gb', cart, add = () => ({ body: { id: 11, sections: { 'cart-notification-product': '<div class="shopify-section">1 calendar</div>', 'cart-icon-bubble': count(1) } } }), scripts = true } = {}) => {
+const visit = async (browser, { at = '/en-gb', cart, checkout = () => {}, hurried, add = () => ({ body: { id: 11, sections: { 'cart-notification-product': '<div class="shopify-section">1 calendar</div>', 'cart-icon-bubble': count(1) } } }), scripts = true } = {}) => {
   if (cart) add = cart.add
   const product = { id: 1, title: 'Stendig', selling_plan_groups: null, variants: [{ id: 11 }], selected_or_first_available_variant: { id: 11, available: true } }
   const e = engine({ product, routes: { root_url: at || '/', cart_add_url: `${at}/cart/add` }, block: { settings: { show_dynamic_checkout: true } } })
@@ -64,6 +67,7 @@ const visit = async (browser, { at = '/en-gb', cart, add = () => ({ body: { id: 
   const posts = []
   const log = (r) => posts.push({ path: new URL(r.url()).pathname, method: r.method(), data: r.postData() ?? '', page: r.isNavigationRequest() })
   const ctx = await browser.newContext(PHONE)
+  if (hurried) await hurry(ctx)
   await serve(ctx, {
     [`${at}/products/stendig-calendar`]: async (r, url) => ({
       ...(url.searchParams.has('sections') ? { type: 'application/json', body: { 'cart-notification-product': '<div class="shopify-section">26 calendars</div>', 'cart-icon-bubble': count(26) } } : {
@@ -80,7 +84,7 @@ const visit = async (browser, { at = '/en-gb', cart, add = () => ({ body: { id: 
       }),
     }),
     [`${at}/cart/add`]: async (r) => { log(r); return r.isNavigationRequest() ? { body: 'after a plain post' } : { type: 'application/javascript', ...(await add(r)) } },
-    [`${at}/cart`]: (r) => { log(r); return { body: 'the checkout' } },
+    [`${at}/cart`]: async (r) => { log(r); await checkout(); return { body: 'the checkout' } },
     '/cart.js': () => ({ type: 'application/json', body: { item_count: 0, attributes: {} } }),
     [`${at}/cart.js`]: () => (cart ? { type: 'application/json', body: { items: cart.lines } } : { status: 500 }),
     [`${at}/cart/change.js`]: (r) => cart.change(r),
@@ -174,6 +178,39 @@ try {
     cart.change = () => ({ status: 500 })
     await back(p)
     check(atCheckout(p), 'the cart cannot be changed just now, and Buy it now does nothing at all')
+    await p.context().close()
+  }
+
+  // bought, Back, and another added beside it: the panel has shown both, and both stay
+  {
+    const cart = basket()
+    const { p } = await visit(browser, { cart })
+    await press(p, '.ctm-buy-btn')
+    await p.goBack(); await p.evaluate(() => { document.getElementById('delivery-date-input-final').value = '14 Feb' })
+    await press(p, '[name="add"]'); await p.keyboard.press('Escape')
+    check(cart.says() === '2 x 11:7 Jan and 2 x 11:14 Feb', `Add to cart left the cart with ${cart.says()}, so this proves nothing`)
+    await press(p, '.ctm-buy-btn')
+    check(/^2 x 11:7 Jan and/.test(cart.says()) && atCheckout(p), `the cart panel showed two different calendars, Buy it now was pressed for one of them, and the other was gone: the checkout holds ${cart.says()}`)
+    await p.context().close()
+  }
+
+  // stopped on the way to the checkout: the buttons come back, though not while
+  // it may only be slow, and it is still one purchase
+  {
+    const cart = basket()
+    let slow = true
+    const { p } = await visit(browser, { cart, hurried: true, checkout: () => slow && new Promise(() => {}) })
+    await press(p, '.ctm-buy-btn'); await stop(p)
+    const spinning = () => p.evaluate(() => document.querySelectorAll('.loading, [type="submit"][aria-disabled]').length > 0)
+    check(cart.says() === '2 x 11:7 Jan' && !atCheckout(p), `Stop was pressed too late (${cart.says()}, ${p.url()}), so this proves nothing`)
+    await p.waitForTimeout(1000)
+    check(await spinning(), 'on a slow line the button gives up in a few seconds, and a second press could empty the cart as the checkout opens')
+    await p.waitForTimeout(2500)
+    if (check(!(await spinning()), 'Stop was pressed on the way to the checkout, and half a minute later both buttons are still dead')) {
+      slow = false
+      await press(p, '.ctm-buy-btn')
+      check(cart.says() === '2 x 11:7 Jan' && atCheckout(p), `stopped, and Buy it now pressed again: the checkout holds ${cart.says()}`)
+    }
     await p.context().close()
   }
 

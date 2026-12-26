@@ -148,6 +148,11 @@ export const serve = (ctx, pages) => ctx.route('**/*', async (r) => {
   return r.fulfill({ status, contentType: type, body: typeof body === 'string' ? body : JSON.stringify(body) })
 })
 
+// For what the theme does after half a minute, in a tenth of the time.
+export const hurry = (ctx) => ctx.addInitScript(() => { const wait = window.setTimeout; window.setTimeout = (f, ms, ...rest) => wait(f, ms >= 20000 ? ms / 10 : ms, ...rest) })
+// The browser's own Stop button.
+export const stop = async (p) => (await p.context().newCDPSession(p)).send('Page.stopLoading')
+
 export const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }
 export const DESK = { viewport: { width: 1440, height: 900 } }
 // Offline: the pages are answered by `serve`, and nothing may leave the machine.
