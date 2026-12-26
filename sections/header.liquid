@@ -419,7 +419,9 @@
       padding-right: 12px;
     }
     .st-header__nav { display: none; }
-    .st-resources__toggle { display: none; }
+    /* Said here and not beside the picker, which comes at the end of the page:
+       until then the country stood on the bar and squeezed the logo. */
+    .st-resources__toggle, .st-location__toggle { display: none; }
     .st-resources { display: none !important; }
     /* Search's summary trigger is hidden but the <details> stays reachable —
        the menu panel's Search row opens it as a modal. display: contents +

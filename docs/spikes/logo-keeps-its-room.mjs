@@ -11,8 +11,14 @@
  * every script until told otherwise, and a slow phone showed a blank corner
  * for four seconds. It is asked for ahead of them, and is there by 2.2.
  *
+ * And on a phone its room was taken. The rule that keeps the country off a
+ * phone's bar came with the picker, at the end of the page, and until then
+ * the country stood beside Cart and squeezed the logo to under half its size.
+ * The bar has that rule itself now.
+ *
  * THE BROWSER (Chromium): the whole header section under liquidjs, with the
- * logo's file held back, measured before and after it comes.
+ * logo's file held back, measured before and after it comes, and without the
+ * picker, which is still to come.
  *
  *   npm i --no-save liquidjs playwright && node docs/spikes/logo-keeps-its-room.mjs
  */
@@ -22,12 +28,13 @@ import { checker, CHROMIUM, engine, ORIGIN, page, parts, serve, settings } from 
 const { check, done } = checker()
 const header = parts('sections/header.liquid')
 const saved = settings.sections.header.settings
-const US = { name: 'United States', iso_code: 'US', currency: { iso_code: 'USD' }, market: { handle: 'us' } }, EN = { iso_code: 'en', endonym_name: 'English' }
+const US = { name: 'United States', iso_code: 'US', currency: { iso_code: 'USD' }, market: { handle: 'us' } }, CA = { name: 'Canada', iso_code: 'CA', currency: { iso_code: 'CAD' }, market: { handle: 'ca' } }
+const EN = { iso_code: 'en', endonym_name: 'English' }
 const html = async (home) => page({
   template: home ? 'index' : 'page',
   body: `<div id="shopify-section-header" class="shopify-section section-header">${await engine({
     section: { id: 'header', settings: { ...saved, logo: { src: '/logo.svg', width: 700, height: 101, alt: 'Stendig Calendars' }, altlogo: null, resources_menu: null } },
-    localization: { country: US, language: EN, available_languages: [EN], available_countries: [US], market: US.market },
+    localization: { country: US, language: EN, available_languages: [EN], available_countries: [US, CA], market: US.market },
     request: { page_type: home ? 'index' : 'page' }, cart: { item_count: 0 }, shop: { name: 'Stendig Calendars' },
     routes: { root_url: '/', search_url: '/search', cart_url: '/cart', all_products_collection_url: '/collections/all' },
   }).parseAndRender(header.liquid)}</div><main style="height: 2000px">The page</main>`,
@@ -65,6 +72,8 @@ try {
       check(moved === 0, `${where}, ${width}px wide: ${name} jumps ${moved}px when the logo arrives`)
     }
     check(rank === 'High', `${where}, ${width}px wide: the browser ranks the logo ${rank}, behind every script, and its corner stays blank until they are in`)
+    const country = await p.locator('.st-location__toggle').isVisible()
+    check(country === width >= 750, `${where}, ${width}px wide: the country ${country ? 'stands on the bar until the end of the page is in, and takes the logo\'s room' : 'is not on the bar'}`)
     // the narrowest phones have always squeezed it, in proportion
     const [w, h] = after['the logo'].slice(2)
     check(w === (width < 375 ? 158 : saved.logo_width) && h === Math.round((w * 101) / 700), `${where}, ${width}px wide: the logo is drawn ${w} by ${h}`)
